@@ -33,6 +33,8 @@ PROMPT = (
     "object into, or pulling an object out of, a hole, slot, socket, or holder "
     "(the contact phase, not reaching or carrying)? Answer Yes or No."
 )
+YES_SURFACE_FORMS = ("Yes", "yes", "YES", " Yes", " yes", " YES")
+NO_SURFACE_FORMS = ("No", "no", "NO", " No", " no", " NO")
 FRAME_RATE = 5.0
 PANEL_SIZE = (320, 256)
 
@@ -45,6 +47,8 @@ class Window:
     start_sec: float
     end_sec: float
     center_sec: float
+    metadata_fps: float | None = None
+    metadata_duration_sec: float | None = None
 
 
 @dataclass(slots=True)
@@ -71,6 +75,50 @@ class ScoreResult:
     batch_count: int
     batch_size: int
     top_tokens: list[dict[str, Any]]
+
+
+def grouped_logsumexp_margin(
+    logits: np.ndarray, yes_count: int
+) -> tuple[np.ndarray, np.ndarray]:
+    """Return a grouped Yes-vs-No margin and normalized Yes probability."""
+    values = np.asarray(logits, dtype=np.float64)
+    if values.ndim != 2 or not 0 < yes_count < values.shape[1]:
+        raise ValueError("logits must contain nonempty Yes and No groups")
+
+    def _logsumexp(group: np.ndarray) -> np.ndarray:
+        maxima = np.max(group, axis=1, keepdims=True)
+        return maxima[:, 0] + np.log(np.exp(group - maxima).sum(axis=1))
+
+    margin = _logsumexp(values[:, :yes_count]) - _logsumexp(
+        values[:, yes_count:]
+    )
+    p_yes = np.empty_like(margin)
+    nonnegative = margin >= 0
+    p_yes[nonnegative] = 1.0 / (1.0 + np.exp(-margin[nonnegative]))
+    exp_margin = np.exp(margin[~nonnegative])
+    p_yes[~nonnegative] = exp_margin / (1.0 + exp_margin)
+    return margin, p_yes
+
+
+def window_video_metadata(
+    window: Window,
+    *,
+    default_fps: float,
+) -> dict[str, Any]:
+    """Build processor metadata for contiguous or temporally sparse frames."""
+
+    fps = window.metadata_fps if window.metadata_fps is not None else default_fps
+    duration = (
+        window.metadata_duration_sec
+        if window.metadata_duration_sec is not None
+        else len(window.indices) / fps
+    )
+    return {
+        "fps": fps,
+        "frames_indices": list(range(len(window.indices))),
+        "total_num_frames": len(window.indices),
+        "duration": duration,
+    }
 
 
 def build_windows(
@@ -184,6 +232,7 @@ class QwenYesNoScanner:
         window_frames: int,
         batch_size: int,
         queue_depth: int = 2,
+        use_surface_form_tokens: bool = False,
         compile_model: bool = True,
     ) -> None:
         import torch
@@ -204,20 +253,16 @@ class QwenYesNoScanner:
         self.window_frames = window_frames
         self.batch_size = batch_size
         self.queue_depth = queue_depth
+        self.use_surface_form_tokens = bool(use_surface_form_tokens)
         self.processor = AutoProcessor.from_pretrained(str(self.model_path))
         self.processor.tokenizer.padding_side = "left"
-        self.yes_ids = self.processor.tokenizer.encode(
-            "Yes", add_special_tokens=False
-        )
-        self.no_ids = self.processor.tokenizer.encode(
-            "No", add_special_tokens=False
-        )
-        if len(self.yes_ids) != 1 or len(self.no_ids) != 1:
-            raise RuntimeError(
-                f"Yes/No must each be one token: {self.yes_ids=} {self.no_ids=}"
-            )
-        self.yes_id = int(self.yes_ids[0])
-        self.no_id = int(self.no_ids[0])
+        yes_forms = YES_SURFACE_FORMS if self.use_surface_form_tokens else ("Yes",)
+        no_forms = NO_SURFACE_FORMS if self.use_surface_form_tokens else ("No",)
+        self.yes_ids = self._single_token_ids(yes_forms, "Yes")
+        self.no_ids = self._single_token_ids(no_forms, "No")
+        self.yes_form_count = len(self.yes_ids)
+        self.yes_id = self.yes_ids[0]
+        self.no_id = self.no_ids[0]
         self.prompt = ""
         self.prompt_text = ""
         self.set_prompt(prompt)
@@ -236,7 +281,7 @@ class QwenYesNoScanner:
         ).eval()
         self.device = self.model.device
         self.choice_weight = (
-            self.model.lm_head.weight[[self.yes_id, self.no_id]]
+            self.model.lm_head.weight[[*self.yes_ids, *self.no_ids]]
             .detach()
             .float()
             .contiguous()
@@ -260,9 +305,36 @@ class QwenYesNoScanner:
             "deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
             "yes_token_id": self.yes_id,
             "no_token_id": self.no_id,
+            "yes_token_ids": list(self.yes_ids),
+            "no_token_ids": list(self.no_ids),
+            "score_mode": (
+                "surface_form_logsumexp"
+                if self.use_surface_form_tokens
+                else "single_token_margin"
+            ),
             "chat_template": self.prompt_text,
             "torch_compile": compile_model,
         }
+
+    def _single_token_ids(
+        self, forms: Sequence[str], group_name: str
+    ) -> tuple[int, ...]:
+        token_ids: list[int] = []
+        for form in forms:
+            encoded = self.processor.tokenizer.encode(
+                form, add_special_tokens=False
+            )
+            if len(encoded) != 1:
+                raise RuntimeError(
+                    f"{group_name} surface form {form!r} is not one token: "
+                    f"{encoded}"
+                )
+            token_ids.append(int(encoded[0]))
+        if len(set(token_ids)) != len(token_ids):
+            raise RuntimeError(
+                f"Duplicate token IDs among {group_name} forms: {token_ids}"
+            )
+        return tuple(token_ids)
 
     def set_prompt(self, prompt: str) -> None:
         """Change only the frozen binary question without reloading the model."""
@@ -343,13 +415,11 @@ class QwenYesNoScanner:
                         for window in loaded.windows[first:last]
                     ]
                     metadata = [
-                        {
-                            "fps": self.frame_rate,
-                            "frames_indices": list(range(self.window_frames)),
-                            "total_num_frames": self.window_frames,
-                            "duration": self.window_frames / self.frame_rate,
-                        }
-                        for _ in windows
+                        window_video_metadata(
+                            window,
+                            default_fps=self.frame_rate,
+                        )
+                        for window in loaded.windows[first:last]
                     ]
                     inputs = self.processor(
                         text=[self.prompt_text] * len(windows),
@@ -409,9 +479,13 @@ class QwenYesNoScanner:
             gpu_sec += time.perf_counter() - gpu_started
             batch_count += 1
 
-            margin = choice_logits[:, 0] - choice_logits[:, 1]
+            yes_logits = choice_logits[:, : self.yes_form_count]
+            no_logits = choice_logits[:, self.yes_form_count :]
+            margin = self.torch.logsumexp(
+                yes_logits, dim=-1
+            ) - self.torch.logsumexp(no_logits, dim=-1)
             p_yes = self.torch.sigmoid(margin)
-            yes_no_logits = logits[:, [self.yes_id, self.no_id]]
+            yes_no_logits = logits[:, [*self.yes_ids, *self.no_ids]]
             yes_no_mass = self.torch.exp(
                 self.torch.logsumexp(yes_no_logits, dim=-1)
                 - self.torch.logsumexp(logits, dim=-1)
@@ -444,7 +518,15 @@ class QwenYesNoScanner:
                             ],
                         }
                     )
-            del outputs, logits, choice_logits, last_hidden, inputs
+            del (
+                outputs,
+                logits,
+                choice_logits,
+                yes_logits,
+                no_logits,
+                last_hidden,
+                inputs,
+            )
 
         producer.join()
         if producer_errors:

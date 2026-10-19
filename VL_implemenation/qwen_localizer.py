@@ -178,7 +178,7 @@ class QwenLocalizer:
         seed: int,
     ) -> None:
         os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
-        os.environ.setdefault("FORCE_QWENVL_VIDEO_READER", "torchvision")
+        os.environ.setdefault("FORCE_QWENVL_VIDEO_READER", "decord")
 
         import numpy as np
         import torch

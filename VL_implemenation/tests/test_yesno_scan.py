@@ -13,12 +13,34 @@ from VL_implemenation.yesno_scan import (
     QwenYesNoScanner,
     Window,
     build_windows,
+    grouped_logsumexp_margin,
     load_episode_frames,
 )
 
 
 MODEL_PATH = Path("VL_implemenation/model")
 RUN_GPU = os.environ.get("RUN_QWEN_GPU_TESTS") == "1"
+
+
+def test_surface_form_probability_uses_grouped_logsumexp() -> None:
+    logits = np.asarray(
+        [
+            [0.0, np.log(2.0), -1.0, np.log(3.0)],
+            [1000.0, 999.0, 998.0, 997.0],
+        ]
+    )
+
+    margin, p_yes = grouped_logsumexp_margin(logits, yes_count=2)
+
+    expected_margin = np.asarray(
+        [
+            np.log(3.0) - np.log(np.exp(-1.0) + 3.0),
+            np.log(np.exp(0.0) + np.exp(-1.0))
+            - np.log(np.exp(-2.0) + np.exp(-3.0)),
+        ]
+    )
+    assert margin == pytest.approx(expected_margin)
+    assert p_yes == pytest.approx(1.0 / (1.0 + np.exp(-expected_margin)))
 
 
 def test_windows_cover_last_frame_and_use_even_frame_count() -> None:

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "paper_url": "https://arxiv.org/html/2608.08315",
+  "profile": "TACoS-scale procedural long-video profile adapted by temporal spacing",
+  "coarse_target_spacing_sec": 4.2,
+  "coarse_frame_count": 5,
+  "frame_delta_rule": "one third of the probe-center spacing",
+  "candidate_count": 3,
+  "fine_radius_sec": 30.0,
+  "fine_count": 8,
+  "joint_alpha": 0.5,
+  "output_window_sec": 20.0,
+  "score": "first-token Yes/No surface-form probability",
+  "requested_exceptions": {
+    "prompt": "Use the existing frozen seven-category prompt.",
+    "visual_input": "Use the 960x256 synchronized three-camera mosaic."
+  },
+  "paper_ambiguities_resolved_before_evaluation": {
+    "frame_count": "Use F=5 from Section 3.3 and the sampling ablation; the implementation-details paragraph inconsistently says F=3.",
+    "tacos_window": "Use W=20 s from Section 3.5; Table 1 appears to swap the ActivityNet W=80 s and TACoS W=20 s entries.",
+    "abc_coarse_budget": "ABC has no paper-defined Kc. Preserve the TACoS 4.2 s spacing with Kc=ceil(trajectory span / 4.2 s), rather than forcing Kc=96 on every variable-duration ABC trajectory."
+  }
+}

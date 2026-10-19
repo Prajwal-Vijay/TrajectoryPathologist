@@ -126,7 +126,23 @@ class MetricEventSelector:
                 )
             return []
 
-        smooth_window = int(self.surprise_flood_config.get("smoothing_window", 1))
+        smoothing_window_sec_value = self.surprise_flood_config.get(
+            "smoothing_window_sec"
+        )
+        smoothing_window_sec = (
+            float(smoothing_window_sec_value)
+            if isinstance(smoothing_window_sec_value, (int, float))
+            else None
+        )
+        if smoothing_window_sec is not None:
+            smooth_window = smoothing_window_samples_for_seconds(
+                timestamps,
+                smoothing_window_sec,
+            )
+        else:
+            smooth_window = int(
+                self.surprise_flood_config.get("smoothing_window", 1)
+            )
         gamma = float(self.surprise_flood_config.get("gamma", 0.5))
         max_proposals = int(self.surprise_flood_config.get("max_proposals", 0))
         ranking = _resolve_surprise_flood_ranking(
@@ -229,6 +245,7 @@ class MetricEventSelector:
                         "merge_sec": flood_event.merge_sec,
                         "is_global_peak": flood_event.is_global_peak,
                         "smoothing_window": max(1, smooth_window),
+                        "smoothing_window_sec": smoothing_window_sec,
                         "gamma": gamma,
                         "candidate_frame_count": len(candidate_frames),
                         "visual_context_sec": self.visual_context_sec,
@@ -1175,6 +1192,29 @@ def _centered_gaussian_filter(values: list[float], sigma: float) -> list[float]:
     smoothed = gaussian_filter1d(values, sigma=sigma, mode='nearest')
     
     return smoothed.tolist()
+
+def smoothing_window_samples_for_seconds(
+    timestamps: list[float],
+    window_sec: float,
+) -> int:
+    """Convert a physical smoothing duration to a valid odd sample count."""
+
+    if window_sec < 0:
+        raise ValueError("smoothing_window_sec must be non-negative")
+    if window_sec == 0 or len(timestamps) < 2:
+        return 1
+    values = np.asarray(timestamps, dtype=np.float64)
+    positive_deltas = np.diff(values)
+    positive_deltas = positive_deltas[positive_deltas > 0]
+    if not len(positive_deltas):
+        return 1
+    median_delta = float(np.median(positive_deltas))
+    sample_count = max(1, int(round(window_sec / median_delta)))
+    if sample_count % 2 == 0:
+        sample_count += 1
+    maximum = len(timestamps) if len(timestamps) % 2 else len(timestamps) - 1
+    return max(1, min(sample_count, maximum))
+
 
 def _centered_savgol_filter(values: list[float], window_length: int, polyorder: int = 3) -> list[float]:
     """
