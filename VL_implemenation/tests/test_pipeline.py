@@ -33,6 +33,14 @@ from VL_implemenation.dense_fixed_width_evaluation import (
 from VL_implemenation.dense_vlm_hard_gate import (
     reconstruct_telemetry_score,
 )
+from VL_implemenation.direct_vlm_telemetry_soft_gate import (
+    gaussian_rank_curve,
+    multiplicative_soft_gate,
+    persistence_peaks,
+    smooth_and_rescale_telemetry,
+    top_fraction_lift,
+    within_episode_timestep_auroc,
+)
 from VL_implemenation.fv_action_paper_baseline import (
     build_sparse_fine_source_windows,
     fixed_width_interval,
@@ -54,9 +62,26 @@ from VL_implemenation.telemetry_guided_fine import (
     build_guided_plan,
     select_fine_only_peak,
 )
+from VL_implemenation.token_matched_dense_vlm import (
+    dense_visual_token_count,
+    direct_visual_spec,
+    paired_windows,
+)
+from VL_implemenation.telemetry_cued_whole_video import (
+    ZERO_CUE_BLOCK,
+    compute_copy_rates,
+    cue_list_text,
+    cue_prompt_block,
+    filter_peaks_by_separation,
+    label_cue_strengths,
+    random_cues,
+)
 from VL_implemenation.vlm_sampling_stride_ablation import subsample_metric
 from VL_implemenation.whole_video_category_localization import (
     parse_category_localization_answer,
+)
+from VL_implemenation.whole_video_category_localization_v2 import (
+    parse_relative_localization_answer,
 )
 from VL_implemenation.yesno_scan import Window, window_video_metadata
 from pathologist.schemas.metrics import MetricResult, MetricSample
@@ -119,6 +144,39 @@ def test_parse_whole_video_category_instants_and_ranges() -> None:
         25.5,
     ]
     assert result["events"][0]["representation"] == "range"
+
+
+def test_parse_whole_video_relative_points_preserves_best_then_alternatives() -> None:
+    result = parse_relative_localization_answer(
+        '{"best_sec": 170, "alternatives_sec": [30, 220, 80, 100]}',
+        video_duration_sec=200.0,
+    )
+
+    assert result["parse_status"] == "valid_event"
+    assert [event["midpoint_pct"] for event in result["events"]] == [
+        85.0,
+        15.0,
+        100.0,
+        40.0,
+        50.0,
+    ]
+    assert [event["midpoint_sec"] for event in result["events"]] == [
+        170.0,
+        30.0,
+        200.0,
+        80.0,
+        100.0,
+    ]
+
+
+def test_parse_whole_video_relative_points_rejects_fewer_than_five() -> None:
+    result = parse_relative_localization_answer(
+        '{"best_sec": 170, "alternatives_sec": [30, 80, 100]}',
+        video_duration_sec=200.0,
+    )
+
+    assert result["parse_status"] == "invalid_candidate_count"
+    assert result["events"] == []
 
 
 @pytest.mark.parametrize(
@@ -683,3 +741,207 @@ def test_smoothing_window_seconds_uses_timestamp_spacing() -> None:
     ) == 101
     assert smoothing_window_samples_for_seconds(vlm_times, 0.5) == 1
     assert smoothing_window_samples_for_seconds(vlm_times, 2.0) == 3
+
+
+def test_telemetry_cue_minimum_separation_filter() -> None:
+    peaks = [
+        {"time_sec": 10.0, "persistence": 5.0},
+        {"time_sec": 11.9, "persistence": 4.0},
+        {"time_sec": 12.0, "persistence": 3.0},
+        {"time_sec": 20.0, "persistence": 2.0},
+    ]
+
+    kept = filter_peaks_by_separation(peaks, limit=9)
+
+    assert [peak["time_sec"] for peak in kept] == [10.0, 12.0, 20.0]
+
+
+def test_telemetry_cue_strength_boundaries() -> None:
+    cues = label_cue_strengths(
+        [
+            {"time_sec": 0.0, "persistence": 10.0},
+            {"time_sec": 1.0, "persistence": 6.6},
+            {"time_sec": 2.0, "persistence": 3.3},
+            {"time_sec": 3.0, "persistence": 3.299},
+        ]
+    )
+
+    assert [cue["strength"] for cue in cues] == [
+        "strong",
+        "strong",
+        "medium",
+        "weak",
+    ]
+
+
+def test_telemetry_cue_list_is_chronological_and_rounded() -> None:
+    text = cue_list_text(
+        [
+            {"time_sec": 76.6, "strength": "medium"},
+            {"time_sec": 11.5, "strength": "strong"},
+            {"time_sec": 40.49, "strength": "weak"},
+        ]
+    )
+
+    assert text == "12 (strong), 40 (weak), 77 (medium)"
+    assert cue_prompt_block([]) == ZERO_CUE_BLOCK
+
+
+def test_random_cues_are_deterministic_and_matched() -> None:
+    strengths = ["strong", "medium", "weak", "weak", "strong"]
+    first = random_cues(
+        category="acquire_release",
+        bundle_id="episode-a",
+        duration_sec=60.0,
+        strengths=strengths,
+    )
+    second = random_cues(
+        category="acquire_release",
+        bundle_id="episode-a",
+        duration_sec=60.0,
+        strengths=strengths,
+    )
+
+    assert first == second
+    assert len(first) == len(strengths)
+    assert sorted(cue["strength"] for cue in first) == sorted(strengths)
+    assert all(
+        abs(left["time_sec"] - right["time_sec"]) >= 2.0
+        for index, left in enumerate(first)
+        for right in first[index + 1 :]
+    )
+
+
+def test_telemetry_cue_copy_rate_uses_expected_five_slots() -> None:
+    rows = [
+        {
+            "cues": [{"time_sec": 10.0}],
+            "peaks": {
+                "prism_cues": [
+                    {"time_sec": 10.5},
+                    {"time_sec": 20.0},
+                    {"time_sec": 9.0},
+                    {"time_sec": 30.0},
+                    {"time_sec": 40.0},
+                ]
+            },
+        },
+        {
+            "cues": [{"time_sec": 50.0}],
+            "peaks": {"prism_cues": []},
+        },
+    ]
+
+    rates = compute_copy_rates(rows, method_name="prism_cues")
+
+    assert rates["best_within_cue_rate"] == 0.5
+    assert rates["all_five_within_cue_rate"] == 0.2
+
+
+def test_direct_point_gaussian_curve_uses_fixed_rank_weights() -> None:
+    times = np.asarray([0.0, 2.0, 100.0])
+    curve = gaussian_rank_curve(times, [0.0, 100.0], sigma_sec=2.0)
+
+    assert curve[0] == pytest.approx(5.0)
+    assert curve[1] == pytest.approx(5.0 * np.exp(-0.5))
+    assert curve[2] == pytest.approx(4.0)
+
+
+def test_soft_gate_smooths_rescales_and_multiplies() -> None:
+    times = np.arange(0.0, 2.0, 0.02)
+    telemetry = np.linspace(2.0, 6.0, len(times))
+
+    normalized, window = smooth_and_rescale_telemetry(
+        times,
+        telemetry,
+        smoothing_sec=0.5,
+    )
+    fused = multiplicative_soft_gate(
+        np.ones_like(normalized),
+        normalized,
+        lambda_value=1.0,
+    )
+
+    assert window == 25
+    assert float(np.min(normalized)) == pytest.approx(0.0)
+    assert float(np.max(normalized)) == pytest.approx(1.0)
+    assert fused == pytest.approx(1.0 + normalized)
+
+
+def test_soft_gate_persistence_can_move_peak_within_vlm_bump() -> None:
+    times = np.linspace(0.0, 20.0, 401)
+    vlm = gaussian_rank_curve(times, [10.0], sigma_sec=2.0)
+    telemetry = np.exp(-((times - 11.5) ** 2) / (2.0 * 0.5**2))
+    fused = multiplicative_soft_gate(vlm, telemetry)
+
+    peaks = persistence_peaks(times, fused, gamma=0.5, limit=1)
+
+    assert len(peaks) == 1
+    assert 10.0 < peaks[0]["time_sec"] < 11.5
+
+
+def test_within_episode_timestep_auroc_counts_ties_as_half() -> None:
+    auc = within_episode_timestep_auroc(
+        np.asarray([0.0, 1.0, 2.0, 3.0]),
+        np.asarray([1.0, 2.0, 0.0, 1.0]),
+        [{"start_sec": 0.0, "end_sec": 2.0}],
+    )
+    negative_auc = within_episode_timestep_auroc(
+        np.asarray([0.0, 1.0, 2.0, 3.0]),
+        np.asarray([0.0, 0.0, 1.0, 1.0]),
+        [{"start_sec": 0.0, "end_sec": 2.0}],
+    )
+
+    assert auc == pytest.approx(0.875)
+    assert negative_auc == pytest.approx(0.0)
+
+
+def test_top_fraction_lift_handles_informative_and_tied_scores() -> None:
+    times = np.arange(10, dtype=np.float64)
+    intervals = [{"start_sec": 0.0, "end_sec": 2.0}]
+
+    informative = top_fraction_lift(
+        times,
+        np.asarray([10.0, 9.0, 8.0, 7.0, 6.0, 5.0, 4.0, 3.0, 2.0, 1.0]),
+        intervals,
+        fraction=0.2,
+    )
+    tied = top_fraction_lift(
+        times,
+        np.ones(10),
+        intervals,
+        fraction=0.2,
+    )
+
+    assert informative == pytest.approx(5.0)
+    assert tied == pytest.approx(1.0)
+
+
+def test_token_matched_pairs_preserve_direct_visual_tokens() -> None:
+    payload = {
+        "model_input": {
+            "model_sample_fps_requested": 1.0,
+            "decoded_video_shapes": [[6, 3, 192, 736]],
+            "video_grid_thw": [[3, 12, 46]],
+            "original_video_metadata": [
+                {"frames_indices": [0, 5, 10, 15, 20, 25]}
+            ],
+        }
+    }
+
+    spec = direct_visual_spec(payload)
+    windows = paired_windows(
+        [0.0, 1.0, 2.0, 3.0, 4.0, 5.0],
+        spec,
+    )
+
+    assert [window.indices for window in windows] == [
+        (0, 1),
+        (2, 3),
+        (4, 5),
+    ]
+    assert [window.center_sec for window in windows] == [0.5, 2.5, 4.5]
+    assert dense_visual_token_count(
+        spec,
+        call_count=len(windows),
+    ) == spec.visual_token_count

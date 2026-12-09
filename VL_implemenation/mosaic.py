@@ -34,6 +34,7 @@ def export_episode_mosaic(
     mosaic_root: Path,
     camera_sample_hz: float,
     panel_height: int,
+    panel_width: int | None = None,
     overwrite: bool = False,
 ) -> dict[str, Any]:
     paths = mosaic_paths(mosaic_root, episode)
@@ -64,6 +65,7 @@ def export_episode_mosaic(
         partial_video,
         fps=camera_sample_hz,
         panel_height=panel_height,
+        panel_width=panel_width,
     )
     partial_video.replace(paths["video"])
     _write_jsonl_atomic(paths["timeline"], records)
@@ -93,6 +95,7 @@ def export_episode_mosaic(
         },
         "max_sync_delta_sec": max_sync_delta,
         "panel_height": panel_height,
+        "panel_width": panel_width,
         **video_details,
     }
     _write_json_atomic(paths["metadata"], metadata)
@@ -182,6 +185,7 @@ def _write_video(
     *,
     fps: float,
     panel_height: int,
+    panel_width: int | None,
 ) -> dict[str, Any]:
     import cv2
 
@@ -191,13 +195,24 @@ def _write_video(
     ]
     if any(frame is None for frame in first_frames):
         raise RuntimeError("Could not read one or more first mosaic frames")
-    panel_widths = []
-    for frame in first_frames:
-        height, width = frame.shape[:2]
-        target_width = max(2, round(width * panel_height / max(height, 1)))
+    if panel_width is not None:
+        if panel_width <= 0:
+            raise ValueError("panel_width must be positive")
+        target_width = int(panel_width)
         if target_width % 2:
             target_width += 1
-        panel_widths.append(target_width)
+        panel_widths = [target_width] * len(first_frames)
+    else:
+        panel_widths = []
+        for frame in first_frames:
+            height, width = frame.shape[:2]
+            target_width = max(
+                2,
+                round(width * panel_height / max(height, 1)),
+            )
+            if target_width % 2:
+                target_width += 1
+            panel_widths.append(target_width)
     output_width = sum(panel_widths)
     if output_width % 2:
         output_width += 1

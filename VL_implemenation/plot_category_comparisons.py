@@ -27,25 +27,40 @@ CATEGORIES = {
 METHODS = {
     "vlm_only": "VLM only",
     "telemetry_vlm": "Telemetry + VLM",
+    "direct_vlm": "Direct VLM query",
     "fv_action": "FV-Action-style",
 }
 
 COLORS = {
     "vlm_only": "#3775BA",
     "telemetry_vlm": "#8BCF8B",
+    "direct_vlm": "#E69F00",
     "fv_action": "#B64342",
 }
 
 HATCHES = {
     "vlm_only": "",
     "telemetry_vlm": "//",
+    "direct_vlm": "..",
     "fv_action": "\\\\",
 }
 
 METRICS = (
-    ("trajectory_hit_at_1", "Hit@1", ("vlm_only", "telemetry_vlm", "fv_action")),
-    ("trajectory_hit_at_5", "Hit@5", ("vlm_only", "telemetry_vlm")),
-    ("precision_at_5", "Precision@5", ("vlm_only", "telemetry_vlm")),
+    (
+        "trajectory_hit_at_1",
+        "Hit@1",
+        ("vlm_only", "telemetry_vlm", "direct_vlm", "fv_action"),
+    ),
+    (
+        "trajectory_hit_at_5",
+        "Hit@5",
+        ("vlm_only", "telemetry_vlm", "direct_vlm"),
+    ),
+    (
+        "precision_at_5",
+        "Precision@5",
+        ("vlm_only", "telemetry_vlm", "direct_vlm"),
+    ),
 )
 
 
@@ -61,6 +76,14 @@ def parse_args() -> argparse.Namespace:
         "--evaluation-root",
         type=Path,
         help="Override the directory containing per-category evaluation.json files.",
+    )
+    parser.add_argument(
+        "--direct-vlm-root",
+        type=Path,
+        help=(
+            "Override the corrected whole-video direct-VLM directory "
+            "containing per-category evaluation.json files."
+        ),
     )
     parser.add_argument(
         "--output-dir",
@@ -94,6 +117,16 @@ def evaluation_root(args: argparse.Namespace) -> Path:
         return args.evaluation_root.expanduser().resolve()
     config = json.loads(args.config.read_text(encoding="utf-8"))
     return Path(config["output_root"]).expanduser().resolve() / "category_evaluation"
+
+
+def direct_vlm_root(args: argparse.Namespace) -> Path:
+    if args.direct_vlm_root is not None:
+        return args.direct_vlm_root.expanduser().resolve()
+    config = json.loads(args.config.read_text(encoding="utf-8"))
+    return (
+        Path(config["output_root"]).expanduser().resolve()
+        / "whole_video_category_localization_v2"
+    )
 
 
 def asymmetric_error(
@@ -162,7 +195,7 @@ def plot_category(
     fig, axes = plt.subplots(
         1,
         3,
-        figsize=(9.0, 4.2),
+        figsize=(10.5, 4.2),
         sharey=True,
         gridspec_kw={"wspace": 0.18},
     )
@@ -191,10 +224,10 @@ def plot_category(
         list(METHODS.values()),
         loc="upper center",
         bbox_to_anchor=(0.5, 0.89),
-        ncol=3,
+        ncol=4,
         fontsize=10,
         handlelength=1.8,
-        columnspacing=2.2,
+        columnspacing=1.6,
     )
     fig.suptitle(display_name, y=0.985, fontsize=15, fontweight="bold")
     fig.text(
@@ -235,6 +268,7 @@ def main() -> None:
     args = parse_args()
     apply_publication_style()
     source_root = evaluation_root(args)
+    direct_root = direct_vlm_root(args)
     output_dir = args.output_dir.expanduser().resolve()
     generated: dict[str, list[str]] = {}
     for category, display_name in CATEGORIES.items():
@@ -242,6 +276,15 @@ def main() -> None:
         if not source_path.is_file():
             raise FileNotFoundError(f"Missing category evaluation: {source_path}")
         evaluation = json.loads(source_path.read_text(encoding="utf-8"))
+        direct_path = direct_root / category / "evaluation.json"
+        if not direct_path.is_file():
+            raise FileNotFoundError(
+                f"Missing direct-VLM evaluation: {direct_path}"
+            )
+        direct_evaluation = json.loads(
+            direct_path.read_text(encoding="utf-8")
+        )
+        evaluation["table"]["direct_vlm"] = direct_evaluation["metrics"]
         generated[category] = [
             str(path)
             for path in plot_category(
@@ -255,12 +298,14 @@ def main() -> None:
 
     manifest = {
         "source_root": str(source_root),
+        "direct_vlm_root": str(direct_root),
         "output_dir": str(output_dir),
         "figures": generated,
         "notes": [
-            "Hit@1 includes all three methods.",
-            "Hit@5 and Precision@5 include only methods that return five peaks.",
+            "Hit@1 includes all four methods.",
+            "Hit@5 and Precision@5 include all methods that return five peaks.",
             "FV-Action-style returns one prediction, so duplicated @5 values are omitted.",
+            "Direct VLM query is the corrected full-resolution whole-video Qwen v2 baseline.",
         ],
     }
     manifest_path = output_dir / "manifest.json"

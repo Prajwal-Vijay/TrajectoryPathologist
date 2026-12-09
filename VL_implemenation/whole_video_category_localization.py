@@ -336,6 +336,7 @@ def evaluate_category(
     category: str,
     *,
     episodes: Sequence[Episode],
+    assignments: dict[str, list[dict[str, Any]]],
     output_root: Path,
     bootstrap_samples: int,
     seed: int,
@@ -344,20 +345,41 @@ def evaluate_category(
     status_counts: dict[str, int] = {}
     missing = 0
     for episode in episodes:
+        ground_intervals = [
+            {
+                "event_type": category,
+                "normalized_label": item["normalized_label"],
+                "annotation_text": item["annotation_text"],
+                "start_sec": float(item["start_sec"]),
+                "end_sec": float(item["end_sec"]),
+            }
+            for item in assignments.get(episode.bundle_id, ())
+            if item["category"] == category
+        ]
         path = result_path(output_root, category, episode)
         if not path.is_file():
             missing += 1
-            continue
-        result = json.loads(path.read_text(encoding="utf-8"))
-        status = str(result.get("parse_status", result.get("status")))
+            status = "missing"
+            result: dict[str, Any] = {
+                "status": "missing",
+                "events": [],
+            }
+        else:
+            result = json.loads(path.read_text(encoding="utf-8"))
+            status = str(
+                result.get("parse_status", result.get("status"))
+            )
         status_counts[status] = status_counts.get(status, 0) + 1
-        if result.get("status") != "complete":
-            continue
+        events = (
+            result.get("events", [])
+            if result.get("status") == "complete"
+            else []
+        )
         rows.append(
             {
                 "task_name": episode.task_name,
                 "bundle_id": episode.bundle_id,
-                "ground_intervals": result["ground_intervals"],
+                "ground_intervals": ground_intervals,
                 "peaks": {
                     METHOD: [
                         {
@@ -367,7 +389,7 @@ def evaluate_category(
                             ),
                         }
                         for rank, event in enumerate(
-                            result["events"],
+                            events,
                             start=1,
                         )
                     ]
@@ -385,7 +407,10 @@ def evaluate_category(
         "protocol": {
             "category": category,
             "method": METHOD,
-            "input": "complete 960x256 synchronized three-camera mosaic",
+            "input": (
+                "complete synchronized three-camera mosaic with 256 px "
+                "height and aspect-preserving variable width"
+            ),
             "output": (
                 "up to five direct instants or ranges; ranges evaluated at "
                 "their midpoint"
@@ -485,6 +510,7 @@ def main() -> None:
                 summary = evaluate_category(
                     category,
                     episodes=by_category[category],
+                    assignments=assignments,
                     output_root=output_root,
                     bootstrap_samples=args.bootstrap_samples,
                     seed=int(experiment["evaluation"]["seed"]),
@@ -502,6 +528,7 @@ def main() -> None:
             summary = evaluate_category(
                 category,
                 episodes=by_category[category],
+                assignments=assignments,
                 output_root=output_root,
                 bootstrap_samples=args.bootstrap_samples,
                 seed=int(experiment["evaluation"]["seed"]),

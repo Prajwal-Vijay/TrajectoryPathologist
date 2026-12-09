@@ -1,4 +1,5 @@
 {
+  "direct_vlm_root": "/media/helen/8TB_VOL3/TrajectoryPathologist_VL/outputs/whole_video_category_localization_v2",
   "figures": {
     "acquire_release": [
       "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison/acquire_release.png",
@@ -37,9 +38,10 @@
     ]
   },
   "notes": [
-    "Hit@1 includes all three methods.",
-    "Hit@5 and Precision@5 include only methods that return five peaks.",
-    "FV-Action-style returns one prediction, so duplicated @5 values are omitted."
+    "Hit@1 includes all four methods.",
+    "Hit@5 and Precision@5 include all methods that return five peaks.",
+    "FV-Action-style returns one prediction, so duplicated @5 values are omitted.",
+    "Direct VLM query is the corrected full-resolution whole-video Qwen v2 baseline."
   ],
   "output_dir": "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison",
   "source_root": "/media/helen/8TB_VOL3/TrajectoryPathologist_VL/outputs/category_evaluation"

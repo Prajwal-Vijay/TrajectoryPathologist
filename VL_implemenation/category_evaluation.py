@@ -370,6 +370,15 @@ def _method_configs(
     experiment: dict[str, Any],
 ) -> dict[str, dict[str, Any]]:
     persistence = dict(experiment["persistence"])
+    telemetry_persistence = dict(persistence)
+    telemetry_persistence.pop("smoothing_window", None)
+    telemetry_persistence.update(
+        {
+            "smoothing_window_sec": 0.5,
+            "ranking": "persistence",
+            "max_proposals": 0,
+        }
+    )
     aggregation = experiment["aggregation"]
     common = {
         "selector": {"surprise_flood": persistence},
@@ -399,6 +408,18 @@ def _method_configs(
                 "across_group_reduction": aggregation[
                     "across_group_reduction"
                 ],
+            },
+        },
+        "telemetry_only": {
+            "selector": {"surprise_flood": telemetry_persistence},
+            "surprise": {
+                "source_metrics": list(telemetry_names),
+                "aggregation_reduction": "sum",
+                "aggregation_groups": {
+                    "telemetry": list(telemetry_names),
+                },
+                "within_group_reduction": "mean",
+                "across_group_reduction": "sum",
             },
         },
     }

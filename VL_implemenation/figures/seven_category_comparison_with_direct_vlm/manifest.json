@@ -1,0 +1,48 @@
+{
+  "direct_vlm_root": "/media/helen/8TB_VOL3/TrajectoryPathologist_VL/outputs/whole_video_category_localization_v2",
+  "figures": {
+    "acquire_release": [
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/acquire_release.png",
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/acquire_release.pdf",
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/acquire_release.svg"
+    ],
+    "articulated_mechanism": [
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/articulated_mechanism.png",
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/articulated_mechanism.pdf",
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/articulated_mechanism.svg"
+    ],
+    "assembly_contact": [
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/assembly_contact.png",
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/assembly_contact.pdf",
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/assembly_contact.svg"
+    ],
+    "correction_failure_control": [
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/correction_failure_control.png",
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/correction_failure_control.pdf",
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/correction_failure_control.svg"
+    ],
+    "deformable_manipulation": [
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/deformable_manipulation.png",
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/deformable_manipulation.pdf",
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/deformable_manipulation.svg"
+    ],
+    "tool_material_operation": [
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/tool_material_operation.png",
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/tool_material_operation.pdf",
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/tool_material_operation.svg"
+    ],
+    "transport_reposition": [
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/transport_reposition.png",
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/transport_reposition.pdf",
+      "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm/transport_reposition.svg"
+    ]
+  },
+  "notes": [
+    "Hit@1 includes all four methods.",
+    "Hit@5 and Precision@5 include all methods that return five peaks.",
+    "FV-Action-style returns one prediction, so duplicated @5 values are omitted.",
+    "Direct VLM query is the corrected full-resolution whole-video Qwen v2 baseline."
+  ],
+  "output_dir": "/home/helen/Documents/TrajectoryPathologist/VL_implemenation/figures/seven_category_comparison_with_direct_vlm",
+  "source_root": "/media/helen/8TB_VOL3/TrajectoryPathologist_VL/outputs/category_evaluation"
+}
