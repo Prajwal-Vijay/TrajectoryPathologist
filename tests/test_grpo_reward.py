@@ -1,0 +1,146 @@
+"""Numerical unit tests for the pooled ECOD reward (no rollout dependencies)."""
+
+import math
+
+import numpy as np
+import pytest
+
+from pathologist.grpo.reward import Trajectory, score_group
+
+
+def episode(*, t=(0, 1), success=False, **metrics):
+    return Trajectory(np.array(t), {k: np.array(v) for k, v in metrics.items()}, success)
+
+
+def test_group_pools_all_valid_rows_using_inclusive_ties_and_preserves_order():
+    low = episode(stalling=[0, 0], success=True)
+    high = episode(t=np.arange(6), stalling=np.ones(6))
+    high_score, low_score = score_group([high, low], scale=math.log(4))
+    # 2 of 8 pooled rows <= 0. Tied observations have the same inclusive rank.
+    assert low_score.area == pytest.approx(math.log(4))
+    assert low_score.quality == pytest.approx(0.5)
+    assert low_score.reward == pytest.approx(1.05)
+    assert (high_score.area, high_score.quality, high_score.reward) == (0, 1, 0.1)
+    assert score_group([low], scale=1)[0].area == 0
+
+
+@pytest.mark.parametrize(("name", "rare", "common"), [
+    ("stalling", 0, 10),
+    ("eef_translational_stalling", 0, 10),
+    ("eef_rotational_stalling", 0, 10),
+    ("gripper_aperture_speed", 10, 0),
+    ("audio_spectral_flux", 10, 0),
+])
+def test_directional_metric_uses_only_its_declared_tail(name, rare, common):
+    ref = episode(t=range(4), **{name: [rare, common, common, common]})
+    a = episode(**{name: [rare, rare]})
+    b = episode(**{name: [common, common]})
+    scores = score_group([a, b], scale=1, reference=[ref])
+    assert [s.area for s in scores] == pytest.approx([math.log(4), 0])
+
+
+def test_reduce_components_within_each_tail_then_sum_features_before_max():
+    pos = np.array([0, 1, 2, 10])  # Positive skew uses the right-tail branch.
+    ref = episode(t=range(4), pair=np.column_stack([pos, pos]), single=pos)
+    opposite = episode(pair=[[0, 0], [0, 0]], single=[10, 10])
+    crossed = episode(pair=[[0, 10], [0, 10]], single=[0, 0])
+    scores = score_group([opposite, crossed], scale=1, reference=[ref])
+    # Opposite rare tails cannot be summed. In crossed, the first component
+    # supplies a rare left tail even though the second component is large.
+    assert [s.area for s in scores] == pytest.approx([math.log(4), 2 * math.log(4)])
+
+
+def test_reference_skew_is_per_component_and_can_dominate_both_other_sums():
+    ref = episode(t=range(4), pos=[0, 0, 0, 8], neg=[-8, 0, 0, 0])
+    extreme = episode(pos=[8, 8], neg=[-8, -8])
+    score, = score_group([extreme], reference=[ref], scale=1)
+    assert score.area == pytest.approx(2 * math.log(4))
+    sym = episode(t=range(3), x=[0, 1, 2])
+    middle = episode(x=[1, 1])
+    assert score_group([middle], reference=[sym], scale=1)[0].area == pytest.approx(2 * math.log(1.5))
+
+
+def test_fixed_reference_excludes_candidates_and_handles_unseen_extremes():
+    ref = [episode(stalling=[2, 3])]
+    novel = episode(stalling=[1, 1])
+    first, = score_group([novel], scale=1, reference=ref)
+    _, again = score_group([episode(stalling=[0, 0]), novel], scale=1, reference=ref)
+    assert first == again
+    assert first.area == pytest.approx(-math.log(1e-12))
+    assert score_group([novel], scale=1)[0].area == 0
+
+
+def test_equal_episode_weight_changes_ecdf_and_skew_not_integration():
+    short = episode(stalling=[0, 0])
+    long = episode(t=np.arange(6), stalling=np.ones(6))
+    scores = score_group([short, long], scale=1, equal_episode_weight=True)
+    assert [s.area for s in scores] == pytest.approx([math.log(2), 0])
+
+    ref = [episode(x=[0, 0]), episode(t=np.arange(6), x=np.ones(6))]
+    mid = episode(t=[2, 5], x=[0.5, 0.5])
+    score, = score_group([mid], scale=1, reference=ref, equal_episode_weight=True)
+    # Equal mass at 0 and 1 => zero skew. Between them both tails contribute.
+    assert score.area == pytest.approx(3 * (math.log(2) + math.log(2)))
+
+
+def test_integrates_irregular_elapsed_seconds_with_no_duration_normalization():
+    ref = [episode(t=range(4), stalling=[0, 10, 10, 10])]
+    metric = {"stalling": [0, 10, 10]}
+    normal = episode(t=[7, 10, 12], **metric)
+    stretched = episode(t=[2, 8, 12], **metric)
+    a, b = score_group([normal, stretched], reference=ref, scale=1.5 * math.log(4))
+    # Scores [log(4), 0, 0]: a triangle spanning the first interval only.
+    assert a.area == pytest.approx(1.5 * math.log(4))
+    assert b.area == pytest.approx(2 * a.area)
+    assert (a.quality, b.quality) == pytest.approx((0.5, 1 / 3))
+
+
+def test_success_dominates_quality_and_zero_weight_recovers_binary_reward():
+    good_failure = episode(stalling=[1, 1])
+    bad_success = episode(t=[0, 1e5], stalling=[0, 0], success=True)
+    group = [good_failure, bad_success]
+    fail, win = score_group(group, scale=1, bonus_weight=0.99)
+    assert 0 < win.quality < fail.quality == 1
+    assert fail.reward == 0.99 < 1 <= win.reward <= 1.99
+    assert [s.reward for s in score_group(group, scale=1, bonus_weight=0)] == [0, 1]
+
+
+def test_last_float_below_one_cannot_round_a_success_reward_up_to_two():
+    same = episode(x=[0, 0], success=True)
+    result, = score_group([same], scale=1, bonus_weight=np.nextafter(1., 0.))
+    assert result.quality == 1 and 1 <= result.reward < 2
+
+
+@pytest.mark.parametrize("bad", [
+    episode(t=[], x=[]), episode(t=[0], x=[1]), episode(t=[1, 1], x=[1, 2]),
+    episode(t=[2, 1], x=[1, 2]), episode(t=[0, np.inf], x=[1, 2]),
+    episode(x=[1]), episode(x=[0, np.nan]), episode(x=np.zeros((2, 0))),
+    episode(x=np.zeros((2, 1, 1))), episode(), episode(x=[1, 2], success=2),
+    episode(x=[1, 2], success=np.nan), episode(x=["1", "2"]),
+])
+def test_invalid_trajectories_are_rejected(bad):
+    with pytest.raises(ValueError):
+        score_group([bad], scale=1)
+
+
+def test_group_and_reference_require_the_same_complete_schema():
+    valid = episode(x=[1, 2])
+    for bad in [episode(y=[1, 2]), episode(x=[[1, 2], [3, 4]])]:
+        with pytest.raises(ValueError, match="matching metrics"):
+            score_group([valid, bad], scale=1)
+        with pytest.raises(ValueError, match="matching metrics"):
+            score_group([valid], reference=[bad], scale=1)
+    with pytest.raises(ValueError, match="empty"):
+        score_group([], scale=1)
+    with pytest.raises(ValueError, match="empty"):
+        score_group([valid], scale=1, reference=[])
+
+
+@pytest.mark.parametrize("options", [
+    {"scale": 0}, {"scale": -1}, {"scale": np.inf}, {"scale": np.nan},
+    {"scale": True}, {"bonus_weight": -0.1}, {"bonus_weight": 1},
+    {"bonus_weight": np.nan}, {"equal_episode_weight": "false"},
+])
+def test_invalid_configuration_is_rejected(options):
+    with pytest.raises(ValueError):
+        score_group([episode(x=[1, 2])], **{"scale": 1, **options})

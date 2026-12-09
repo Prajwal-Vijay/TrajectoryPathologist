@@ -13,3 +13,6 @@ ABC-130k_subset/
 ABC130K_failure_eval*/
 abc130k_smoke_cache/
 DROID*/
+artifacts/grpo_pilot/**/rollouts/
+artifacts/grpo_pilot/**/checkpoint.pt
+artifacts/grpo_pilot/**/*.tmp
