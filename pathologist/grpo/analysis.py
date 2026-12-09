@@ -349,6 +349,64 @@ def _figures(directory, summary):
     fig.savefig(directory / "offline_concordance.png", dpi=150)
 
 
+def _quality_and_examples(root, directory, scored, inspections):
+    """Expose the duration confound and show the actual sensor frames behind the extremes."""
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+    from matplotlib.figure import Figure
+
+    written = []
+    rows = [r for g, batch in scored if g.arm == "binary" for r in batch]
+    if rows:
+        fig = Figure(figsize=(7, 4), constrained_layout=True)
+        FigureCanvasAgg(fig)
+        ax = fig.subplots()
+        for y, marker, label in ((True, "o", "Success"), (False, "x", "Failure")):
+            sub = [r for r in rows if r["success"] == y]
+            if sub:
+                ax.scatter([r["duration_s"] for r in sub], [r["scores"]["group"] for r in sub],
+                           alpha=.72, marker=marker, label=f"{label} (n={len(sub)})")
+        ax.set(title="Does integrated rarity mostly reward shorter rollouts?",
+               xlabel="Episode duration (simulated seconds)", ylabel="Quality  c / (c + pooled ECOD area)",
+               ylim=(0, 1))
+        ax.legend()
+        fig.suptitle("Held-out rollouts from the mixed-group binary-reward policy", fontsize=10)
+        name = "quality_vs_duration.png"
+        fig.savefig(directory / name, dpi=150)
+        written.append(name)
+
+    for task, choices in inspections.items():
+        candidates = [("Lowest-motion failure", choices["low_motion_failure"]["examples"])]
+        if choices["possible_lift_recovery"]["examples"]:
+            candidates.append(("Success after a flagged lift loss", choices["possible_lift_recovery"]["examples"]))
+        else:
+            candidates.append(("Unusually rare successful rollout", choices["unusual_success_inspect_for_recovery"]["examples"]))
+        samples = []
+        for label, examples in candidates:
+            if examples:
+                ep = examples[0]
+                path = (root / ep["trajectory"]).with_name("frames.npz")
+                if path.is_file():
+                    with np.load(path, allow_pickle=False) as data:
+                        raw = data["agentview_image"]
+                        indices = np.linspace(0, len(raw)-1, 5).round().astype(int)
+                        samples.append((label, ep, raw[indices, ::-1, ::-1]))
+        if samples:
+            fig = Figure(figsize=(10.5, 2.45 * len(samples)), constrained_layout=True)
+            FigureCanvasAgg(fig)
+            subfigs = fig.subfigures(len(samples), 1, squeeze=False)
+            for subfig, (label, ep, frames) in zip(subfigs[:, 0], samples):
+                subfig.suptitle(f"{label} · {task} · {ep['arm']} · start {ep['init_id']} · "
+                                f"{ep['duration_s']:.1f} simulated seconds", fontsize=10)
+                for ax, frame, pct in zip(subfig.subplots(1, 5), frames, (0, 25, 50, 75, 100)):
+                    ax.imshow(frame)
+                    ax.set_title(f"{pct}% of episode", fontsize=8)
+                    ax.set_axis_off()
+            name = f"inspection_{task.replace(':','_').replace('/','_')}.png"
+            fig.savefig(directory / name, dpi=135)
+            written.append(name)
+    return written
+
+
 def analyze(root: Path | str) -> dict:
     """Read completed manifests, score held-out trajectories, and write ROOT/analysis."""
     root = Path(root)
@@ -400,6 +458,7 @@ def analyze(root: Path | str) -> dict:
     directory = root / "analysis"
     directory.mkdir(exist_ok=True)
     _figures(directory, summary)
+    summary["figures"].extend(_quality_and_examples(root, directory, scored, summary["inspection_proxies"]))
     (directory / "summary.json").write_text(json.dumps(summary, allow_nan=False, indent=2) + "\n")
     return summary
 
