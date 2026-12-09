@@ -24,6 +24,20 @@ def test_group_pools_all_valid_rows_using_inclusive_ties_and_preserves_order():
     assert score_group([low], scale=1)[0].area == 0
 
 
+@pytest.mark.parametrize("mode", ["continuous", "rank"])
+def test_optional_curve_is_unsmoothed_integrand_on_each_original_grid(mode):
+    a = episode(t=[.2, .4, .9], stalling=[1, 0, 0], success=True)
+    b = episode(t=[.2, .3], stalling=[1, 1])
+    kwargs = dict(scale=1, bonus_mode=mode, rarity_measure="per_second")
+    default = score_group([a, b], **kwargs)
+    shown = score_group([a, b], **kwargs, return_curves=True)
+    assert default == shown and all(s.curve is None for s in default)
+    rare = -math.log(2/5)
+    np.testing.assert_allclose(shown[0].curve, [0, rare, rare])
+    np.testing.assert_array_equal(shown[1].curve, [0, 0])
+    assert shown[0].area == pytest.approx((.2*.5 + .5)*rare)
+
+
 @pytest.mark.parametrize(("name", "rare", "common"), [
     ("stalling", 0, 10),
     ("eef_translational_stalling", 0, 10),

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 
@@ -34,6 +34,7 @@ class TrajectoryScore:
     quality: float
     reward: float
     rank_in_outcome: int | None = None
+    curve: np.ndarray | None = field(default=None, repr=False, compare=False)
 
 
 def _numeric(value: object, name: str, *, allow_bool: bool = False) -> np.ndarray:
@@ -131,6 +132,7 @@ def score_group(
     reference: Sequence[Trajectory] | None = None, equal_episode_weight: bool = False,
     rarity_measure: str = "area",
     bonus_mode: str = "continuous",
+    return_curves: bool = False,
 ) -> list[TrajectoryScore]:
     """Score one group collected under the same policy, task and initial state.
 
@@ -143,6 +145,8 @@ def score_group(
     regardless of length. Neither option changes the integration measure.
 
     Returns the raw trapezoid area I even when scoring its time average.
+    With return_curves=True, also return its exact unsmoothed integrand on
+    each input episode's own timestamp grid; ranking never changes this curve.
     With ``rarity_measure="per_second"``, use I/(t_last-t_first) before
     computing quality. This excludes unscored derivative warm-up, padding and
     post-terminal time. ``scale`` must be positive and in the chosen units.
@@ -214,7 +218,7 @@ def score_group(
         # 1 + nextafter(1, 0) rounds to 2 under IEEE round-to-nearest. Keep
         # the user's strict upper bound even at that last representable lambda.
         reward = min(episode.success + bonus_weight * quality, float(np.nextafter(2., 1.)))
-        output.append(TrajectoryScore(area, quality, reward))
+        output.append(TrajectoryScore(area, quality, reward, curve=rows.copy() if return_curves else None))
         rarities.append(rarity)
         start = end
     if bonus_mode == "rank":
@@ -227,5 +231,5 @@ def score_group(
             rank = ranks[tr.success][rarity]
             quality = rank / len(group)
             reward = min(tr.success + bonus_weight * quality, float(np.nextafter(2., 1.)))
-            output[i] = TrajectoryScore(output[i].area, quality, reward, rank)
+            output[i] = TrajectoryScore(output[i].area, quality, reward, rank, output[i].curve)
     return output
