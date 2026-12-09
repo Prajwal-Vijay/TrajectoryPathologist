@@ -1,0 +1,3038 @@
+{
+  "arms": [
+    "binary_all",
+    "ecod_rate_rank_all"
+  ],
+  "training_budgets": [
+    0,
+    12,
+    24,
+    36
+  ],
+  "tasks": [
+    {
+      "task_index": 4,
+      "runs": [
+        {
+          "task_index": 4,
+          "seed": 37,
+          "eval_seed": 37,
+          "base_success_rate": 0.75,
+          "arms": {
+            "binary_all": {
+              "training": {
+                "train_rollouts": 36,
+                "train_rollouts_in_updates": 18,
+                "discarded_train_rollouts": 18,
+                "optimizer_steps": 6,
+                "groups_by_outcome": {
+                  "all_success": {
+                    "attempted": 2,
+                    "updated": 0
+                  },
+                  "all_failure": {
+                    "attempted": 1,
+                    "updated": 0
+                  },
+                  "mixed": {
+                    "attempted": 3,
+                    "updated": 3
+                  }
+                },
+                "homogeneous_groups_updated": 0
+              },
+              "learning_curve": [
+                {
+                  "budget": 0,
+                  "optimizer_steps": 0,
+                  "successes": 18,
+                  "episodes": 24,
+                  "success_rate": 0.75
+                },
+                {
+                  "budget": 12,
+                  "optimizer_steps": 4,
+                  "successes": 20,
+                  "episodes": 24,
+                  "success_rate": 0.8333333333333334
+                },
+                {
+                  "budget": 24,
+                  "optimizer_steps": 6,
+                  "successes": 20,
+                  "episodes": 24,
+                  "success_rate": 0.8333333333333334
+                },
+                {
+                  "budget": 36,
+                  "optimizer_steps": 6,
+                  "successes": 20,
+                  "episodes": 24,
+                  "success_rate": 0.8333333333333334
+                }
+              ]
+            },
+            "ecod_rate_rank_all": {
+              "training": {
+                "train_rollouts": 36,
+                "train_rollouts_in_updates": 36,
+                "discarded_train_rollouts": 0,
+                "optimizer_steps": 12,
+                "groups_by_outcome": {
+                  "all_success": {
+                    "attempted": 1,
+                    "updated": 1
+                  },
+                  "all_failure": {
+                    "attempted": 0,
+                    "updated": 0
+                  },
+                  "mixed": {
+                    "attempted": 5,
+                    "updated": 5
+                  }
+                },
+                "homogeneous_groups_updated": 1
+              },
+              "learning_curve": [
+                {
+                  "budget": 0,
+                  "optimizer_steps": 0,
+                  "successes": 18,
+                  "episodes": 24,
+                  "success_rate": 0.75
+                },
+                {
+                  "budget": 12,
+                  "optimizer_steps": 4,
+                  "successes": 14,
+                  "episodes": 24,
+                  "success_rate": 0.5833333333333334
+                },
+                {
+                  "budget": 24,
+                  "optimizer_steps": 8,
+                  "successes": 19,
+                  "episodes": 24,
+                  "success_rate": 0.7916666666666666
+                },
+                {
+                  "budget": 36,
+                  "optimizer_steps": 12,
+                  "successes": 15,
+                  "episodes": 24,
+                  "success_rate": 0.625
+                }
+              ]
+            }
+          },
+          "endpoint_paired_starts": [
+            {
+              "init_state_id": 20,
+              "init_state_sha256": "d0f5b3ef41e430f31563da9a066e27760ca88659c88a458666cc0a2ab515c379",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 0
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 0
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  0,
+                  0
+                ],
+                "ecod_rate_rank_all": [
+                  0,
+                  0
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 21,
+              "init_state_sha256": "668f7f7cb03b69e31bda4509c943c8aec2217940cffbb0d79e4fcb37bce9b6fc",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 1
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 1
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 22,
+              "init_state_sha256": "5575426cad02ef6152950593e6aa0d1057973e35894fb0c49bae92a61467537a",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 2
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 2
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  0
+                ]
+              },
+              "rank_minus_binary": -0.5
+            },
+            {
+              "init_state_id": 23,
+              "init_state_sha256": "65c2b48ca529af0b95b583bc5dfddbe620e8bc8c50908c41cd6439f4e0c6bf70",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 3
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 3
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  0
+                ]
+              },
+              "rank_minus_binary": -0.5
+            },
+            {
+              "init_state_id": 24,
+              "init_state_sha256": "1c80eed3e5cd93886e976c3abca20a47d8d9d3d5a740d8a41ac4ee82b593ea7e",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 4
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 4
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 25,
+              "init_state_sha256": "03d1c204ed0fb5091cbdfd454d57909050ff2eb21270629050165709bccf568c",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 5
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 5
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  0
+                ]
+              },
+              "rank_minus_binary": -0.5
+            },
+            {
+              "init_state_id": 26,
+              "init_state_sha256": "d1031fd40677dad151c6f2a7024841fff2d4e9af641accae011cfd9e69dbe879",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 0
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 0
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 27,
+              "init_state_sha256": "ce873c7dbdd8f1e900eff744af422054ecde933ab29136419b608530722d1b91",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 1
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 1
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  0,
+                  0
+                ]
+              },
+              "rank_minus_binary": -1.0
+            },
+            {
+              "init_state_id": 28,
+              "init_state_sha256": "0c9bfa210a892fca3796006b2ba4c9600a566b6fbde99ca13878178da51234d8",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 2
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 2
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  0,
+                  1
+                ]
+              },
+              "rank_minus_binary": -0.5
+            },
+            {
+              "init_state_id": 29,
+              "init_state_sha256": "fe6b8cb8965ba769c8a7443c983a2ecd496455a0ac2b69f373e6bd8be997d705",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 3
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 3
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  0,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  0
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 30,
+              "init_state_sha256": "a9ff5e5c91cb59e7e048a0bcf29625607eb9f7c8d11ed1bfd889164c10bf1b58",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 4
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 4
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  0,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.5
+            },
+            {
+              "init_state_id": 31,
+              "init_state_sha256": "97c691f958627149b047a28e21d842a0c59d7866e4153b501dac2f11dab265f5",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 5
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 5
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            }
+          ],
+          "exposure": {
+            "matched_eval_starts": 12,
+            "matched_eval_slots": 24,
+            "shared_base_eval_episodes": 24,
+            "post_training_eval_episodes_by_arm": {
+              "binary_all": 72,
+              "ecod_rate_rank_all": 72
+            },
+            "distinct_eval_episodes": 168,
+            "total_train_rollouts": 72,
+            "total_generated_episodes": 240
+          },
+          "primary": {
+            "budget": 36,
+            "rank_minus_binary_success": -0.20833333333333334,
+            "paired_start_bootstrap_95": [
+              -0.4166666666666667,
+              0.0
+            ]
+          },
+          "cost_to_base_plus_10pp": {
+            "target_success": 0.85,
+            "first_measured_budget": {
+              "binary_all": null,
+              "ecod_rate_rank_all": null
+            },
+            "rollouts_saved_by_rank": null
+          },
+          "secondary_cost_to_binary_peak": {
+            "target_success": 0.8333333333333334,
+            "first_measured_budget": {
+              "binary_all": 12,
+              "ecod_rate_rank_all": null
+            },
+            "rollouts_saved_by_rank": null
+          },
+          "observed_joint_improvement": false
+        },
+        {
+          "task_index": 4,
+          "seed": 91,
+          "eval_seed": 37,
+          "base_success_rate": 0.75,
+          "arms": {
+            "binary_all": {
+              "training": {
+                "train_rollouts": 36,
+                "train_rollouts_in_updates": 36,
+                "discarded_train_rollouts": 0,
+                "optimizer_steps": 12,
+                "groups_by_outcome": {
+                  "all_success": {
+                    "attempted": 0,
+                    "updated": 0
+                  },
+                  "all_failure": {
+                    "attempted": 0,
+                    "updated": 0
+                  },
+                  "mixed": {
+                    "attempted": 6,
+                    "updated": 6
+                  }
+                },
+                "homogeneous_groups_updated": 0
+              },
+              "learning_curve": [
+                {
+                  "budget": 0,
+                  "optimizer_steps": 0,
+                  "successes": 18,
+                  "episodes": 24,
+                  "success_rate": 0.75
+                },
+                {
+                  "budget": 12,
+                  "optimizer_steps": 4,
+                  "successes": 17,
+                  "episodes": 24,
+                  "success_rate": 0.7083333333333334
+                },
+                {
+                  "budget": 24,
+                  "optimizer_steps": 8,
+                  "successes": 19,
+                  "episodes": 24,
+                  "success_rate": 0.7916666666666666
+                },
+                {
+                  "budget": 36,
+                  "optimizer_steps": 12,
+                  "successes": 17,
+                  "episodes": 24,
+                  "success_rate": 0.7083333333333334
+                }
+              ]
+            },
+            "ecod_rate_rank_all": {
+              "training": {
+                "train_rollouts": 36,
+                "train_rollouts_in_updates": 36,
+                "discarded_train_rollouts": 0,
+                "optimizer_steps": 12,
+                "groups_by_outcome": {
+                  "all_success": {
+                    "attempted": 2,
+                    "updated": 2
+                  },
+                  "all_failure": {
+                    "attempted": 1,
+                    "updated": 1
+                  },
+                  "mixed": {
+                    "attempted": 3,
+                    "updated": 3
+                  }
+                },
+                "homogeneous_groups_updated": 3
+              },
+              "learning_curve": [
+                {
+                  "budget": 0,
+                  "optimizer_steps": 0,
+                  "successes": 18,
+                  "episodes": 24,
+                  "success_rate": 0.75
+                },
+                {
+                  "budget": 12,
+                  "optimizer_steps": 4,
+                  "successes": 21,
+                  "episodes": 24,
+                  "success_rate": 0.875
+                },
+                {
+                  "budget": 24,
+                  "optimizer_steps": 8,
+                  "successes": 18,
+                  "episodes": 24,
+                  "success_rate": 0.75
+                },
+                {
+                  "budget": 36,
+                  "optimizer_steps": 12,
+                  "successes": 20,
+                  "episodes": 24,
+                  "success_rate": 0.8333333333333334
+                }
+              ]
+            }
+          },
+          "endpoint_paired_starts": [
+            {
+              "init_state_id": 20,
+              "init_state_sha256": "d0f5b3ef41e430f31563da9a066e27760ca88659c88a458666cc0a2ab515c379",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 0
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 0
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  0,
+                  0
+                ],
+                "ecod_rate_rank_all": [
+                  0,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.5
+            },
+            {
+              "init_state_id": 21,
+              "init_state_sha256": "668f7f7cb03b69e31bda4509c943c8aec2217940cffbb0d79e4fcb37bce9b6fc",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 1
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 1
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  0
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  0
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 22,
+              "init_state_sha256": "5575426cad02ef6152950593e6aa0d1057973e35894fb0c49bae92a61467537a",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 2
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 2
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 23,
+              "init_state_sha256": "65c2b48ca529af0b95b583bc5dfddbe620e8bc8c50908c41cd6439f4e0c6bf70",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 3
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 3
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 24,
+              "init_state_sha256": "1c80eed3e5cd93886e976c3abca20a47d8d9d3d5a740d8a41ac4ee82b593ea7e",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 4
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 4
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  0
+                ],
+                "ecod_rate_rank_all": [
+                  0,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 25,
+              "init_state_sha256": "03d1c204ed0fb5091cbdfd454d57909050ff2eb21270629050165709bccf568c",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 5
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 5
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  0
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.5
+            },
+            {
+              "init_state_id": 26,
+              "init_state_sha256": "d1031fd40677dad151c6f2a7024841fff2d4e9af641accae011cfd9e69dbe879",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 0
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 0
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 27,
+              "init_state_sha256": "ce873c7dbdd8f1e900eff744af422054ecde933ab29136419b608530722d1b91",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 1
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 1
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  0,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.5
+            },
+            {
+              "init_state_id": 28,
+              "init_state_sha256": "0c9bfa210a892fca3796006b2ba4c9600a566b6fbde99ca13878178da51234d8",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 2
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 2
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 29,
+              "init_state_sha256": "fe6b8cb8965ba769c8a7443c983a2ecd496455a0ac2b69f373e6bd8be997d705",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 3
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 3
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 30,
+              "init_state_sha256": "a9ff5e5c91cb59e7e048a0bcf29625607eb9f7c8d11ed1bfd889164c10bf1b58",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 4
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 4
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  0,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  0
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 31,
+              "init_state_sha256": "97c691f958627149b047a28e21d842a0c59d7866e4153b501dac2f11dab265f5",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 5
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 5
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            }
+          ],
+          "exposure": {
+            "matched_eval_starts": 12,
+            "matched_eval_slots": 24,
+            "shared_base_eval_episodes": 24,
+            "post_training_eval_episodes_by_arm": {
+              "binary_all": 72,
+              "ecod_rate_rank_all": 72
+            },
+            "distinct_eval_episodes": 168,
+            "total_train_rollouts": 72,
+            "total_generated_episodes": 240
+          },
+          "primary": {
+            "budget": 36,
+            "rank_minus_binary_success": 0.125,
+            "paired_start_bootstrap_95": [
+              0.0,
+              0.25
+            ]
+          },
+          "cost_to_base_plus_10pp": {
+            "target_success": 0.85,
+            "first_measured_budget": {
+              "binary_all": null,
+              "ecod_rate_rank_all": 12
+            },
+            "rollouts_saved_by_rank": null
+          },
+          "secondary_cost_to_binary_peak": {
+            "target_success": 0.7916666666666666,
+            "first_measured_budget": {
+              "binary_all": 24,
+              "ecod_rate_rank_all": 12
+            },
+            "rollouts_saved_by_rank": 12
+          },
+          "observed_joint_improvement": false
+        }
+      ],
+      "seed_mean": {
+        "training_seeds": [
+          37,
+          91
+        ],
+        "learning_curves": {
+          "binary_all": {
+            "0": 0.75,
+            "12": 0.7708333333333334,
+            "24": 0.8125,
+            "36": 0.7708333333333334
+          },
+          "ecod_rate_rank_all": {
+            "0": 0.75,
+            "12": 0.7291666666666666,
+            "24": 0.7708333333333334,
+            "36": 0.7291666666666666
+          }
+        },
+        "final_rank_minus_binary": -0.041666666666666664,
+        "paired_start_bootstrap_95": [
+          -0.14583333333333334,
+          0.0625
+        ],
+        "cost_to_base_plus_10pp": {
+          "target_success": 0.85,
+          "first_measured_budget": {
+            "binary_all": null,
+            "ecod_rate_rank_all": null
+          },
+          "rollouts_saved_by_rank": null
+        },
+        "secondary_cost_to_binary_peak": {
+          "target_success": 0.8125,
+          "first_measured_budget": {
+            "binary_all": 24,
+            "ecod_rate_rank_all": null
+          },
+          "rollouts_saved_by_rank": null
+        },
+        "observed_joint_improvement": false
+      },
+      "figure": "learning_curve_task_4.png"
+    },
+    {
+      "task_index": 7,
+      "runs": [
+        {
+          "task_index": 7,
+          "seed": 37,
+          "eval_seed": 37,
+          "base_success_rate": 0.9583333333333334,
+          "arms": {
+            "binary_all": {
+              "training": {
+                "train_rollouts": 36,
+                "train_rollouts_in_updates": 18,
+                "discarded_train_rollouts": 18,
+                "optimizer_steps": 6,
+                "groups_by_outcome": {
+                  "all_success": {
+                    "attempted": 3,
+                    "updated": 0
+                  },
+                  "all_failure": {
+                    "attempted": 0,
+                    "updated": 0
+                  },
+                  "mixed": {
+                    "attempted": 3,
+                    "updated": 3
+                  }
+                },
+                "homogeneous_groups_updated": 0
+              },
+              "learning_curve": [
+                {
+                  "budget": 0,
+                  "optimizer_steps": 0,
+                  "successes": 23,
+                  "episodes": 24,
+                  "success_rate": 0.9583333333333334
+                },
+                {
+                  "budget": 12,
+                  "optimizer_steps": 2,
+                  "successes": 22,
+                  "episodes": 24,
+                  "success_rate": 0.9166666666666666
+                },
+                {
+                  "budget": 24,
+                  "optimizer_steps": 6,
+                  "successes": 22,
+                  "episodes": 24,
+                  "success_rate": 0.9166666666666666
+                },
+                {
+                  "budget": 36,
+                  "optimizer_steps": 6,
+                  "successes": 22,
+                  "episodes": 24,
+                  "success_rate": 0.9166666666666666
+                }
+              ]
+            },
+            "ecod_rate_rank_all": {
+              "training": {
+                "train_rollouts": 36,
+                "train_rollouts_in_updates": 36,
+                "discarded_train_rollouts": 0,
+                "optimizer_steps": 12,
+                "groups_by_outcome": {
+                  "all_success": {
+                    "attempted": 3,
+                    "updated": 3
+                  },
+                  "all_failure": {
+                    "attempted": 0,
+                    "updated": 0
+                  },
+                  "mixed": {
+                    "attempted": 3,
+                    "updated": 3
+                  }
+                },
+                "homogeneous_groups_updated": 3
+              },
+              "learning_curve": [
+                {
+                  "budget": 0,
+                  "optimizer_steps": 0,
+                  "successes": 23,
+                  "episodes": 24,
+                  "success_rate": 0.9583333333333334
+                },
+                {
+                  "budget": 12,
+                  "optimizer_steps": 4,
+                  "successes": 22,
+                  "episodes": 24,
+                  "success_rate": 0.9166666666666666
+                },
+                {
+                  "budget": 24,
+                  "optimizer_steps": 8,
+                  "successes": 22,
+                  "episodes": 24,
+                  "success_rate": 0.9166666666666666
+                },
+                {
+                  "budget": 36,
+                  "optimizer_steps": 12,
+                  "successes": 20,
+                  "episodes": 24,
+                  "success_rate": 0.8333333333333334
+                }
+              ]
+            }
+          },
+          "endpoint_paired_starts": [
+            {
+              "init_state_id": 20,
+              "init_state_sha256": "d6b3ec370a6675e398c601bb5e89f89e8d641de5b9b1703e5cf6fe561f29bf1a",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 0
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 0
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 21,
+              "init_state_sha256": "5910216bd2c03fc96a45fcb1d6770311b45aa634fbdbe7fac12d010f2fe42cd2",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 1
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 1
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  0
+                ]
+              },
+              "rank_minus_binary": -0.5
+            },
+            {
+              "init_state_id": 22,
+              "init_state_sha256": "b556854c0de5e8654b34c6757c46b24ad1dfcce10ffa9c2f0512465811232c55",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 2
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 2
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 23,
+              "init_state_sha256": "523ba922ed9b2e1eb9e11555953688e013fb65e42f8ee383b4f9866ac7755370",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 3
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 3
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  0
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.5
+            },
+            {
+              "init_state_id": 24,
+              "init_state_sha256": "5ba67c5a8fcf446475566b75f26bcbd0ec0ba2ec1c7fc1c733d6e4b36ce63a96",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 4
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 4
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  0
+                ]
+              },
+              "rank_minus_binary": -0.5
+            },
+            {
+              "init_state_id": 25,
+              "init_state_sha256": "ec0739ab50bbb2ce1d40af24dcb12469a152dd45cc1240d9e7b3f5822ffdf0cc",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 5
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 5
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 26,
+              "init_state_sha256": "02cc7081e1099c191b9de79c9ebf6e78de4a649be0e349bd1302cc78297c1319",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 0
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 0
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 27,
+              "init_state_sha256": "fbccfa339438a1d19aad806fb2d3d84d8343688be62102ae3975501a3caa533a",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 1
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 1
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  0,
+                  1
+                ]
+              },
+              "rank_minus_binary": -0.5
+            },
+            {
+              "init_state_id": 28,
+              "init_state_sha256": "b24a5ee2b5f1636409bd4d495f1f641a6ab870b7a57a6ac056cb76b5772113c8",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 2
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 2
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 29,
+              "init_state_sha256": "a3ae42f71736168d61c98fcb018cc5ce4e7bb3d2707ce16ec1dbab48084ca8ce",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 3
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 3
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 30,
+              "init_state_sha256": "417e83c3deccefd38c424b319eeaefdff20e846350dbf53f45d337c3b8daf8d5",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 4
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 4
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  0
+                ]
+              },
+              "rank_minus_binary": -0.5
+            },
+            {
+              "init_state_id": 31,
+              "init_state_sha256": "b2ab929523afab5f444f7646150048309e3115e62be654c4dcedb44d763da48b",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 5
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 5
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  0
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.5
+            }
+          ],
+          "exposure": {
+            "matched_eval_starts": 12,
+            "matched_eval_slots": 24,
+            "shared_base_eval_episodes": 24,
+            "post_training_eval_episodes_by_arm": {
+              "binary_all": 72,
+              "ecod_rate_rank_all": 72
+            },
+            "distinct_eval_episodes": 168,
+            "total_train_rollouts": 72,
+            "total_generated_episodes": 240
+          },
+          "primary": {
+            "budget": 36,
+            "rank_minus_binary_success": -0.08333333333333333,
+            "paired_start_bootstrap_95": [
+              -0.25,
+              0.125
+            ]
+          },
+          "cost_to_base_plus_10pp": {
+            "target_success": 1.0583333333333333,
+            "first_measured_budget": {
+              "binary_all": null,
+              "ecod_rate_rank_all": null
+            },
+            "rollouts_saved_by_rank": null
+          },
+          "secondary_cost_to_binary_peak": {
+            "target_success": 0.9583333333333334,
+            "first_measured_budget": {
+              "binary_all": 0,
+              "ecod_rate_rank_all": 0
+            },
+            "rollouts_saved_by_rank": 0
+          },
+          "observed_joint_improvement": false
+        },
+        {
+          "task_index": 7,
+          "seed": 91,
+          "eval_seed": 37,
+          "base_success_rate": 0.9583333333333334,
+          "arms": {
+            "binary_all": {
+              "training": {
+                "train_rollouts": 36,
+                "train_rollouts_in_updates": 24,
+                "discarded_train_rollouts": 12,
+                "optimizer_steps": 8,
+                "groups_by_outcome": {
+                  "all_success": {
+                    "attempted": 2,
+                    "updated": 0
+                  },
+                  "all_failure": {
+                    "attempted": 0,
+                    "updated": 0
+                  },
+                  "mixed": {
+                    "attempted": 4,
+                    "updated": 4
+                  }
+                },
+                "homogeneous_groups_updated": 0
+              },
+              "learning_curve": [
+                {
+                  "budget": 0,
+                  "optimizer_steps": 0,
+                  "successes": 23,
+                  "episodes": 24,
+                  "success_rate": 0.9583333333333334
+                },
+                {
+                  "budget": 12,
+                  "optimizer_steps": 2,
+                  "successes": 23,
+                  "episodes": 24,
+                  "success_rate": 0.9583333333333334
+                },
+                {
+                  "budget": 24,
+                  "optimizer_steps": 6,
+                  "successes": 23,
+                  "episodes": 24,
+                  "success_rate": 0.9583333333333334
+                },
+                {
+                  "budget": 36,
+                  "optimizer_steps": 8,
+                  "successes": 20,
+                  "episodes": 24,
+                  "success_rate": 0.8333333333333334
+                }
+              ]
+            },
+            "ecod_rate_rank_all": {
+              "training": {
+                "train_rollouts": 36,
+                "train_rollouts_in_updates": 36,
+                "discarded_train_rollouts": 0,
+                "optimizer_steps": 12,
+                "groups_by_outcome": {
+                  "all_success": {
+                    "attempted": 1,
+                    "updated": 1
+                  },
+                  "all_failure": {
+                    "attempted": 0,
+                    "updated": 0
+                  },
+                  "mixed": {
+                    "attempted": 5,
+                    "updated": 5
+                  }
+                },
+                "homogeneous_groups_updated": 1
+              },
+              "learning_curve": [
+                {
+                  "budget": 0,
+                  "optimizer_steps": 0,
+                  "successes": 23,
+                  "episodes": 24,
+                  "success_rate": 0.9583333333333334
+                },
+                {
+                  "budget": 12,
+                  "optimizer_steps": 4,
+                  "successes": 22,
+                  "episodes": 24,
+                  "success_rate": 0.9166666666666666
+                },
+                {
+                  "budget": 24,
+                  "optimizer_steps": 8,
+                  "successes": 23,
+                  "episodes": 24,
+                  "success_rate": 0.9583333333333334
+                },
+                {
+                  "budget": 36,
+                  "optimizer_steps": 12,
+                  "successes": 19,
+                  "episodes": 24,
+                  "success_rate": 0.7916666666666666
+                }
+              ]
+            }
+          },
+          "endpoint_paired_starts": [
+            {
+              "init_state_id": 20,
+              "init_state_sha256": "d6b3ec370a6675e398c601bb5e89f89e8d641de5b9b1703e5cf6fe561f29bf1a",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 0
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 0
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 21,
+              "init_state_sha256": "5910216bd2c03fc96a45fcb1d6770311b45aa634fbdbe7fac12d010f2fe42cd2",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 1
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 1
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  0
+                ]
+              },
+              "rank_minus_binary": -0.5
+            },
+            {
+              "init_state_id": 22,
+              "init_state_sha256": "b556854c0de5e8654b34c6757c46b24ad1dfcce10ffa9c2f0512465811232c55",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 2
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 2
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 23,
+              "init_state_sha256": "523ba922ed9b2e1eb9e11555953688e013fb65e42f8ee383b4f9866ac7755370",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 3
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 3
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 24,
+              "init_state_sha256": "5ba67c5a8fcf446475566b75f26bcbd0ec0ba2ec1c7fc1c733d6e4b36ce63a96",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 4
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 4
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 25,
+              "init_state_sha256": "ec0739ab50bbb2ce1d40af24dcb12469a152dd45cc1240d9e7b3f5822ffdf0cc",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 5
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 5
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 26,
+              "init_state_sha256": "02cc7081e1099c191b9de79c9ebf6e78de4a649be0e349bd1302cc78297c1319",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 0
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 0
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  0
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.5
+            },
+            {
+              "init_state_id": 27,
+              "init_state_sha256": "fbccfa339438a1d19aad806fb2d3d84d8343688be62102ae3975501a3caa533a",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 1
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 1
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  0,
+                  0
+                ]
+              },
+              "rank_minus_binary": -1.0
+            },
+            {
+              "init_state_id": 28,
+              "init_state_sha256": "b24a5ee2b5f1636409bd4d495f1f641a6ab870b7a57a6ac056cb76b5772113c8",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 2
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 2
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  0
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.5
+            },
+            {
+              "init_state_id": 29,
+              "init_state_sha256": "a3ae42f71736168d61c98fcb018cc5ce4e7bb3d2707ce16ec1dbab48084ca8ce",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 3
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 3
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  0,
+                  0
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  0
+                ]
+              },
+              "rank_minus_binary": 0.5
+            },
+            {
+              "init_state_id": 30,
+              "init_state_sha256": "417e83c3deccefd38c424b319eeaefdff20e846350dbf53f45d337c3b8daf8d5",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 4
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 4
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  0
+                ]
+              },
+              "rank_minus_binary": -0.5
+            },
+            {
+              "init_state_id": 31,
+              "init_state_sha256": "b2ab929523afab5f444f7646150048309e3115e62be654c4dcedb44d763da48b",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 5
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 5
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            }
+          ],
+          "exposure": {
+            "matched_eval_starts": 12,
+            "matched_eval_slots": 24,
+            "shared_base_eval_episodes": 24,
+            "post_training_eval_episodes_by_arm": {
+              "binary_all": 72,
+              "ecod_rate_rank_all": 72
+            },
+            "distinct_eval_episodes": 168,
+            "total_train_rollouts": 72,
+            "total_generated_episodes": 240
+          },
+          "primary": {
+            "budget": 36,
+            "rank_minus_binary_success": -0.041666666666666664,
+            "paired_start_bootstrap_95": [
+              -0.2916666666666667,
+              0.20833333333333334
+            ]
+          },
+          "cost_to_base_plus_10pp": {
+            "target_success": 1.0583333333333333,
+            "first_measured_budget": {
+              "binary_all": null,
+              "ecod_rate_rank_all": null
+            },
+            "rollouts_saved_by_rank": null
+          },
+          "secondary_cost_to_binary_peak": {
+            "target_success": 0.9583333333333334,
+            "first_measured_budget": {
+              "binary_all": 0,
+              "ecod_rate_rank_all": 0
+            },
+            "rollouts_saved_by_rank": 0
+          },
+          "observed_joint_improvement": false
+        }
+      ],
+      "seed_mean": {
+        "training_seeds": [
+          37,
+          91
+        ],
+        "learning_curves": {
+          "binary_all": {
+            "0": 0.9583333333333334,
+            "12": 0.9375,
+            "24": 0.9375,
+            "36": 0.875
+          },
+          "ecod_rate_rank_all": {
+            "0": 0.9583333333333334,
+            "12": 0.9166666666666666,
+            "24": 0.9375,
+            "36": 0.8125
+          }
+        },
+        "final_rank_minus_binary": -0.0625,
+        "paired_start_bootstrap_95": [
+          -0.2708333333333333,
+          0.125
+        ],
+        "cost_to_base_plus_10pp": {
+          "target_success": 1.0583333333333333,
+          "first_measured_budget": {
+            "binary_all": null,
+            "ecod_rate_rank_all": null
+          },
+          "rollouts_saved_by_rank": null
+        },
+        "secondary_cost_to_binary_peak": {
+          "target_success": 0.9583333333333334,
+          "first_measured_budget": {
+            "binary_all": 0,
+            "ecod_rate_rank_all": 0
+          },
+          "rollouts_saved_by_rank": 0
+        },
+        "observed_joint_improvement": false
+      },
+      "figure": "learning_curve_task_7.png"
+    },
+    {
+      "task_index": 9,
+      "runs": [
+        {
+          "task_index": 9,
+          "seed": 37,
+          "eval_seed": 37,
+          "base_success_rate": 0.7916666666666666,
+          "arms": {
+            "binary_all": {
+              "training": {
+                "train_rollouts": 36,
+                "train_rollouts_in_updates": 30,
+                "discarded_train_rollouts": 6,
+                "optimizer_steps": 10,
+                "groups_by_outcome": {
+                  "all_success": {
+                    "attempted": 1,
+                    "updated": 0
+                  },
+                  "all_failure": {
+                    "attempted": 0,
+                    "updated": 0
+                  },
+                  "mixed": {
+                    "attempted": 5,
+                    "updated": 5
+                  }
+                },
+                "homogeneous_groups_updated": 0
+              },
+              "learning_curve": [
+                {
+                  "budget": 0,
+                  "optimizer_steps": 0,
+                  "successes": 19,
+                  "episodes": 24,
+                  "success_rate": 0.7916666666666666
+                },
+                {
+                  "budget": 12,
+                  "optimizer_steps": 4,
+                  "successes": 19,
+                  "episodes": 24,
+                  "success_rate": 0.7916666666666666
+                },
+                {
+                  "budget": 24,
+                  "optimizer_steps": 6,
+                  "successes": 18,
+                  "episodes": 24,
+                  "success_rate": 0.75
+                },
+                {
+                  "budget": 36,
+                  "optimizer_steps": 10,
+                  "successes": 20,
+                  "episodes": 24,
+                  "success_rate": 0.8333333333333334
+                }
+              ]
+            },
+            "ecod_rate_rank_all": {
+              "training": {
+                "train_rollouts": 36,
+                "train_rollouts_in_updates": 36,
+                "discarded_train_rollouts": 0,
+                "optimizer_steps": 12,
+                "groups_by_outcome": {
+                  "all_success": {
+                    "attempted": 3,
+                    "updated": 3
+                  },
+                  "all_failure": {
+                    "attempted": 0,
+                    "updated": 0
+                  },
+                  "mixed": {
+                    "attempted": 3,
+                    "updated": 3
+                  }
+                },
+                "homogeneous_groups_updated": 3
+              },
+              "learning_curve": [
+                {
+                  "budget": 0,
+                  "optimizer_steps": 0,
+                  "successes": 19,
+                  "episodes": 24,
+                  "success_rate": 0.7916666666666666
+                },
+                {
+                  "budget": 12,
+                  "optimizer_steps": 4,
+                  "successes": 18,
+                  "episodes": 24,
+                  "success_rate": 0.75
+                },
+                {
+                  "budget": 24,
+                  "optimizer_steps": 8,
+                  "successes": 19,
+                  "episodes": 24,
+                  "success_rate": 0.7916666666666666
+                },
+                {
+                  "budget": 36,
+                  "optimizer_steps": 12,
+                  "successes": 22,
+                  "episodes": 24,
+                  "success_rate": 0.9166666666666666
+                }
+              ]
+            }
+          },
+          "endpoint_paired_starts": [
+            {
+              "init_state_id": 20,
+              "init_state_sha256": "a09706f99ec1511ad8780087d437d4b081e29c9f434ade2012b123f66d29e9ff",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 0
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 0
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 21,
+              "init_state_sha256": "9c8273098bc2cb8ac62f543072f5c6c7ebda329dbbe8f487f502d5b53fbd007d",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 1
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 1
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 22,
+              "init_state_sha256": "2dd7d961de0fbb8ebac7cd7fefcb6eee9b64f4f7635e2756dc49054d76346ff2",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 2
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 2
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  0,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.5
+            },
+            {
+              "init_state_id": 23,
+              "init_state_sha256": "cbd2daffddbc41702e774237dbe2fddee49e25b3ee78bfdf478e912199243a5e",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 3
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 3
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 24,
+              "init_state_sha256": "89d16aab905660b854c38a6410fab368b0b75f5813e2f1315ab7bb2d034c47ec",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 4
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 4
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 25,
+              "init_state_sha256": "726f2efe79dbd5782a1fd4443de324656310324432b379beb6d81b87dc5ce4fc",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 5
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 5
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  0,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.5
+            },
+            {
+              "init_state_id": 26,
+              "init_state_sha256": "7ecffdc9343cf3f395a2829eea758129a9c7af83f17edea3636eb02a5b16a2b7",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 0
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 0
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  0,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  0,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 27,
+              "init_state_sha256": "c407a9c58f44356e920e5ceb9aa48299229a3093ff71a7896eec26f9e6814165",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 1
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 1
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 28,
+              "init_state_sha256": "e6a7acce2a6af64e3f2308e77f2379a58167384f85df7d6aba5d0b8c004701d3",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 2
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 2
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  0
+                ]
+              },
+              "rank_minus_binary": -0.5
+            },
+            {
+              "init_state_id": 29,
+              "init_state_sha256": "61fd2b67cb62203485aeb10fe5b26a73c5d9644ad4b76a4ec12d1db80a9997c8",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 3
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 3
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  0,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.5
+            },
+            {
+              "init_state_id": 30,
+              "init_state_sha256": "c4963f7954cca37a95cf1a9c7dc9db06382e2551ff53dabaeed405b9d1e96250",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 4
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 4
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 31,
+              "init_state_sha256": "bd7bee296d6f957b11d280a12d619bd0d3c7ed34d893121d637a9b780c23f7ef",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 5
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 5
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            }
+          ],
+          "exposure": {
+            "matched_eval_starts": 12,
+            "matched_eval_slots": 24,
+            "shared_base_eval_episodes": 24,
+            "post_training_eval_episodes_by_arm": {
+              "binary_all": 72,
+              "ecod_rate_rank_all": 72
+            },
+            "distinct_eval_episodes": 168,
+            "total_train_rollouts": 72,
+            "total_generated_episodes": 240
+          },
+          "primary": {
+            "budget": 36,
+            "rank_minus_binary_success": 0.08333333333333333,
+            "paired_start_bootstrap_95": [
+              -0.08333333333333333,
+              0.25
+            ]
+          },
+          "cost_to_base_plus_10pp": {
+            "target_success": 0.8916666666666667,
+            "first_measured_budget": {
+              "binary_all": null,
+              "ecod_rate_rank_all": 36
+            },
+            "rollouts_saved_by_rank": null
+          },
+          "secondary_cost_to_binary_peak": {
+            "target_success": 0.8333333333333334,
+            "first_measured_budget": {
+              "binary_all": 36,
+              "ecod_rate_rank_all": 36
+            },
+            "rollouts_saved_by_rank": 0
+          },
+          "observed_joint_improvement": false
+        },
+        {
+          "task_index": 9,
+          "seed": 91,
+          "eval_seed": 37,
+          "base_success_rate": 0.7916666666666666,
+          "arms": {
+            "binary_all": {
+              "training": {
+                "train_rollouts": 36,
+                "train_rollouts_in_updates": 12,
+                "discarded_train_rollouts": 24,
+                "optimizer_steps": 4,
+                "groups_by_outcome": {
+                  "all_success": {
+                    "attempted": 4,
+                    "updated": 0
+                  },
+                  "all_failure": {
+                    "attempted": 0,
+                    "updated": 0
+                  },
+                  "mixed": {
+                    "attempted": 2,
+                    "updated": 2
+                  }
+                },
+                "homogeneous_groups_updated": 0
+              },
+              "learning_curve": [
+                {
+                  "budget": 0,
+                  "optimizer_steps": 0,
+                  "successes": 19,
+                  "episodes": 24,
+                  "success_rate": 0.7916666666666666
+                },
+                {
+                  "budget": 12,
+                  "optimizer_steps": 2,
+                  "successes": 17,
+                  "episodes": 24,
+                  "success_rate": 0.7083333333333334
+                },
+                {
+                  "budget": 24,
+                  "optimizer_steps": 2,
+                  "successes": 17,
+                  "episodes": 24,
+                  "success_rate": 0.7083333333333334
+                },
+                {
+                  "budget": 36,
+                  "optimizer_steps": 4,
+                  "successes": 17,
+                  "episodes": 24,
+                  "success_rate": 0.7083333333333334
+                }
+              ]
+            },
+            "ecod_rate_rank_all": {
+              "training": {
+                "train_rollouts": 36,
+                "train_rollouts_in_updates": 36,
+                "discarded_train_rollouts": 0,
+                "optimizer_steps": 12,
+                "groups_by_outcome": {
+                  "all_success": {
+                    "attempted": 3,
+                    "updated": 3
+                  },
+                  "all_failure": {
+                    "attempted": 0,
+                    "updated": 0
+                  },
+                  "mixed": {
+                    "attempted": 3,
+                    "updated": 3
+                  }
+                },
+                "homogeneous_groups_updated": 3
+              },
+              "learning_curve": [
+                {
+                  "budget": 0,
+                  "optimizer_steps": 0,
+                  "successes": 19,
+                  "episodes": 24,
+                  "success_rate": 0.7916666666666666
+                },
+                {
+                  "budget": 12,
+                  "optimizer_steps": 4,
+                  "successes": 22,
+                  "episodes": 24,
+                  "success_rate": 0.9166666666666666
+                },
+                {
+                  "budget": 24,
+                  "optimizer_steps": 8,
+                  "successes": 19,
+                  "episodes": 24,
+                  "success_rate": 0.7916666666666666
+                },
+                {
+                  "budget": 36,
+                  "optimizer_steps": 12,
+                  "successes": 19,
+                  "episodes": 24,
+                  "success_rate": 0.7916666666666666
+                }
+              ]
+            }
+          },
+          "endpoint_paired_starts": [
+            {
+              "init_state_id": 20,
+              "init_state_sha256": "a09706f99ec1511ad8780087d437d4b081e29c9f434ade2012b123f66d29e9ff",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 0
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 0
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 21,
+              "init_state_sha256": "9c8273098bc2cb8ac62f543072f5c6c7ebda329dbbe8f487f502d5b53fbd007d",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 1
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 1
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 22,
+              "init_state_sha256": "2dd7d961de0fbb8ebac7cd7fefcb6eee9b64f4f7635e2756dc49054d76346ff2",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 2
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 2
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  0,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.5
+            },
+            {
+              "init_state_id": 23,
+              "init_state_sha256": "cbd2daffddbc41702e774237dbe2fddee49e25b3ee78bfdf478e912199243a5e",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 3
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 3
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 24,
+              "init_state_sha256": "89d16aab905660b854c38a6410fab368b0b75f5813e2f1315ab7bb2d034c47ec",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 4
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 4
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  0
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.5
+            },
+            {
+              "init_state_id": 25,
+              "init_state_sha256": "726f2efe79dbd5782a1fd4443de324656310324432b379beb6d81b87dc5ce4fc",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 3396491553,
+                  "rng_slot": 5
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 1504497841,
+                  "rng_slot": 5
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 26,
+              "init_state_sha256": "7ecffdc9343cf3f395a2829eea758129a9c7af83f17edea3636eb02a5b16a2b7",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 0
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 0
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  0,
+                  0
+                ],
+                "ecod_rate_rank_all": [
+                  0,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.5
+            },
+            {
+              "init_state_id": 27,
+              "init_state_sha256": "c407a9c58f44356e920e5ceb9aa48299229a3093ff71a7896eec26f9e6814165",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 1
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 1
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  0
+                ]
+              },
+              "rank_minus_binary": -0.5
+            },
+            {
+              "init_state_id": 28,
+              "init_state_sha256": "e6a7acce2a6af64e3f2308e77f2379a58167384f85df7d6aba5d0b8c004701d3",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 2
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 2
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  0,
+                  0
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  0
+                ]
+              },
+              "rank_minus_binary": 0.5
+            },
+            {
+              "init_state_id": 29,
+              "init_state_sha256": "61fd2b67cb62203485aeb10fe5b26a73c5d9644ad4b76a4ec12d1db80a9997c8",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 3
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 3
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  0,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  0
+                ]
+              },
+              "rank_minus_binary": 0.0
+            },
+            {
+              "init_state_id": 30,
+              "init_state_sha256": "c4963f7954cca37a95cf1a9c7dc9db06382e2551ff53dabaeed405b9d1e96250",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 4
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 4
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  0,
+                  1
+                ]
+              },
+              "rank_minus_binary": -0.5
+            },
+            {
+              "init_state_id": 31,
+              "init_state_sha256": "bd7bee296d6f957b11d280a12d619bd0d3c7ed34d893121d637a9b780c23f7ef",
+              "rng_by_eval_slot": [
+                {
+                  "eval_slot": 0,
+                  "group_seed": 2706095745,
+                  "rng_slot": 5
+                },
+                {
+                  "eval_slot": 1,
+                  "group_seed": 527606407,
+                  "rng_slot": 5
+                }
+              ],
+              "endpoint_outcomes": {
+                "binary_all": [
+                  1,
+                  1
+                ],
+                "ecod_rate_rank_all": [
+                  1,
+                  1
+                ]
+              },
+              "rank_minus_binary": 0.0
+            }
+          ],
+          "exposure": {
+            "matched_eval_starts": 12,
+            "matched_eval_slots": 24,
+            "shared_base_eval_episodes": 24,
+            "post_training_eval_episodes_by_arm": {
+              "binary_all": 72,
+              "ecod_rate_rank_all": 72
+            },
+            "distinct_eval_episodes": 168,
+            "total_train_rollouts": 72,
+            "total_generated_episodes": 240
+          },
+          "primary": {
+            "budget": 36,
+            "rank_minus_binary_success": 0.08333333333333333,
+            "paired_start_bootstrap_95": [
+              -0.125,
+              0.2916666666666667
+            ]
+          },
+          "cost_to_base_plus_10pp": {
+            "target_success": 0.8916666666666667,
+            "first_measured_budget": {
+              "binary_all": null,
+              "ecod_rate_rank_all": 12
+            },
+            "rollouts_saved_by_rank": null
+          },
+          "secondary_cost_to_binary_peak": {
+            "target_success": 0.7916666666666666,
+            "first_measured_budget": {
+              "binary_all": 0,
+              "ecod_rate_rank_all": 0
+            },
+            "rollouts_saved_by_rank": 0
+          },
+          "observed_joint_improvement": false
+        }
+      ],
+      "seed_mean": {
+        "training_seeds": [
+          37,
+          91
+        ],
+        "learning_curves": {
+          "binary_all": {
+            "0": 0.7916666666666666,
+            "12": 0.75,
+            "24": 0.7291666666666666,
+            "36": 0.7708333333333334
+          },
+          "ecod_rate_rank_all": {
+            "0": 0.7916666666666666,
+            "12": 0.8333333333333334,
+            "24": 0.7916666666666666,
+            "36": 0.8541666666666666
+          }
+        },
+        "final_rank_minus_binary": 0.08333333333333333,
+        "paired_start_bootstrap_95": [
+          -0.041666666666666664,
+          0.20833333333333334
+        ],
+        "cost_to_base_plus_10pp": {
+          "target_success": 0.8916666666666667,
+          "first_measured_budget": {
+            "binary_all": null,
+            "ecod_rate_rank_all": null
+          },
+          "rollouts_saved_by_rank": null
+        },
+        "secondary_cost_to_binary_peak": {
+          "target_success": 0.7916666666666666,
+          "first_measured_budget": {
+            "binary_all": 0,
+            "ecod_rate_rank_all": 0
+          },
+          "rollouts_saved_by_rank": 0
+        },
+        "observed_joint_improvement": false
+      },
+      "figure": "learning_curve_task_9.png"
+    }
+  ],
+  "exposure_across_input_runs": {
+    "total_train_rollouts": 432,
+    "shared_base_eval_episodes": 144,
+    "distinct_eval_episodes": 1008,
+    "total_generated_episodes": 1440,
+    "discarded_train_rollouts": 78
+  },
+  "runs_with_observed_joint_improvement": 0,
+  "total_task_seed_runs": 6,
+  "method": {
+    "primary": "Rank minus outcome-only held-out binary success at exactly 36 generated training trajectories. Pair both slots within start, then weight starts equally. Seeds and tasks are reported separately.",
+    "uncertainty": "Descriptive paired-start percentile interval: 10000 bootstrap resamples (seed 1287). Conditional on these policies, not across training seeds.",
+    "cost": "First measured budget meeting the shared base rate + 10 percentage points. No interpolation or ceiling clamp; null means unreached. Signed savings = binary cost minus rank cost when both reached.",
+    "secondary": "Same rule at the highest observed binary rate, including the zero-cost shared baseline.",
+    "joint": "Descriptive, per task/seed only: positive primary difference AND positive measured savings at the base + 10pp target. Secondary peaks do not establish joint improvement.",
+    "seed_mean": "Per-task snapshot of equally weighted seed curves. Compare costs on the mean curve at the same generated-rollout budget per seed, without dropping runs that miss the target. The paired interval resamples held-out starts jointly across these seeds, not training seeds.",
+    "exposure": "Counts completed task/seed roots only; separate task-screening episodes are not included. The two arms share one base evaluation per root. Each later arm/checkpoint ran its own held-out episodes on the same RNG keys. Only training draws, including discarded draws, enter rollout cost."
+  }
+}

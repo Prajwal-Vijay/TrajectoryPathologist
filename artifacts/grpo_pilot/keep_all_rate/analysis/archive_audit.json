@@ -1,0 +1,12 @@
+{
+  "verified_train_archives": 432,
+  "verified_eval_archives": 1008,
+  "maximum_absolute_scoring_disagreement": 0.0,
+  "ranked_homogeneous_groups_with_nonzero_gradient": {
+    "all_success": 13,
+    "all_failure": 1
+  },
+  "screening_rollouts": 96,
+  "excluded_reset_drift_pretraining_attempts": 18,
+  "total_generated_including_overhead": 1554
+}
