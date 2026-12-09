@@ -33,6 +33,7 @@ class TrajectoryScore:
     area: float
     quality: float
     reward: float
+    rank_in_outcome: int | None = None
 
 
 def _numeric(value: object, name: str, *, allow_bool: bool = False) -> np.ndarray:
@@ -129,6 +130,7 @@ def score_group(
     trajectories: Sequence[Trajectory], *, scale: float, bonus_weight: float = 0.1,
     reference: Sequence[Trajectory] | None = None, equal_episode_weight: bool = False,
     rarity_measure: str = "area",
+    bonus_mode: str = "continuous",
 ) -> list[TrajectoryScore]:
     """Score one group collected under the same policy, task and initial state.
 
@@ -144,6 +146,12 @@ def score_group(
     With ``rarity_measure="per_second"``, use I/(t_last-t_first) before
     computing quality. This excludes unscored derivative warm-up, padding and
     post-terminal time. ``scale`` must be positive and in the chosen units.
+
+    With ``bonus_mode="rank"``, use descending dense ranks separately within
+    each outcome (largest rarity = rank 1, exact ties share rank). For group
+    size G, Q = rank / G and R = success + bonus_weight * Q. A target increment
+    of 0.1 therefore uses bonus_weight = 0.1 * G (<1). No calibration scale
+    enters the ordinal bonus and neither input order nor RNG slot breaks ties.
     """
     scale = _scalar(scale, "scale")
     bonus_weight = _scalar(bonus_weight, "bonus_weight")
@@ -151,6 +159,8 @@ def score_group(
         raise ValueError("scale must be positive and bonus_weight must be in [0, 1)")
     if rarity_measure not in ("area", "per_second"):
         raise ValueError("rarity_measure must be 'area' or 'per_second'")
+    if bonus_mode not in ("continuous", "rank"):
+        raise ValueError("bonus_mode must be 'continuous' or 'rank'")
     if not isinstance(equal_episode_weight, (bool, np.bool_)):
         raise ValueError("equal_episode_weight must be boolean")
     group = _validated(trajectories, "trajectories")
@@ -178,6 +188,7 @@ def score_group(
     scores = totals.max(axis=0)
 
     output = []
+    rarities = []
     start = 0
     for episode in group:
         end = start + episode.timestamps.size
@@ -204,5 +215,17 @@ def score_group(
         # the user's strict upper bound even at that last representable lambda.
         reward = min(episode.success + bonus_weight * quality, float(np.nextafter(2., 1.)))
         output.append(TrajectoryScore(area, quality, reward))
+        rarities.append(rarity)
         start = end
+    if bonus_mode == "rank":
+        ranks = {
+            outcome: {r: j for j, r in enumerate(sorted(
+                {r for r, tr in zip(rarities, group) if tr.success == outcome}, reverse=True), start=1)}
+            for outcome in (0, 1)
+        }
+        for i, (tr, rarity) in enumerate(zip(group, rarities)):
+            rank = ranks[tr.success][rarity]
+            quality = rank / len(group)
+            reward = min(tr.success + bonus_weight * quality, float(np.nextafter(2., 1.)))
+            output[i] = TrajectoryScore(output[i].area, quality, reward, rank)
     return output

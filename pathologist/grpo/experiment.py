@@ -19,11 +19,14 @@ import sys
 import numpy as np
 import torch
 
+from .metric_profile import METRIC_PROFILES, select_metric_features
 from .reward import Trajectory, score_group
 from .training import Replay, group_advantages, update_group
 
 
-RATE_ARMS = ("ecod_rate", "ecod_rate_all")
+RANK_ARM = "ecod_rate_rank"
+RANK_STEP = 0.1
+RATE_ARMS = ("ecod_rate", "ecod_rate_all", RANK_ARM)
 ARMS = ("binary", "ecod", "binary_all", "ecod_all", *RATE_ARMS)
 
 
@@ -74,10 +77,10 @@ def schedule(cal_ids, train_ids, eval_ids, n_train, seed):
     return result
 
 
-def load_episode(folder):
+def load_episode(folder, metric_profile="full"):
     with np.load(folder / "trajectory.npz", allow_pickle=False) as data:
         metrics = {k[8:]: data[k] for k in data if k.startswith("metric__")}
-        return Trajectory(data["timestamps"], metrics, bool(data["raw__success"][-1]))
+        return Trajectory(data["timestamps"], select_metric_features(metrics, metric_profile), bool(data["raw__success"][-1]))
 
 
 def load_replay(folder):
@@ -106,6 +109,9 @@ def rate_calibration(root, cfg, sched):
             "calibration", init, seed, cfg["group_size"]
         ):
             raise ValueError(f"{folder}: calibration group does not match the experiment")
+        if (g["task"] != f"libero_spatial:{cfg['task_index']}"
+                or g.get("metric_profile", "full") != cfg.get("metric_profile", "full")):
+            raise ValueError(f"{folder}: calibration task or reward metric profile mismatch")
         for rec in g["episodes"]:
             with np.load(folder / "rollouts" / str(rec["rollout"]) / "trajectory.npz") as data:
                 ts = data["timestamps"]
@@ -126,9 +132,18 @@ def rate_calibration(root, cfg, sched):
 
 def one_group(backend, folder, *, phase, arm, cfg, init_id, seed, index, step, scale):
     weight = cfg["bonus_weight"] if arm.startswith("ecod") else 0
+    ranked = arm == RANK_ARM
+    if ranked:
+        weight = RANK_STEP * cfg["group_size"]
+        if weight >= 1:
+            raise ValueError("fixed 0.1 rank steps require fewer than 10 rollouts per group")
     header = dict(phase=phase, arm=arm, task=f"libero_spatial:{cfg['task_index']}",
                   init_id=init_id, seed=seed, policy_step=step, group_index=index,
                   lamb=weight, scale=scale)
+    if "metric_profile" in cfg:
+        header["metric_profile"] = cfg["metric_profile"]
+    if ranked:
+        header.update(bonus_mode="rank", rank_step=RANK_STEP)
     measure = "per_second" if arm in RATE_ARMS else "area"
     if measure == "per_second":
         header["rarity_measure"] = measure
@@ -145,12 +160,20 @@ def one_group(backend, folder, *, phase, arm, cfg, init_id, seed, index, step, s
     records = backend.collect(folder, init_id, seed, cfg["horizon"], training=phase == "train")
     if len(records) != cfg["group_size"]:
         raise RuntimeError("incomplete rollout group")
-    trajectories = [load_episode(folder / "rollouts" / str(i)) for i in range(len(records))]
-    scores = score_group(trajectories, scale=scale, bonus_weight=weight, rarity_measure=measure)
+    if any(r.get("task_id", cfg["task_index"]) != cfg["task_index"] for r in records):
+        raise RuntimeError("collected simulator task does not match the requested task")
+    trajectories = [load_episode(folder / "rollouts" / str(i), cfg.get("metric_profile", "full"))
+                    for i in range(len(records))]
+    if "metric_profile" in cfg:
+        header["reward_metrics"] = sorted(trajectories[0].metrics)
+    scores = score_group(trajectories, scale=scale, bonus_weight=weight, rarity_measure=measure,
+                         bonus_mode="rank" if ranked else "continuous")
     for i, (rec, tr, score) in enumerate(zip(records, trajectories, scores)):
         span = float(tr.timestamps[-1] - tr.timestamps[0])
         rec.update(rollout=i, area=float(score.area), scored_duration_s=span, rarity_per_second=score.area/span,
                    quality=float(score.quality), reward=float(score.reward))
+        if ranked:
+            rec["rank_in_outcome"] = score.rank_in_outcome
     group = dict(**header, episodes=records)
     write_json(marker, group)
     print(f"{arm} {phase} group {index}: outcomes={[int(r['success']) for r in records]}", flush=True)
@@ -162,6 +185,9 @@ def train_arm(root, backend, arm, cfg, sched, scale):
     dest.mkdir(exist_ok=True)
     optimizer = torch.optim.AdamW(backend.parameters(), lr=cfg["lr"], weight_decay=0)
     ckpt = dest / "checkpoint.pt"
+    target = cfg.get("mixed_group_target")
+    if target is not None and (arm.endswith("_all") or not 1 <= target <= len(sched["train"])):
+        raise ValueError("mixed_group_target requires a mixed-only arm and cannot exceed attempted groups")
     next_group = step = 0
     if ckpt.exists():
         state = torch.load(ckpt, map_location="cpu", weights_only=True)
@@ -170,6 +196,10 @@ def train_arm(root, backend, arm, cfg, sched, scale):
         next_group, step = state["next_group"], state["policy_step"]
         del state
     for i in range(next_group, len(sched["train"])):
+        # With one accepted group per update batch, homogeneous draws consume
+        # rollout budget but do not consume an update. This also holds on resume.
+        if target is not None and step // cfg["epochs"] >= target:
+            break
         init_id, seed = sched["train"][i]
         folder = dest / "train" / f"group{i:03}"
         group = one_group(backend, folder, phase="train", arm=arm, cfg=cfg, init_id=init_id,
@@ -190,7 +220,8 @@ def train_arm(root, backend, arm, cfg, sched, scale):
         # A crash before replace() replays this group against the pre-update
         # checkpoint and identical minibatch seed. A crash afterwards skips it.
         tmp = ckpt.with_suffix(".tmp")
-        torch.save(dict(next_group=i + 1, policy_step=step, weights=backend.snapshot(),
+        next_group = i + 1
+        torch.save(dict(next_group=next_group, policy_step=step, weights=backend.snapshot(),
                         optimizer=optimizer.state_dict()), tmp)
         os.replace(tmp, ckpt)
         print(f"{arm} group {i}: optimizer_steps={step}, skip={reason}", flush=True)
@@ -199,8 +230,12 @@ def train_arm(root, backend, arm, cfg, sched, scale):
         g = one_group(backend, dest / "eval" / f"group{i:03}", phase="eval", arm=arm, cfg=cfg,
                       init_id=init_id, seed=seed, index=i, step=step, scale=scale)
         outcomes.extend(int(e["success"]) for e in g["episodes"])
-    write_json(dest / "result.json", dict(held_out_successes=sum(outcomes), held_out_episodes=len(outcomes),
-                                          optimizer_steps=step, train_rollouts=len(sched["train"])*cfg["group_size"]))
+    result = dict(held_out_successes=sum(outcomes), held_out_episodes=len(outcomes),
+                  optimizer_steps=step, train_rollouts=next_group*cfg["group_size"])
+    if target is not None:
+        accepted = step // cfg["epochs"]
+        result.update(mixed_group_target=target, accepted_mixed_groups=accepted, target_reached=accepted == target)
+    write_json(dest / "result.json", result)
 
 
 def parse_ids(spec):
@@ -215,12 +250,15 @@ def main(argv=None):
     p.add_argument("phase", choices=("calibration", *ARMS))
     p.add_argument("root", type=Path)
     p.add_argument("--checkpoint", required=True, help="Local HF OpenVLA LIBERO-Spatial checkpoint directory")
-    p.add_argument("--task-index", type=int, choices=[0], default=0,
-                   help="Object-grounded progress diagnostics are defined for spatial task 0")
+    p.add_argument("--task-index", type=int, choices=range(10), default=0, help="LIBERO-Spatial task index")
+    p.add_argument("--metric-profile", choices=METRIC_PROFILES,
+                   help="New runs default to four original motion metrics. Existing runs retain their frozen profile.")
     p.add_argument("--cal-ids", type=parse_ids, default=[40, 41])
     p.add_argument("--train-ids", type=parse_ids, default=list(range(8)))
     p.add_argument("--eval-ids", type=parse_ids, default=list(range(20, 28)))
     p.add_argument("--train-groups", type=int, default=8)
+    p.add_argument("--mixed-group-target", type=int,
+                   help="Resample until this many mixed groups have trained or --train-groups attempts are exhausted")
     p.add_argument("--group-size", type=int, default=4)
     p.add_argument("--horizon", type=int, default=220)
     p.add_argument("--temperature", type=float, default=1.2)
@@ -231,10 +269,22 @@ def main(argv=None):
     p.add_argument("--epochs", type=int, default=2)
     p.add_argument("--seed", type=int, default=37)
     args = p.parse_args(argv)
+    if args.phase == RANK_ARM and args.group_size * RANK_STEP >= 1:
+        p.error("fixed 0.1 rank increments require --group-size < 10 to keep the success/failure gap")
     cfg = {k: v for k, v in vars(args).items() if k not in ("phase", "root")}
     cfg["checkpoint"] = str(Path(cfg["checkpoint"]).expanduser().resolve(strict=True))
+    frozen_path = args.root / "config.json"
+    frozen = read_json(frozen_path) if frozen_path.exists() else {}
+    if cfg["metric_profile"] is None:
+        cfg["metric_profile"] = frozen.get("metric_profile", "full" if frozen else "reduced")
+    if frozen and "metric_profile" not in frozen and cfg["metric_profile"] == "full":
+        del cfg["metric_profile"]
+    if cfg["mixed_group_target"] is None:
+        cfg.pop("mixed_group_target")
+    elif args.phase.endswith("_all") or not 1 <= args.mixed_group_target <= args.train_groups:
+        p.error("--mixed-group-target requires mixed-only training and must be between 1 and --train-groups")
     if not (0 < cfg["bonus_weight"] < 1 and cfg["group_size"] >= 2 and cfg["horizon"] > 4
-            and cfg["lr"] > 0 and cfg["temperature"] > 0):
+            and cfg["epochs"] >= 1 and cfg["lr"] > 0 and cfg["temperature"] > 0):
         p.error("invalid bonus weight, group size, horizon, learning rate, or temperature")
     sched = schedule(cfg["cal_ids"], cfg["train_ids"], cfg["eval_ids"], cfg["train_groups"], cfg["seed"])
     root = args.root

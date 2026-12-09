@@ -13,7 +13,7 @@ class Backend:
         torch.manual_seed(cfg["seed"])
         self.cfg = cfg
         self.policy = OpenVLAPolicy.from_pretrained(cfg["checkpoint"])
-        self.workers = Workers(cfg["group_size"], cfg["horizon"])
+        self.workers = Workers(cfg["group_size"], cfg["horizon"], task_index=cfg.get("task_index", 0))
         self.prompt = self.workers.instruction
         self._params = {k: v for k, v in self.policy.named_parameters() if v.requires_grad}
         if not self._params:

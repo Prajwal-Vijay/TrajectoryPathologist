@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+import pytest
+
+from pathologist.config import load_pipeline_config
 from pathologist.metrics import MetricEngine
 from pathologist.schemas import BundleFormat, Modality, ModalityStream, TrajectoryBundle
 
 
-def test_metric_engine_computes_default_profile() -> None:
+@pytest.mark.parametrize("packaged_config", [True, False], ids=["packaged", "fallback"])
+def test_metric_engine_computes_default_profile(packaged_config: bool) -> None:
     timestamps = [index * 0.05 for index in range(20)]
     actions = [
         {"action": [0.0, 0.0, 0.0, 0.0]},
@@ -89,7 +93,8 @@ def test_metric_engine_computes_default_profile() -> None:
         ],
     )
 
-    profile = MetricEngine(max_events_per_metric=5).compute(bundle)
+    config = load_pipeline_config() if packaged_config else {}
+    profile = MetricEngine(max_events_per_metric=5, config=config).compute(bundle)
 
     metric_names = {metric.name for metric in profile.metrics}
     assert "timestamp_regularity" in metric_names
@@ -114,6 +119,11 @@ def test_metric_engine_computes_default_profile() -> None:
     assert "gripper_transition" in metric_names
     assert "gripper_chatter" in metric_names
     assert profile.bundle_id == "synthetic"
+    aggregate = next(metric for metric in profile.metrics if metric.name == "ecod_aggregate_score")
+    assert aggregate.samples
+    assert aggregate.metadata["source_metric_names"] == [
+        "action_discontinuity", "motion_smoothness", "velocity_spike", "stalling",
+    ]  # This trajectory has no audio.
 
 
 def test_metric_engine_maxes_bimanual_components_after_ecod() -> None:

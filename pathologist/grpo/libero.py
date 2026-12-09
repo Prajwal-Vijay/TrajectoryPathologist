@@ -1,4 +1,4 @@
-"""Online LIBERO-Spatial task 0 adapter. Only ``make_env`` imports LIBERO.
+"""Online LIBERO-Spatial adapter. Only ``make_env`` imports LIBERO.
 
 ``reset(init_state_id)`` returns a processor-ready 224x224 uint8 RGB image.
 ``step(natural_openvla_action)`` returns ``(next_rgb, simulator_success, done)``.
@@ -24,11 +24,47 @@ import numpy as np
 from PIL import Image
 
 
+# Task 0 defaults for callers constructing episodes without the simulator.
 TASK_NAME = "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
-BOWL = "akita_black_bowl_1"  # Task 0 also contains a distractor akita_black_bowl_2.
+BOWL = "akita_black_bowl_1"
 PLATE = "plate_1"
 WARMUP = 3  # Three position differences for joint jerk; no synthetic leading zeros.
 _DUMMY = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0]
+
+
+@dataclass(frozen=True)
+class SpatialTask:
+    index: int
+    name: str
+    bowl: str
+    plate: str
+    tabletop_progress: bool
+
+    @classmethod
+    def from_problem(cls, index, name, problem):
+        # Use the predicate's arguments, not declaration order or the first
+        # black bowl visible in the scene. The other bowl is a distractor.
+        goals = problem["goal_state"]
+        if len(goals) != 1 or len(goals[0]) != 3:
+            raise ValueError(f"{name}: expected a single bowl-on-plate goal, got {goals}")
+        predicate, bowl, plate = goals[0]
+        if (predicate != "on" or bowl not in problem["objects"].get("akita_black_bowl", ())
+                or plate not in problem["objects"].get("plate", ())):
+            raise ValueError(f"{name}: expected a bowl-on-plate goal, got {goals}")
+        # The existing proxy uses the settled bowl height as its table plane.
+        # A legitimate descent from a raised support (or drawer) would count
+        # as a drop, so only report it when both objects start on the table.
+        on_table = {s[1] for s in problem["initial_state"] if len(s) == 3 and s[0] == "on"
+                    and problem["regions"].get(s[2], {}).get("target") == "main_table"}
+        return cls(index, name, bowl, plate, {bowl, plate} <= on_table)
+
+    def metadata(self):
+        return dict(suite="libero_spatial", task_id=self.index, task=self.name,
+                    target_bowl=self.bowl, target_plate=self.plate,
+                    progress_proxy="tabletop_bowl_to_plate" if self.tabletop_progress else None)
+
+
+_TASK_ZERO = SpatialTask(0, TASK_NAME, BOWL, PLATE, True)
 
 
 def libero_action(action):
@@ -77,7 +113,7 @@ def policy_rgb(raw_rgb, center_crop=True):
     return np.clip(v * np.float32(255.5), 0, 255).astype(np.uint8)
 
 
-def _capture(env, obs, start_time, natural, command, success, reward):
+def _capture(env, obs, start_time, natural, command, success, reward, task):
     sim = env.sim
     timestamp = float(sim.data.time)
     row = {
@@ -95,7 +131,7 @@ def _capture(env, obs, start_time, natural, command, success, reward):
                 "robot0_eef_quat", "robot0_gripper_qpos", "robot0_gripper_qvel"):
         if key in obs:
             row[key] = np.asarray(obs[key]).copy()
-    for name in (BOWL, PLATE):
+    for name in (task.bowl, task.plate):
         body = env.env.obj_body_id[name]
         row[name + "_pos"] = np.array(sim.data.body_xpos[body], copy=True)
     site = env.robots[0].gripper.important_sites["grip_site"]
@@ -129,7 +165,7 @@ def _flow(frames):
     return np.asarray(result)
 
 
-def _progress(records, times):
+def _progress(records, times, task):
     """Independent task-space proxy, not part of either training reward.
 
     Includes a continuous approach component for attempts that never lift.
@@ -138,8 +174,8 @@ def _progress(records, times):
     bowl is not progress. Peak and terminal state are kept separately so a
     drop/failed recovery isn't mistaken for a good finish.
     """
-    bowl = np.stack([r[BOWL + "_pos"] for r in records])
-    plate = np.stack([r[PLATE + "_pos"] for r in records])
+    bowl = np.stack([r[task.bowl + "_pos"] for r in records])
+    plate = np.stack([r[task.plate + "_pos"] for r in records])
     eef = np.stack([r["robot0_eef_pos"] for r in records])
     grip = np.linalg.norm(eef - bowl, axis=1)
     target = np.linalg.norm(bowl[:, :2] - plate[:, :2], axis=1)
@@ -184,6 +220,7 @@ class Episode:
     records: list = field(default_factory=list)
     frames: list = field(default_factory=list)  # RAW, unrotated uint8 agentview.
     termination: str = "in_progress"
+    task: SpatialTask = _TASK_ZERO
 
     @property
     def success(self):
@@ -196,11 +233,12 @@ class Episode:
 
     def summary(self):
         times = self.timestamps
+        progress = _progress(self.records, times, self.task) if self.task.tabletop_progress else {}
         return dict(
-            suite="libero_spatial", task_id=0, task=TASK_NAME, instruction=self.instruction,
+            **self.task.metadata(), instruction=self.instruction,
             init_state_id=self.init_state_id, success=self.success, termination=self.termination,
             duration_s=float(times[-1]), steps=len(times) - 1, settle_steps=self.settle_steps,
-            center_crop=self.center_crop, **_progress(self.records, times),
+            center_crop=self.center_crop, **progress,
         )
 
     def features(self):
@@ -295,10 +333,12 @@ class Episode:
 
 
 class SpatialEnv:
-    def __init__(self, backend, initial_states, instruction, max_steps, settle_steps, center_crop):
+    def __init__(self, backend, initial_states, instruction, max_steps, settle_steps, center_crop,
+                 *, task=_TASK_ZERO):
         self._env = backend
         self._initial_states = initial_states
         self.instruction = instruction
+        self.task = task
         self.num_init_states = len(initial_states)
         self.max_steps = max_steps
         self.settle_steps = settle_steps
@@ -324,12 +364,12 @@ class SpatialEnv:
         finally:
             np.random.set_state(rng)
         self._start_time = float(self._env.sim.data.time)
-        ep = Episode(idx, self.instruction, self.settle_steps, self.center_crop)
+        ep = Episode(idx, self.instruction, self.settle_steps, self.center_crop, task=self.task)
         success = self._env.check_success()
         if success:
             raise RuntimeError("requested start is already successful")
         raw = np.array(obs["agentview_image"], copy=True)
-        ep.records.append(_capture(self._env, obs, self._start_time, None, None, success, None))
+        ep.records.append(_capture(self._env, obs, self._start_time, None, None, success, None, ep.task))
         ep.frames.append(raw)
         self.episode = ep
         return policy_rgb(raw, self.center_crop)
@@ -341,7 +381,8 @@ class SpatialEnv:
         command = libero_action(action)
         obs, reward, raw_done, _ = self._env.step(command.tolist())
         success = bool(self._env.check_success())  # Never infer from reward, timeout, or done.
-        ep.records.append(_capture(self._env, obs, self._start_time, action, command, success, float(reward)))
+        ep.records.append(_capture(self._env, obs, self._start_time, action, command, success,
+                                   float(reward), ep.task))
         raw = np.array(obs["agentview_image"], copy=True)
         ep.frames.append(raw)
         if success:
@@ -362,24 +403,28 @@ class SpatialEnv:
         self.close()
 
 
-def make_env(*, max_steps=220, settle_steps=10, center_crop=True, render_gpu_device_id=-1):
-    """Open a reusable real headless LIBERO-Spatial task 0, with 20 Hz OSC_POSE.
+def make_env(*, task_index=0, max_steps=220, settle_steps=10, center_crop=True, render_gpu_device_id=-1):
+    """Open one task in the default LIBERO-Spatial benchmark order, with 20 Hz OSC_POSE.
 
     Select MuJoCo's GL backend externally, e.g. MUJOCO_GL=egl before import.
     No process-wide environment or model/device configuration is changed here.
     """
     from libero.libero import benchmark, get_libero_path
     from libero.libero.envs import OffScreenRenderEnv
+    from libero.libero.envs.bddl_utils import robosuite_parse_problem
 
     max_steps, settle_steps = operator.index(max_steps), operator.index(settle_steps)
     if max_steps < 1 or settle_steps < 0:
         raise ValueError("max_steps must be positive and settle_steps nonnegative")
     suite = benchmark.get_benchmark_dict()["libero_spatial"]()
-    task = suite.get_task(0)
-    if task.name != TASK_NAME:
-        raise ValueError(f"unexpected Spatial task 0; progress labels are specific to {TASK_NAME}")
+    task_index = operator.index(task_index)
+    if not 0 <= task_index < suite.get_num_tasks():
+        raise IndexError(f"task_index must be in [0, {suite.get_num_tasks()})")
+    task = suite.get_task(task_index)
+    bddl_path = suite.get_task_bddl_file_path(task_index)
+    spatial_task = SpatialTask.from_problem(task_index, task.name, robosuite_parse_problem(bddl_path))
     try:
-        states = suite.get_task_init_states(0)
+        states = suite.get_task_init_states(task_index)
     except pickle.UnpicklingError as exc:
         # Torch >= 2.6 defaults to weights_only; the official .pruned_init is
         # a pickled NumPy array, not weights. Only load the bundled benchmark
@@ -390,8 +435,8 @@ def make_env(*, max_steps=220, settle_steps=10, center_crop=True, render_gpu_dev
         path = Path(get_libero_path("init_states")) / task.problem_folder / task.init_states_file
         states = torch.load(path, map_location="cpu", weights_only=False)
     backend = OffScreenRenderEnv(
-        bddl_file_name=suite.get_task_bddl_file_path(0), camera_names=["agentview"],
+        bddl_file_name=bddl_path, camera_names=["agentview"],
         camera_heights=256, camera_widths=256, control_freq=20, hard_reset=True,
         horizon=max_steps + settle_steps, render_gpu_device_id=render_gpu_device_id,
     )
-    return SpatialEnv(backend, states, task.language, max_steps, settle_steps, center_crop)
+    return SpatialEnv(backend, states, task.language, max_steps, settle_steps, center_crop, task=spatial_task)

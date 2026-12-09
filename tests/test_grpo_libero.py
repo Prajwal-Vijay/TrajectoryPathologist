@@ -1,12 +1,14 @@
 """LIBERO adapter regressions; the real-backend test also runs under LIBERO's Python 3.8."""
 from __future__ import annotations
 
+import hashlib
 import json
+from unittest.mock import Mock, patch
 
 import numpy as np
 import pytest
 
-from pathologist.grpo.libero import BOWL, PLATE, Episode, libero_action, make_env, policy_rgb
+from pathologist.grpo.libero import BOWL, PLATE, Episode, SpatialTask, libero_action, make_env, policy_rgb
 
 
 @pytest.mark.parametrize(("natural", "command"), [(0, 1), (.499, 1), (.5, 0), (.501, -1), (1, -1)])
@@ -112,6 +114,98 @@ def test_independent_progress_distinguishes_approach_transport_release_and_drop(
     assert _scene([start, (-.2, 1.2, 0, 1., 0)])["progress_final"] == 0
     assert not _scene([start, (-.3, 1.3, .12, 1.05, .12)])["lifted_ever"]
     assert _scene([start, approach, lift, hover, place])["progress"] == successful["progress"]
+
+
+def test_progress_tracks_goal_bowl_even_when_distractor_is_listed_first():
+    other = "akita_black_bowl_2"
+    problem = {
+        "objects": {"akita_black_bowl": [BOWL, other], "plate": [PLATE]},
+        "goal_state": [["on", other, PLATE]], "regions": {"r": {"target": "main_table"}},
+        "initial_state": [["on", BOWL, "r"], ["on", other, "r"], ["on", PLATE, "r"]],
+    }
+    task = SpatialTask.from_problem(2, "second_bowl", problem)
+    ep = Episode(3, "pick the second bowl", 10, True, task=task)
+    ep.records.append({"timestamp_sec": 0., "success": False, "robot0_eef_pos": [0., 0., 0.],
+                       BOWL+"_pos": [1., 0., 0.], other+"_pos": [0., 0., 0.], PLATE+"_pos": [2., 0., 0.]})
+    summary = ep.summary()
+    assert (summary["task_id"], summary["task"], summary["target_bowl"]) == (2, "second_bowl", other)
+    assert summary["initial_bowl_plate_xy_m"] == 2.
+    # A distractor on the table doesn't make a drawer start a tabletop start.
+    problem["initial_state"][1] = ["in", other, "drawer"]
+    ep.task = SpatialTask.from_problem(3, "drawer", problem)
+    assert ep.summary()["progress_proxy"] is None and "progress" not in ep.summary()
+
+
+@pytest.mark.parametrize("selection", [{}, {"task_index": 7}])
+def test_backend_forwards_task_selection_and_uses_worker_prompt(selection):
+    pytest.importorskip("torch")
+    from pathologist.grpo.backend import Backend
+
+    with patch("pathologist.grpo.backend.OpenVLAPolicy.from_pretrained") as load, \
+            patch("pathologist.grpo.backend.Workers") as workers:
+        load.return_value.named_parameters.return_value = [("adapter", Mock(requires_grad=True))]
+        workers.return_value.instruction = "prompt supplied by selected task"
+        cfg = dict(group_size=2, seed=1, horizon=5, checkpoint="test", temperature=1., **selection)
+        with Backend(cfg) as backend:
+            workers.assert_called_once_with(2, 5, task_index=selection.get("task_index", 0))
+            assert backend.prompt == workers.return_value.instruction
+            backend.log_prob("frames", "tokens")
+            load.return_value.log_prob.assert_called_once_with("frames", backend.prompt, "tokens", temperature=1.)
+
+
+def test_every_installed_spatial_definition_and_state_selection(monkeypatch):
+    benchmark = pytest.importorskip("libero.libero.benchmark")
+    from libero.libero import envs
+
+    suite = benchmark.get_benchmark_dict()["libero_spatial"]()
+    build = Mock()
+    monkeypatch.setattr(envs, "OffScreenRenderEnv", build)
+    monkeypatch.setattr(type(suite), "get_task_init_states", lambda self, i: [i])
+    for i in range(suite.get_num_tasks()):
+        with make_env(task_index=i) as env:
+            task = suite.get_task(i)
+            assert (env.task.index, env.task.name, env.instruction) == (i, task.name, task.language)
+            assert env._initial_states == [i]
+            assert build.call_args.kwargs["bddl_file_name"] == suite.get_task_bddl_file_path(i)
+            assert (env.task.bowl, env.task.plate) == (BOWL, PLATE)
+            assert env.task.tabletop_progress == (i in {0, 1, 2, 6, 8})
+    for i in (-1, suite.get_num_tasks()):
+        with pytest.raises(IndexError, match="task_index"):
+            make_env(task_index=i)
+
+
+@pytest.mark.parametrize("task_index,table_start", [(1, True), (4, False)])
+def test_real_worker_selected_task_and_raw_streams(task_index, table_start, tmp_path):
+    benchmark = pytest.importorskip("libero.libero.benchmark")
+    from pathologist.grpo.sim_worker import Workers
+
+    task = benchmark.get_benchmark_dict()["libero_spatial"]().get_task(task_index)
+    workers = Workers(1, 5, task_index=task_index)
+    try:
+        assert workers.instruction == task.language
+        workers.send(0, "reset", 2)
+        frame, digest = workers.receive(0)
+        for i in range(5):
+            workers.send(0, "step", [0, 0, 0, 0, 0, 0, 1])
+            _, success, done = workers.receive(0)
+            assert not success and done == (i == 4)
+        workers.send(0, "save", str(tmp_path))
+        summary = workers.receive(0)
+    finally:
+        workers.close()
+    for metadata in (workers.provenance, summary, json.loads((tmp_path/"episode.json").read_text())):
+        assert (metadata["task_id"], metadata["task"], metadata["instruction"]) == (
+            task_index, task.name, task.language)
+        assert (metadata["target_bowl"], metadata["target_plate"]) == (BOWL, PLATE)
+        assert (metadata["progress_proxy"] is not None) == table_start
+    assert ("progress" in summary) == table_start and summary["init_state_id"] == 2
+    with np.load(tmp_path/"trajectory.npz", allow_pickle=False) as data:
+        assert hashlib.sha256(data["raw__sim_state"][0].tobytes()).hexdigest() == digest
+        assert data["raw__" + BOWL + "_pos"].shape == data["raw__" + PLATE + "_pos"].shape == (6, 3)
+        assert sum(k.startswith("metric__") for k in data) == 12 and "metric__visual_flow" in data
+    with np.load(tmp_path/"frames.npz", allow_pickle=False) as data:
+        raw = data["agentview_image"]
+        assert raw.shape == (6, 256, 256, 3) and raw[0, ::-1, ::-1].tobytes() == frame
 
 
 def test_real_libero_reset_metrics_serialization_and_predicate(tmp_path):

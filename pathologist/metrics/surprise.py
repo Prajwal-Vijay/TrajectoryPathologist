@@ -16,14 +16,6 @@ DEFAULT_SURPRISE_SOURCE_METRICS = [
     "motion_smoothness",
     "velocity_spike",
     "stalling",
-    "eef_linear_velocity_spike",
-    "eef_angular_velocity_spike",
-    "eef_translational_stalling",
-    "eef_rotational_stalling",
-    "eef_translational_jerk",
-    "eef_angular_jerk",
-    "gripper_aperture_speed",
-    "visual_flow",
     "audio_spectral_flux",
 ]
 

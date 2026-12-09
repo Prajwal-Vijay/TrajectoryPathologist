@@ -119,6 +119,26 @@ def test_success_dominates_quality_and_zero_weight_recovers_binary_reward():
     assert [s.reward for s in score_group(group, scale=1, bonus_weight=0)] == [0, 1]
 
 
+def test_dense_ranks_within_outcome_assign_exact_tenths_and_do_not_break_ties_by_slot():
+    group = [episode(stalling=[v, v], success=y) for v, y in (
+        (0, 1), (6, 0), (3, 1), (0, 1), (4, 0), (5, 1))]
+    scores = score_group(group, scale=3, bonus_weight=.6, rarity_measure="per_second", bonus_mode="rank")
+    assert [s.rank_in_outcome for s in scores] == [1, 2, 2, 1, 1, 3]
+    assert [s.reward for s in scores] == pytest.approx([1.1, .2, 1.2, 1.1, .1, 1.3])
+    assert [s.quality for s in scores] == pytest.approx([s.rank_in_outcome / 6 for s in scores])
+    assert scores == list(reversed(score_group(group[::-1], scale=999, bonus_weight=.6,
+                                                rarity_measure="per_second", bonus_mode="rank")))
+
+
+@pytest.mark.parametrize("outcome", (0, 1))
+def test_six_distinct_ranks_and_rate_vs_area(outcome):
+    group = [episode(t=[0, 100 if v == 4 else 1], stalling=[v, v], success=outcome) for v in range(6)]
+    ranks = score_group(group, scale=1, bonus_weight=.6, bonus_mode="rank", rarity_measure="per_second")
+    assert [s.reward for s in ranks] == pytest.approx([outcome + .1*i for i in range(1, 7)])
+    integral = score_group(group, scale=1, bonus_weight=.6, bonus_mode="rank")
+    assert integral[4].rank_in_outcome == 1 and ranks[4].rank_in_outcome == 5
+
+
 def test_last_float_below_one_cannot_round_a_success_reward_up_to_two():
     same = episode(x=[0, 0], success=True)
     result, = score_group([same], scale=1, bonus_weight=np.nextafter(1., 0.))

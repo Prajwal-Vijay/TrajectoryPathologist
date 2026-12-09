@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import operator
 import os
 import subprocess
 import sys
@@ -13,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 
-def serve(fd, horizon):
+def serve(fd, horizon, task_index=0):
     from .libero import make_env
 
     conn = Connection(fd)
@@ -22,11 +23,12 @@ def serve(fd, horizon):
         import cv2
         import libero.libero
         cv2.setNumThreads(1)
-        env = make_env(max_steps=horizon)
+        env = make_env(task_index=task_index, max_steps=horizon)
         repo = Path(libero.libero.__file__).resolve().parent
         rev = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"],
                              capture_output=True, text=True, check=False)
         conn.send(("ready", (env.instruction, {
+            **env.task.metadata(), "instruction": env.instruction,
             "python": sys.executable, "libero": str(repo),
             "libero_revision": rev.stdout.strip() if rev.returncode == 0 else None,
             "n_init_states": env.num_init_states, "render": os.environ.get("MUJOCO_GL"),
@@ -63,8 +65,9 @@ def serve(fd, horizon):
 
 
 class Workers:
-    def __init__(self, size, horizon):
+    def __init__(self, size, horizon, task_index=0):
         self.children = []
+        task_index = operator.index(task_index)
         executable = os.environ.get("GRPO_SIM_PYTHON", sys.executable)
         try:
             for _ in range(size):
@@ -79,7 +82,8 @@ class Workers:
                     if "GRPO_SIM_LD_LIBRARY_PATH" in env:
                         env["LD_LIBRARY_PATH"] = env["GRPO_SIM_LD_LIBRARY_PATH"]
                     proc = subprocess.Popen(
-                        [executable, "-m", "pathologist.grpo.sim_worker", str(child.fileno()), str(horizon)],
+                        [executable, "-m", "pathologist.grpo.sim_worker", str(child.fileno()),
+                         str(horizon), str(task_index)],
                         pass_fds=(child.fileno(),), env=env,
                     )
                 finally:
@@ -89,6 +93,8 @@ class Workers:
             if any(item != ready[0] for item in ready):
                 raise ValueError("workers disagree about task or simulator")
             self.instruction, self.provenance = ready[0]
+            if self.provenance.get("task_id") != task_index:
+                raise ValueError(f"simulator did not open requested Spatial task {task_index}")
         except BaseException:
             self.close()
             raise
@@ -124,4 +130,4 @@ class Workers:
 
 
 if __name__ == "__main__":
-    serve(int(sys.argv[1]), int(sys.argv[2]))
+    serve(*map(int, sys.argv[1:]))

@@ -260,7 +260,7 @@ def test_robot_detection_suppression_has_no_numerical_cap() -> None:
     assert kept == [boxes[1], boxes[2], boxes[3], boxes[4], boxes[5]]
 
 
-def test_visual_flow_is_in_default_engine_and_ecod_aggregate(tmp_path: Path) -> None:
+def test_visual_flow_is_in_default_engine_and_opt_in_ecod_aggregate(tmp_path: Path) -> None:
     frames = _write_shifted_square_frames(tmp_path, camera_name="head")
     bundle = TrajectoryBundle(
         bundle_id="visual-demo",
@@ -283,7 +283,10 @@ def test_visual_flow_is_in_default_engine_and_ecod_aggregate(tmp_path: Path) -> 
         ],
     )
 
-    scored_profile = ECODSurpriseScorer(config={"surprise": {"enabled": True}}).append_to_profile(profile)
+    scorer = ECODSurpriseScorer(
+        config={"surprise": {"source_metrics": ["velocity_spike", "visual_flow"]}}
+    )
+    scored_profile = scorer.append_to_profile(profile)
     scored_names = {metric.name for metric in scored_profile.metrics}
     aggregate = next(metric for metric in scored_profile.metrics if metric.name == "ecod_aggregate_score")
 

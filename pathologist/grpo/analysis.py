@@ -12,6 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .metric_profile import select_metric_features
 from .reward import Trajectory, score_group
 
 
@@ -39,6 +40,7 @@ class Group:
     scale: float
     lamb: float
     episodes: list
+    metric_profile: str = "full"
 
     @property
     def start(self):
@@ -64,13 +66,16 @@ class Group:
             path = files[index]
             with np.load(path, allow_pickle=False) as data:
                 metrics = {k[8:]: data[k] for k in data if k.startswith("metric__")}
-                trajectories.append(Trajectory(data["timestamps"], metrics, bool(ep["success"])))
+                trajectories.append(Trajectory(data["timestamps"], select_metric_features(metrics, self.metric_profile),
+                                               bool(ep["success"])))
             paths.append(path)
         return trajectories, paths
 
 
 def _read_groups(root):
     groups = []
+    config = root / "config.json"
+    expected_profile = json.loads(config.read_text()).get("metric_profile", "full") if config.exists() else None
     directories = [(root / "calibration", "calibration", "calibration")]
     directories += [(root / a / p, p, a) for a in ARMS for p in ("train", "eval")]
     for directory, phase, arm in directories:
@@ -79,13 +84,16 @@ def _read_groups(root):
             if data["phase"] != phase or (phase != "calibration" and data["arm"] != arm):
                 raise ValueError(f"{path}: phase or arm disagrees with directory")
             episodes = data["episodes"]
+            profile = data.get("metric_profile", "full")
+            if expected_profile is not None and profile != expected_profile:
+                raise ValueError(f"{path}: metric profile disagrees with experiment config")
             if not episodes or any(ep["success"] not in (0, 1) for ep in episodes):
                 raise ValueError(f"{path}: expected rollouts with binary simulator success")
             if len({int(ep["rollout"]) for ep in episodes}) != len(episodes):
                 raise ValueError(f"{path}: duplicate rollout ID")
             groups.append(Group(path.parent, phase, arm, str(data["task"]), int(data["init_id"]),
                                 int(data["seed"]), int(data["policy_step"]), float(data["scale"]),
-                                float(data["lamb"]), episodes))
+                                float(data["lamb"]), episodes, profile))
     if not groups:
         raise ValueError(f"{root}: no completed pilot group manifests found")
     seen = {g.start for g in groups if g.phase != "eval"}
@@ -184,7 +192,8 @@ def _offline_rows(root, group, reference):
         jerk, jerk_metric = _mean_magnitude(tr.metrics, ("eef_translational_jerk", "eef_linear_jerk",
                                                          "jerk", "motion_smoothness"))
         speed, speed_metric = _mean_magnitude(tr.metrics, ("eef_linear_velocity_spike", "eef_linear_speed",
-                                                           "eef_translational_speed", "eef_translational_stalling"))
+                                                           "eef_translational_speed", "eef_translational_stalling",
+                                                           "stalling"))
         duration, progress = ep.get("duration_s"), ep.get("progress")
         # Duration-only uses the full episode. Normalized area uses only the actual
         # integration interval, which can start later due to derivative warm-up.
@@ -456,7 +465,7 @@ def analyze(root: Path | str) -> dict:
                            "describe coverage and are NOT independent observations.",
             "inspection": "Within each task/outcome select observed extremes, not absolute rarity labels. "
                           "Low/high integrated fixed-reference area per scored second indicates relatively "
-                          "ordinary/unusual telemetry. Low mean EEF translational speed flags low motion. "
+                          "ordinary/unusual telemetry. Low mean speed flags low motion; see speed_metric for the stream. "
                           "An unusual success is a candidate for video inspection, not a verified recovery.",
             "interpretation": "Quality changes do not imply task success. A success effect requires the "
                               "independent held-out binary endpoint; this pilot is not definitive evidence.",

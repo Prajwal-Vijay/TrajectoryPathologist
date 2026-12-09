@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import math
 
+import pytest
+
+from pathologist.config import load_pipeline_config
 from pathologist.metrics.surprise import ECODSurpriseScorer, ecod_scores
 from pathologist.schemas import MetricProfile, MetricResult, MetricSample
 
@@ -98,6 +101,22 @@ def test_ecod_surprise_scorer_appends_score_metrics_with_aligned_timestamps() ->
         for index in range(3)
     ]
     assert [sample.value for sample in aggregate_metric.samples] == expected_scores
+
+
+@pytest.mark.parametrize("packaged_config", [True, False], ids=["packaged", "fallback"])
+def test_default_surprise_sources_with_audio(packaged_config: bool) -> None:
+    expected = [
+        "action_discontinuity", "motion_smoothness", "velocity_spike", "stalling",
+        "audio_spectral_flux",
+    ]
+    scorer = ECODSurpriseScorer(config=load_pipeline_config() if packaged_config else {})
+    assert scorer.source_metrics == expected
+    available = [*expected, "eef_angular_jerk", "gripper_aperture_speed", "visual_flow"]
+    profile = MetricProfile(bundle_id="with-audio", metrics=[_metric(name) for name in available])
+    scored = scorer.append_to_profile(profile)
+    aggregate = next(metric for metric in scored.metrics if metric.name == "ecod_aggregate_score")
+    assert aggregate.metadata["source_metric_names"] == expected
+    assert aggregate.metadata["feature_score_tail_modes"]["audio_spectral_flux"] == "right"
 
 
 def test_ecod_surprise_supports_max_reduction_across_metrics() -> None:
