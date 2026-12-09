@@ -1,0 +1,6 @@
+{
+  "held_out_successes": 30,
+  "held_out_episodes": 32,
+  "optimizer_steps": 0,
+  "train_rollouts": 32
+}

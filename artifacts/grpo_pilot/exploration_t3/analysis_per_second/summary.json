@@ -1,0 +1,629 @@
+{
+  "task": "libero_spatial:0",
+  "n_starts": 8,
+  "group_size": 6,
+  "training_seed": 37,
+  "rng_slots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "starts": [
+    {
+      "init_id": 20,
+      "group_seed": 3396491553,
+      "outcomes_by_arm": {
+        "binary": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod_rate": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "binary_all": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod_all": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod_rate_all": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "init_state_sha256": "d128c2ae21de54b46b6ae7ac87e6bbab829adf63dea3bad7de3992309ec32bb0"
+    },
+    {
+      "init_id": 21,
+      "group_seed": 2706095745,
+      "outcomes_by_arm": {
+        "binary": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "ecod": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod_rate": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "binary_all": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod_all": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod_rate_all": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "init_state_sha256": "4014bb64f93ae3bf18aab482cf30fe5765e51ded44d48318d3dd8d018211ab67"
+    },
+    {
+      "init_id": 22,
+      "group_seed": 1504497841,
+      "outcomes_by_arm": {
+        "binary": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod_rate": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "binary_all": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod_all": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod_rate_all": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "init_state_sha256": "7825a24f3ea93d6ca36b455bf3515c228654175ddab533ac76ce4df00bd2bf0a"
+    },
+    {
+      "init_id": 23,
+      "group_seed": 527606407,
+      "outcomes_by_arm": {
+        "binary": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "ecod_rate": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "binary_all": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod_all": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "ecod_rate_all": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "init_state_sha256": "13bd932fd436a167cf019181356f97a735b4416d4053020183d37d0cacdd5e9a"
+    },
+    {
+      "init_id": 24,
+      "group_seed": 3147952410,
+      "outcomes_by_arm": {
+        "binary": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod_rate": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "binary_all": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod_all": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod_rate_all": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "init_state_sha256": "1e4e6bea18905d5eb8cb402d7fe782c535aad52ab2f85bf1d6b5b04394e7f262"
+    },
+    {
+      "init_id": 25,
+      "group_seed": 1568581827,
+      "outcomes_by_arm": {
+        "binary": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod_rate": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "binary_all": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "ecod_all": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod_rate_all": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "init_state_sha256": "532cdca1c4b345db468fcf51f572a94fea32be823088b29142ef0ea857ef03b7"
+    },
+    {
+      "init_id": 26,
+      "group_seed": 1993313764,
+      "outcomes_by_arm": {
+        "binary": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod_rate": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "binary_all": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "ecod_all": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "ecod_rate_all": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "init_state_sha256": "889ae13e194c6060790cd95be84c9277afe6dfbebe6616824991cfc3342a0d87"
+    },
+    {
+      "init_id": 27,
+      "group_seed": 3354788813,
+      "outcomes_by_arm": {
+        "binary": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "ecod": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "ecod_rate": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "binary_all": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ecod_all": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "ecod_rate_all": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "init_state_sha256": "ddb86c36e7d8994f7fa2db91441aacb0c96c0a84db8d92b0afed1a0b217a86d1"
+    }
+  ],
+  "arms": {
+    "binary": {
+      "optimizer_steps": 8,
+      "train_rollouts": 48,
+      "updated_train_groups": 4,
+      "held_out_episodes": 48,
+      "held_out_successes": 46,
+      "mean": 0.9583333333333334,
+      "start_bootstrap_95": [
+        0.8958333333333334,
+        1.0
+      ]
+    },
+    "ecod": {
+      "optimizer_steps": 4,
+      "train_rollouts": 48,
+      "updated_train_groups": 2,
+      "held_out_episodes": 48,
+      "held_out_successes": 44,
+      "mean": 0.9166666666666667,
+      "start_bootstrap_95": [
+        0.8333333333333333,
+        0.9791666666666667
+      ]
+    },
+    "ecod_rate": {
+      "optimizer_steps": 4,
+      "train_rollouts": 48,
+      "updated_train_groups": 2,
+      "held_out_episodes": 48,
+      "held_out_successes": 45,
+      "verified_training_bonuses": 48,
+      "rarity_measure": "per_second",
+      "scale": 17.292704789310633,
+      "mean": 0.9375,
+      "start_bootstrap_95": [
+        0.875,
+        0.9791666666666667
+      ]
+    },
+    "binary_all": {
+      "optimizer_steps": 10,
+      "train_rollouts": 48,
+      "updated_train_groups": 5,
+      "held_out_episodes": 48,
+      "held_out_successes": 46,
+      "mean": 0.9583333333333334,
+      "start_bootstrap_95": [
+        0.8958333333333334,
+        1.0
+      ]
+    },
+    "ecod_all": {
+      "optimizer_steps": 16,
+      "train_rollouts": 48,
+      "updated_train_groups": 8,
+      "held_out_episodes": 48,
+      "held_out_successes": 45,
+      "mean": 0.9375,
+      "start_bootstrap_95": [
+        0.875,
+        0.9791666666666667
+      ]
+    },
+    "ecod_rate_all": {
+      "optimizer_steps": 16,
+      "train_rollouts": 48,
+      "updated_train_groups": 8,
+      "held_out_episodes": 48,
+      "held_out_successes": 45,
+      "verified_training_bonuses": 48,
+      "rarity_measure": "per_second",
+      "scale": 17.292704789310633,
+      "mean": 0.9375,
+      "start_bootstrap_95": [
+        0.875,
+        0.9791666666666667
+      ]
+    }
+  },
+  "contrasts": {
+    "mixed": {
+      "rate_minus_raw": {
+        "arms": [
+          "ecod_rate",
+          "ecod"
+        ],
+        "start_deltas": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.3333333333333333,
+          -0.16666666666666666,
+          0.0
+        ],
+        "mean": 0.020833333333333332,
+        "start_bootstrap_95": [
+          -0.0625,
+          0.125
+        ]
+      },
+      "rate_minus_binary": {
+        "arms": [
+          "ecod_rate",
+          "binary"
+        ],
+        "start_deltas": [
+          0.0,
+          0.16666666666666666,
+          0.0,
+          -0.16666666666666666,
+          0.0,
+          0.0,
+          -0.16666666666666666,
+          0.0
+        ],
+        "mean": -0.020833333333333332,
+        "start_bootstrap_95": [
+          -0.08333333333333333,
+          0.041666666666666664
+        ]
+      }
+    },
+    "all": {
+      "rate_minus_raw": {
+        "arms": [
+          "ecod_rate_all",
+          "ecod_all"
+        ],
+        "start_deltas": [
+          0.0,
+          0.0,
+          -0.16666666666666666,
+          0.16666666666666666,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "start_bootstrap_95": [
+          -0.0625,
+          0.0625
+        ]
+      },
+      "rate_minus_binary": {
+        "arms": [
+          "ecod_rate_all",
+          "binary_all"
+        ],
+        "start_deltas": [
+          0.0,
+          0.0,
+          -0.16666666666666666,
+          0.0,
+          0.0,
+          0.16666666666666666,
+          0.0,
+          -0.16666666666666666
+        ],
+        "mean": -0.020833333333333332,
+        "start_bootstrap_95": [
+          -0.08333333333333333,
+          0.041666666666666664
+        ]
+      }
+    }
+  },
+  "method": "Final simulator success (0/1). Pair slots within each scheduled start and seed, average within start, then weight starts equally. Deltas are absolute probability differences in the listed start order. Descriptive 95% percentile bootstrap over whole starts, conditional on these policies; not uncertainty across training seeds.",
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 1287
+}

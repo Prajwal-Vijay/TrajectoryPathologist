@@ -1,0 +1,26 @@
+{
+  "skipped": null,
+  "epochs": [
+    {
+      "loss": 2.389632369759198e-08,
+      "grad_norm": 1.2404340505599976,
+      "sampled_actions": 64,
+      "abs_log_ratio": 0.0,
+      "clip_fraction": 0.0
+    },
+    {
+      "loss": 0.007722546783043072,
+      "grad_norm": 1.1924071311950684,
+      "sampled_actions": 64,
+      "abs_log_ratio": 0.05176096374634653,
+      "clip_fraction": 0.0736607180442661
+    }
+  ],
+  "policy_step": 6,
+  "advantages": [
+    0.5797396898269653,
+    -1.7320245504379272,
+    0.583646297454834,
+    0.5686385035514832
+  ]
+}

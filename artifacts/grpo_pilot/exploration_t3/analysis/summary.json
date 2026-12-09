@@ -1,0 +1,1306 @@
+{
+  "heldout_success": {
+    "checkpoints": [
+      {
+        "arm": "binary",
+        "task": "libero_spatial:0",
+        "seed": 527606407,
+        "policy_step": 8
+      },
+      {
+        "arm": "binary",
+        "task": "libero_spatial:0",
+        "seed": 1504497841,
+        "policy_step": 8
+      },
+      {
+        "arm": "binary",
+        "task": "libero_spatial:0",
+        "seed": 1568581827,
+        "policy_step": 8
+      },
+      {
+        "arm": "binary",
+        "task": "libero_spatial:0",
+        "seed": 1993313764,
+        "policy_step": 8
+      },
+      {
+        "arm": "binary",
+        "task": "libero_spatial:0",
+        "seed": 2706095745,
+        "policy_step": 8
+      },
+      {
+        "arm": "binary",
+        "task": "libero_spatial:0",
+        "seed": 3147952410,
+        "policy_step": 8
+      },
+      {
+        "arm": "binary",
+        "task": "libero_spatial:0",
+        "seed": 3354788813,
+        "policy_step": 8
+      },
+      {
+        "arm": "binary",
+        "task": "libero_spatial:0",
+        "seed": 3396491553,
+        "policy_step": 8
+      },
+      {
+        "arm": "binary_all",
+        "task": "libero_spatial:0",
+        "seed": 527606407,
+        "policy_step": 10
+      },
+      {
+        "arm": "binary_all",
+        "task": "libero_spatial:0",
+        "seed": 1504497841,
+        "policy_step": 10
+      },
+      {
+        "arm": "binary_all",
+        "task": "libero_spatial:0",
+        "seed": 1568581827,
+        "policy_step": 10
+      },
+      {
+        "arm": "binary_all",
+        "task": "libero_spatial:0",
+        "seed": 1993313764,
+        "policy_step": 10
+      },
+      {
+        "arm": "binary_all",
+        "task": "libero_spatial:0",
+        "seed": 2706095745,
+        "policy_step": 10
+      },
+      {
+        "arm": "binary_all",
+        "task": "libero_spatial:0",
+        "seed": 3147952410,
+        "policy_step": 10
+      },
+      {
+        "arm": "binary_all",
+        "task": "libero_spatial:0",
+        "seed": 3354788813,
+        "policy_step": 10
+      },
+      {
+        "arm": "binary_all",
+        "task": "libero_spatial:0",
+        "seed": 3396491553,
+        "policy_step": 10
+      },
+      {
+        "arm": "ecod",
+        "task": "libero_spatial:0",
+        "seed": 527606407,
+        "policy_step": 4
+      },
+      {
+        "arm": "ecod",
+        "task": "libero_spatial:0",
+        "seed": 1504497841,
+        "policy_step": 4
+      },
+      {
+        "arm": "ecod",
+        "task": "libero_spatial:0",
+        "seed": 1568581827,
+        "policy_step": 4
+      },
+      {
+        "arm": "ecod",
+        "task": "libero_spatial:0",
+        "seed": 1993313764,
+        "policy_step": 4
+      },
+      {
+        "arm": "ecod",
+        "task": "libero_spatial:0",
+        "seed": 2706095745,
+        "policy_step": 4
+      },
+      {
+        "arm": "ecod",
+        "task": "libero_spatial:0",
+        "seed": 3147952410,
+        "policy_step": 4
+      },
+      {
+        "arm": "ecod",
+        "task": "libero_spatial:0",
+        "seed": 3354788813,
+        "policy_step": 4
+      },
+      {
+        "arm": "ecod",
+        "task": "libero_spatial:0",
+        "seed": 3396491553,
+        "policy_step": 4
+      },
+      {
+        "arm": "ecod_all",
+        "task": "libero_spatial:0",
+        "seed": 527606407,
+        "policy_step": 16
+      },
+      {
+        "arm": "ecod_all",
+        "task": "libero_spatial:0",
+        "seed": 1504497841,
+        "policy_step": 16
+      },
+      {
+        "arm": "ecod_all",
+        "task": "libero_spatial:0",
+        "seed": 1568581827,
+        "policy_step": 16
+      },
+      {
+        "arm": "ecod_all",
+        "task": "libero_spatial:0",
+        "seed": 1993313764,
+        "policy_step": 16
+      },
+      {
+        "arm": "ecod_all",
+        "task": "libero_spatial:0",
+        "seed": 2706095745,
+        "policy_step": 16
+      },
+      {
+        "arm": "ecod_all",
+        "task": "libero_spatial:0",
+        "seed": 3147952410,
+        "policy_step": 16
+      },
+      {
+        "arm": "ecod_all",
+        "task": "libero_spatial:0",
+        "seed": 3354788813,
+        "policy_step": 16
+      },
+      {
+        "arm": "ecod_all",
+        "task": "libero_spatial:0",
+        "seed": 3396491553,
+        "policy_step": 16
+      }
+    ],
+    "rates": {
+      "binary": {
+        "mean": 0.9583333333333334,
+        "start_bootstrap_95": [
+          0.8958333333333334,
+          1.0
+        ],
+        "n_starts": 8,
+        "n_cells": 8,
+        "n_rollouts": 48,
+        "cells": [
+          {
+            "task": "libero_spatial:0",
+            "init_id": 20,
+            "seed": 3396491553,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 21,
+            "seed": 2706095745,
+            "n": 6,
+            "successes": 5
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 22,
+            "seed": 1504497841,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 23,
+            "seed": 527606407,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 24,
+            "seed": 3147952410,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 25,
+            "seed": 1568581827,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 26,
+            "seed": 1993313764,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 27,
+            "seed": 3354788813,
+            "n": 6,
+            "successes": 5
+          }
+        ]
+      },
+      "ecod": {
+        "mean": 0.9166666666666667,
+        "start_bootstrap_95": [
+          0.8333333333333333,
+          1.0
+        ],
+        "n_starts": 8,
+        "n_cells": 8,
+        "n_rollouts": 48,
+        "cells": [
+          {
+            "task": "libero_spatial:0",
+            "init_id": 20,
+            "seed": 3396491553,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 21,
+            "seed": 2706095745,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 22,
+            "seed": 1504497841,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 23,
+            "seed": 527606407,
+            "n": 6,
+            "successes": 5
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 24,
+            "seed": 3147952410,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 25,
+            "seed": 1568581827,
+            "n": 6,
+            "successes": 4
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 26,
+            "seed": 1993313764,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 27,
+            "seed": 3354788813,
+            "n": 6,
+            "successes": 5
+          }
+        ]
+      },
+      "binary_all": {
+        "mean": 0.9583333333333334,
+        "start_bootstrap_95": [
+          0.8958333333333334,
+          1.0
+        ],
+        "n_starts": 8,
+        "n_cells": 8,
+        "n_rollouts": 48,
+        "cells": [
+          {
+            "task": "libero_spatial:0",
+            "init_id": 20,
+            "seed": 3396491553,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 21,
+            "seed": 2706095745,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 22,
+            "seed": 1504497841,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 23,
+            "seed": 527606407,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 24,
+            "seed": 3147952410,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 25,
+            "seed": 1568581827,
+            "n": 6,
+            "successes": 5
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 26,
+            "seed": 1993313764,
+            "n": 6,
+            "successes": 5
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 27,
+            "seed": 3354788813,
+            "n": 6,
+            "successes": 6
+          }
+        ]
+      },
+      "ecod_all": {
+        "mean": 0.9375,
+        "start_bootstrap_95": [
+          0.875,
+          0.9791666666666667
+        ],
+        "n_starts": 8,
+        "n_cells": 8,
+        "n_rollouts": 48,
+        "cells": [
+          {
+            "task": "libero_spatial:0",
+            "init_id": 20,
+            "seed": 3396491553,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 21,
+            "seed": 2706095745,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 22,
+            "seed": 1504497841,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 23,
+            "seed": 527606407,
+            "n": 6,
+            "successes": 5
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 24,
+            "seed": 3147952410,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 25,
+            "seed": 1568581827,
+            "n": 6,
+            "successes": 6
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 26,
+            "seed": 1993313764,
+            "n": 6,
+            "successes": 5
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 27,
+            "seed": 3354788813,
+            "n": 6,
+            "successes": 5
+          }
+        ]
+      }
+    },
+    "shaped_minus_binary": {
+      "mixed": {
+        "binary_arm": "binary",
+        "shaped_arm": "ecod",
+        "paired": {
+          "mean": -0.04166666666666667,
+          "start_bootstrap_95": [
+            -0.14583333333333334,
+            0.04166666666666666
+          ],
+          "n_starts": 8
+        },
+        "n_matched_cells": 8,
+        "n_unmatched_binary_cells": 0,
+        "n_unmatched_shaped_cells": 0,
+        "paired_start_deltas": [
+          {
+            "task": "libero_spatial:0",
+            "init_id": 20,
+            "delta": 0.0
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 21,
+            "delta": 0.16666666666666663
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 22,
+            "delta": 0.0
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 23,
+            "delta": -0.16666666666666663
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 24,
+            "delta": 0.0
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 25,
+            "delta": -0.33333333333333337
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 26,
+            "delta": 0.0
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 27,
+            "delta": 0.0
+          }
+        ],
+        "start_only": {
+          "mean": -0.04166666666666667,
+          "start_bootstrap_95": [
+            -0.14583333333333334,
+            0.04166666666666666
+          ],
+          "n_starts": 8
+        }
+      },
+      "all": {
+        "binary_arm": "binary_all",
+        "shaped_arm": "ecod_all",
+        "paired": {
+          "mean": -0.02083333333333333,
+          "start_bootstrap_95": [
+            -0.08333333333333331,
+            0.04166666666666666
+          ],
+          "n_starts": 8
+        },
+        "n_matched_cells": 8,
+        "n_unmatched_binary_cells": 0,
+        "n_unmatched_shaped_cells": 0,
+        "paired_start_deltas": [
+          {
+            "task": "libero_spatial:0",
+            "init_id": 20,
+            "delta": 0.0
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 21,
+            "delta": 0.0
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 22,
+            "delta": 0.0
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 23,
+            "delta": -0.16666666666666663
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 24,
+            "delta": 0.0
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 25,
+            "delta": 0.16666666666666663
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 26,
+            "delta": 0.0
+          },
+          {
+            "task": "libero_spatial:0",
+            "init_id": 27,
+            "delta": -0.16666666666666663
+          }
+        ],
+        "start_only": {
+          "mean": -0.02083333333333333,
+          "start_bootstrap_95": [
+            -0.08333333333333331,
+            0.04166666666666666
+          ],
+          "n_starts": 8
+        }
+      }
+    },
+    "n_earlier_eval_groups_omitted": 0
+  },
+  "saved_train_groups": {
+    "binary": {
+      "groups": 8,
+      "rollouts": 48,
+      "mixed_groups": 4
+    },
+    "ecod": {
+      "groups": 8,
+      "rollouts": 48,
+      "mixed_groups": 2
+    },
+    "binary_all": {
+      "groups": 8,
+      "rollouts": 48,
+      "mixed_groups": 5
+    },
+    "ecod_all": {
+      "groups": 8,
+      "rollouts": 48,
+      "mixed_groups": 1
+    }
+  },
+  "calibration_episodes_by_task": {
+    "libero_spatial:0": 12
+  },
+  "within_outcome_concordance": {
+    "failure": {
+      "group": {
+        "pair_counts": {
+          "all_pairs": 1,
+          "missing": 0,
+          "both_tied": 0,
+          "progress_only_tied": 0,
+          "score_only_tied": 0,
+          "concordant": 0,
+          "discordant": 1,
+          "comparable": 1
+        },
+        "n_eligible_groups": 1,
+        "mean": 0.0,
+        "start_bootstrap_95": null,
+        "n_starts": 1
+      },
+      "fixed": {
+        "pair_counts": {
+          "all_pairs": 1,
+          "missing": 0,
+          "both_tied": 0,
+          "progress_only_tied": 0,
+          "score_only_tied": 0,
+          "concordant": 0,
+          "discordant": 1,
+          "comparable": 1
+        },
+        "n_eligible_groups": 1,
+        "mean": 0.0,
+        "start_bootstrap_95": null,
+        "n_starts": 1
+      },
+      "equal_episode": {
+        "pair_counts": {
+          "all_pairs": 1,
+          "missing": 0,
+          "both_tied": 0,
+          "progress_only_tied": 0,
+          "score_only_tied": 0,
+          "concordant": 0,
+          "discordant": 1,
+          "comparable": 1
+        },
+        "n_eligible_groups": 1,
+        "mean": 0.0,
+        "start_bootstrap_95": null,
+        "n_starts": 1
+      },
+      "duration": {
+        "pair_counts": {
+          "all_pairs": 1,
+          "missing": 0,
+          "both_tied": 0,
+          "progress_only_tied": 0,
+          "score_only_tied": 1,
+          "concordant": 0,
+          "discordant": 0,
+          "comparable": 1
+        },
+        "n_eligible_groups": 1,
+        "mean": 0.5,
+        "start_bootstrap_95": null,
+        "n_starts": 1
+      },
+      "normalized_area": {
+        "pair_counts": {
+          "all_pairs": 1,
+          "missing": 0,
+          "both_tied": 0,
+          "progress_only_tied": 0,
+          "score_only_tied": 0,
+          "concordant": 0,
+          "discordant": 1,
+          "comparable": 1
+        },
+        "n_eligible_groups": 1,
+        "mean": 0.0,
+        "start_bootstrap_95": null,
+        "n_starts": 1
+      },
+      "mean_jerk": {
+        "pair_counts": {
+          "all_pairs": 1,
+          "missing": 0,
+          "both_tied": 0,
+          "progress_only_tied": 0,
+          "score_only_tied": 0,
+          "concordant": 1,
+          "discordant": 0,
+          "comparable": 1
+        },
+        "n_eligible_groups": 1,
+        "mean": 1.0,
+        "start_bootstrap_95": null,
+        "n_starts": 1
+      }
+    },
+    "success": {
+      "group": {
+        "pair_counts": {
+          "all_pairs": 426,
+          "missing": 0,
+          "both_tied": 0,
+          "progress_only_tied": 0,
+          "score_only_tied": 0,
+          "concordant": 182,
+          "discordant": 244,
+          "comparable": 426
+        },
+        "n_eligible_groups": 32,
+        "mean": 0.42083333333333334,
+        "start_bootstrap_95": [
+          0.32708333333333334,
+          0.5041666666666667
+        ],
+        "n_starts": 8
+      },
+      "fixed": {
+        "pair_counts": {
+          "all_pairs": 426,
+          "missing": 0,
+          "both_tied": 0,
+          "progress_only_tied": 0,
+          "score_only_tied": 0,
+          "concordant": 179,
+          "discordant": 247,
+          "comparable": 426
+        },
+        "n_eligible_groups": 32,
+        "mean": 0.41874999999999996,
+        "start_bootstrap_95": [
+          0.34895833333333337,
+          0.4854166666666666
+        ],
+        "n_starts": 8
+      },
+      "equal_episode": {
+        "pair_counts": {
+          "all_pairs": 426,
+          "missing": 0,
+          "both_tied": 0,
+          "progress_only_tied": 0,
+          "score_only_tied": 0,
+          "concordant": 183,
+          "discordant": 243,
+          "comparable": 426
+        },
+        "n_eligible_groups": 32,
+        "mean": 0.4239583333333333,
+        "start_bootstrap_95": [
+          0.32916666666666666,
+          0.509375
+        ],
+        "n_starts": 8
+      },
+      "duration": {
+        "pair_counts": {
+          "all_pairs": 426,
+          "missing": 0,
+          "both_tied": 0,
+          "progress_only_tied": 0,
+          "score_only_tied": 27,
+          "concordant": 159,
+          "discordant": 240,
+          "comparable": 426
+        },
+        "n_eligible_groups": 32,
+        "mean": 0.39895833333333336,
+        "start_bootstrap_95": [
+          0.3208333333333333,
+          0.46720052083333335
+        ],
+        "n_starts": 8
+      },
+      "normalized_area": {
+        "pair_counts": {
+          "all_pairs": 426,
+          "missing": 0,
+          "both_tied": 0,
+          "progress_only_tied": 0,
+          "score_only_tied": 0,
+          "concordant": 214,
+          "discordant": 212,
+          "comparable": 426
+        },
+        "n_eligible_groups": 32,
+        "mean": 0.4916666666666667,
+        "start_bootstrap_95": [
+          0.44268229166666667,
+          0.5447916666666667
+        ],
+        "n_starts": 8
+      },
+      "mean_jerk": {
+        "pair_counts": {
+          "all_pairs": 426,
+          "missing": 0,
+          "both_tied": 0,
+          "progress_only_tied": 0,
+          "score_only_tied": 0,
+          "concordant": 218,
+          "discordant": 208,
+          "comparable": 426
+        },
+        "n_eligible_groups": 32,
+        "mean": 0.5197916666666667,
+        "start_bootstrap_95": [
+          0.4458333333333333,
+          0.6083333333333333
+        ],
+        "n_starts": 8
+      }
+    }
+  },
+  "inspection_proxies": {
+    "libero_spatial:0": {
+      "ordinary_failure": {
+        "ranked_by": "fixed_area_per_s",
+        "direction": "smallest",
+        "n_eligible": 11,
+        "examples": [
+          {
+            "trajectory": "binary/eval/group007/rollouts/2/trajectory.npz",
+            "task": "libero_spatial:0",
+            "arm": "binary",
+            "init_id": 27,
+            "seed": 3354788813,
+            "policy_step": 8,
+            "success": false,
+            "progress": 0.17056458788988335,
+            "duration_s": 11.00000000000051,
+            "scored_span_s": 10.85000000000051,
+            "area": 205.10127127974982,
+            "fixed_area_per_s": 20.276178122408112,
+            "mean_jerk": 41.32816380793939,
+            "jerk_metric": "eef_translational_jerk",
+            "mean_speed": 0.125333684522571,
+            "speed_metric": "eef_linear_velocity_spike",
+            "simulator_flags": {
+              "lifted_ever": false,
+              "near_target_ever": false,
+              "below_table_ever": false,
+              "lost_lift_away_from_plate": false
+            },
+            "scores": {
+              "group": 0.23944506763989187,
+              "equal_episode": 0.23205693841742214,
+              "fixed": 0.22691171441026722,
+              "duration": -11.00000000000051,
+              "normalized_area": -18.903342975091263,
+              "mean_jerk": -41.32816380793939
+            }
+          },
+          {
+            "trajectory": "binary_all/eval/group006/rollouts/4/trajectory.npz",
+            "task": "libero_spatial:0",
+            "arm": "binary_all",
+            "init_id": 26,
+            "seed": 1993313764,
+            "policy_step": 10,
+            "success": false,
+            "progress": 0.18077381017426286,
+            "duration_s": 11.00000000000051,
+            "scored_span_s": 10.85000000000051,
+            "area": 210.063072626592,
+            "fixed_area_per_s": 20.95416228263795,
+            "mean_jerk": 46.15028609907003,
+            "jerk_metric": "eef_translational_jerk",
+            "mean_speed": 0.12887842033643046,
+            "speed_metric": "eef_linear_velocity_spike",
+            "simulator_flags": {
+              "lifted_ever": false,
+              "near_target_ever": false,
+              "below_table_ever": false,
+              "lost_lift_away_from_plate": false
+            },
+            "scores": {
+              "group": 0.2351190388509454,
+              "equal_episode": 0.22730746914703093,
+              "fixed": 0.22119382769934118,
+              "duration": -11.00000000000051,
+              "normalized_area": -19.36065185498453,
+              "mean_jerk": -46.15028609907003
+            }
+          },
+          {
+            "trajectory": "ecod/eval/group007/rollouts/2/trajectory.npz",
+            "task": "libero_spatial:0",
+            "arm": "ecod",
+            "init_id": 27,
+            "seed": 3354788813,
+            "policy_step": 4,
+            "success": false,
+            "progress": 0.16930813381007623,
+            "duration_s": 11.00000000000051,
+            "scored_span_s": 10.85000000000051,
+            "area": 208.48332929405507,
+            "fixed_area_per_s": 22.29879013628561,
+            "mean_jerk": 41.620281702560185,
+            "jerk_metric": "eef_translational_jerk",
+            "mean_speed": 0.14336864448070524,
+            "speed_metric": "eef_linear_velocity_spike",
+            "simulator_flags": {
+              "lifted_ever": false,
+              "near_target_ever": false,
+              "below_table_ever": false,
+              "lost_lift_away_from_plate": false
+            },
+            "scores": {
+              "group": 0.23647930474196277,
+              "equal_episode": 0.22914958203619726,
+              "fixed": 0.21066561060714847,
+              "duration": -11.00000000000051,
+              "normalized_area": -19.215053391156246,
+              "mean_jerk": -41.620281702560185
+            }
+          }
+        ],
+        "observed_range": [
+          20.276178122408112,
+          28.714395456637526
+        ]
+      },
+      "unusual_failure": {
+        "ranked_by": "fixed_area_per_s",
+        "direction": "largest",
+        "n_eligible": 11,
+        "examples": [
+          {
+            "trajectory": "binary_all/eval/group005/rollouts/2/trajectory.npz",
+            "task": "libero_spatial:0",
+            "arm": "binary_all",
+            "init_id": 25,
+            "seed": 1568581827,
+            "policy_step": 10,
+            "success": false,
+            "progress": 0.7636808148093075,
+            "duration_s": 11.00000000000051,
+            "scored_span_s": 10.85000000000051,
+            "area": 220.28749384912766,
+            "fixed_area_per_s": 28.714395456637526,
+            "mean_jerk": 67.89489270659156,
+            "jerk_metric": "eef_translational_jerk",
+            "mean_speed": 0.14093276083938683,
+            "speed_metric": "eef_linear_velocity_spike",
+            "simulator_flags": {
+              "lifted_ever": true,
+              "near_target_ever": true,
+              "below_table_ever": false,
+              "lost_lift_away_from_plate": false
+            },
+            "scores": {
+              "group": 0.2266799421477582,
+              "equal_episode": 0.20832110016705088,
+              "fixed": 0.17167760579004326,
+              "duration": -11.00000000000051,
+              "normalized_area": -20.302994824803438,
+              "mean_jerk": -67.89489270659156
+            }
+          },
+          {
+            "trajectory": "ecod/eval/group003/rollouts/5/trajectory.npz",
+            "task": "libero_spatial:0",
+            "arm": "ecod",
+            "init_id": 23,
+            "seed": 527606407,
+            "policy_step": 4,
+            "success": false,
+            "progress": 0.2055771341306875,
+            "duration_s": 11.00000000000051,
+            "scored_span_s": 10.85000000000051,
+            "area": 223.0366364775827,
+            "fixed_area_per_s": 26.441185833353973,
+            "mean_jerk": 48.28822960443947,
+            "jerk_metric": "eef_translational_jerk",
+            "mean_speed": 0.11189304292711358,
+            "speed_metric": "eef_linear_velocity_spike",
+            "simulator_flags": {
+              "lifted_ever": false,
+              "near_target_ever": false,
+              "below_table_ever": false,
+              "lost_lift_away_from_plate": false
+            },
+            "scores": {
+              "group": 0.2245131933126384,
+              "equal_episode": 0.2075987776681121,
+              "fixed": 0.18372542590324903,
+              "duration": -11.00000000000051,
+              "normalized_area": -20.556372025582693,
+              "mean_jerk": -48.28822960443947
+            }
+          },
+          {
+            "trajectory": "binary/eval/group001/rollouts/4/trajectory.npz",
+            "task": "libero_spatial:0",
+            "arm": "binary",
+            "init_id": 21,
+            "seed": 2706095745,
+            "policy_step": 8,
+            "success": false,
+            "progress": 0.25813881200220024,
+            "duration_s": 11.00000000000051,
+            "scored_span_s": 10.85000000000051,
+            "area": 212.81823105473262,
+            "fixed_area_per_s": 25.540477602911867,
+            "mean_jerk": 60.36755349928214,
+            "jerk_metric": "eef_translational_jerk",
+            "mean_speed": 0.12504183582684003,
+            "speed_metric": "eef_linear_velocity_spike",
+            "simulator_flags": {
+              "lifted_ever": true,
+              "near_target_ever": false,
+              "below_table_ever": false,
+              "lost_lift_away_from_plate": true
+            },
+            "scores": {
+              "group": 0.2327837352621953,
+              "equal_episode": 0.21893595313877026,
+              "fixed": 0.18898022147653035,
+              "duration": -11.00000000000051,
+              "normalized_area": -19.614583507347707,
+              "mean_jerk": -60.36755349928214
+            }
+          }
+        ],
+        "observed_range": [
+          20.276178122408112,
+          28.714395456637526
+        ]
+      },
+      "unusual_success_inspect_for_recovery": {
+        "ranked_by": "fixed_area_per_s",
+        "direction": "largest",
+        "n_eligible": 181,
+        "examples": [
+          {
+            "trajectory": "ecod_all/eval/group005/rollouts/5/trajectory.npz",
+            "task": "libero_spatial:0",
+            "arm": "ecod_all",
+            "init_id": 25,
+            "seed": 1568581827,
+            "policy_step": 16,
+            "success": true,
+            "progress": 0.34908311324749247,
+            "duration_s": 3.449999999999786,
+            "scored_span_s": 3.2999999999997858,
+            "area": 62.397797138443934,
+            "fixed_area_per_s": 25.492009590313284,
+            "mean_jerk": 31.536490239032112,
+            "jerk_metric": "eef_translational_jerk",
+            "mean_speed": 0.18889137647869744,
+            "speed_metric": "eef_linear_velocity_spike",
+            "simulator_flags": {
+              "lifted_ever": true,
+              "near_target_ever": true,
+              "below_table_ever": false,
+              "lost_lift_away_from_plate": false
+            },
+            "scores": {
+              "group": 0.5085615575491909,
+              "equal_episode": 0.5085056982172645,
+              "fixed": 0.4342558735402479,
+              "duration": -3.449999999999786,
+              "normalized_area": -18.908423375287267,
+              "mean_jerk": -31.536490239032112
+            }
+          },
+          {
+            "trajectory": "ecod/eval/group005/rollouts/5/trajectory.npz",
+            "task": "libero_spatial:0",
+            "arm": "ecod",
+            "init_id": 25,
+            "seed": 1568581827,
+            "policy_step": 4,
+            "success": true,
+            "progress": 0.38706467909808945,
+            "duration_s": 3.699999999999759,
+            "scored_span_s": 3.549999999999759,
+            "area": 58.20387309240595,
+            "fixed_area_per_s": 22.312518259206684,
+            "mean_jerk": 27.8085239871304,
+            "jerk_metric": "eef_translational_jerk",
+            "mean_speed": 0.19645606237038338,
+            "speed_metric": "eef_linear_velocity_spike",
+            "simulator_flags": {
+              "lifted_ever": true,
+              "near_target_ever": true,
+              "below_table_ever": false,
+              "lost_lift_away_from_plate": false
+            },
+            "scores": {
+              "group": 0.5259336192036249,
+              "equal_episode": 0.5234139261091388,
+              "fixed": 0.44909796958742004,
+              "duration": -3.699999999999759,
+              "normalized_area": -16.39545720912955,
+              "mean_jerk": -27.8085239871304
+            }
+          },
+          {
+            "trajectory": "ecod_all/eval/group007/rollouts/0/trajectory.npz",
+            "task": "libero_spatial:0",
+            "arm": "ecod_all",
+            "init_id": 27,
+            "seed": 3354788813,
+            "policy_step": 16,
+            "success": true,
+            "progress": 0.3189836952515035,
+            "duration_s": 5.999999999999506,
+            "scored_span_s": 5.849999999999506,
+            "area": 108.43290048460338,
+            "fixed_area_per_s": 21.35618916544488,
+            "mean_jerk": 44.38307732174315,
+            "jerk_metric": "eef_translational_jerk",
+            "mean_speed": 0.16752489147002514,
+            "speed_metric": "eef_linear_velocity_spike",
+            "simulator_flags": {
+              "lifted_ever": true,
+              "near_target_ever": true,
+              "below_table_ever": false,
+              "lost_lift_away_from_plate": false
+            },
+            "scores": {
+              "group": 0.3732376712550593,
+              "equal_episode": 0.3674189277463807,
+              "fixed": 0.340738780556845,
+              "duration": -5.999999999999506,
+              "normalized_area": -18.535538544378213,
+              "mean_jerk": -44.38307732174315
+            }
+          }
+        ],
+        "observed_range": [
+          16.031995763046076,
+          25.492009590313284
+        ]
+      },
+      "low_motion_failure": {
+        "ranked_by": "mean_speed",
+        "direction": "smallest",
+        "n_eligible": 11,
+        "examples": [
+          {
+            "trajectory": "ecod/eval/group003/rollouts/5/trajectory.npz",
+            "task": "libero_spatial:0",
+            "arm": "ecod",
+            "init_id": 23,
+            "seed": 527606407,
+            "policy_step": 4,
+            "success": false,
+            "progress": 0.2055771341306875,
+            "duration_s": 11.00000000000051,
+            "scored_span_s": 10.85000000000051,
+            "area": 223.0366364775827,
+            "fixed_area_per_s": 26.441185833353973,
+            "mean_jerk": 48.28822960443947,
+            "jerk_metric": "eef_translational_jerk",
+            "mean_speed": 0.11189304292711358,
+            "speed_metric": "eef_linear_velocity_spike",
+            "simulator_flags": {
+              "lifted_ever": false,
+              "near_target_ever": false,
+              "below_table_ever": false,
+              "lost_lift_away_from_plate": false
+            },
+            "scores": {
+              "group": 0.2245131933126384,
+              "equal_episode": 0.2075987776681121,
+              "fixed": 0.18372542590324903,
+              "duration": -11.00000000000051,
+              "normalized_area": -20.556372025582693,
+              "mean_jerk": -48.28822960443947
+            }
+          },
+          {
+            "trajectory": "ecod/eval/group005/rollouts/1/trajectory.npz",
+            "task": "libero_spatial:0",
+            "arm": "ecod",
+            "init_id": 25,
+            "seed": 1568581827,
+            "policy_step": 4,
+            "success": false,
+            "progress": 0.7233549982669728,
+            "duration_s": 11.00000000000051,
+            "scored_span_s": 10.85000000000051,
+            "area": 212.1958081148622,
+            "fixed_area_per_s": 23.747137778450448,
+            "mean_jerk": 46.10375133191127,
+            "jerk_metric": "eef_translational_jerk",
+            "mean_speed": 0.1119077871480227,
+            "speed_metric": "eef_linear_velocity_spike",
+            "simulator_flags": {
+              "lifted_ever": true,
+              "near_target_ever": true,
+              "below_table_ever": false,
+              "lost_lift_away_from_plate": false
+            },
+            "scores": {
+              "group": 0.23330724261228236,
+              "equal_episode": 0.22116844136627406,
+              "fixed": 0.20039177903455616,
+              "duration": -11.00000000000051,
+              "normalized_area": -19.5572173377744,
+              "mean_jerk": -46.10375133191127
+            }
+          },
+          {
+            "trajectory": "ecod/eval/group005/rollouts/0/trajectory.npz",
+            "task": "libero_spatial:0",
+            "arm": "ecod",
+            "init_id": 25,
+            "seed": 1568581827,
+            "policy_step": 4,
+            "success": false,
+            "progress": 0.1917250300458032,
+            "duration_s": 11.00000000000051,
+            "scored_span_s": 10.85000000000051,
+            "area": 204.81549709997057,
+            "fixed_area_per_s": 23.682769599170093,
+            "mean_jerk": 53.69969939895953,
+            "jerk_metric": "eef_translational_jerk",
+            "mean_speed": 0.11468516013594142,
+            "speed_metric": "eef_linear_velocity_spike",
+            "simulator_flags": {
+              "lifted_ever": false,
+              "near_target_ever": false,
+              "below_table_ever": false,
+              "lost_lift_away_from_plate": false
+            },
+            "scores": {
+              "group": 0.2396990780908536,
+              "equal_episode": 0.22546165526300863,
+              "fixed": 0.20082704971228418,
+              "duration": -11.00000000000051,
+              "normalized_area": -18.877004341010228,
+              "mean_jerk": -53.69969939895953
+            }
+          }
+        ],
+        "observed_range": [
+          0.11189304292711358,
+          0.14336864448070524
+        ]
+      },
+      "possible_lift_recovery": {
+        "criterion": "Successful episode with simulator flag lost_lift_away_from_plate; verify the sequence in video.",
+        "n_successes_with_flag_recorded": 181,
+        "n_flagged": 0,
+        "examples": []
+      }
+    }
+  },
+  "methods": {
+    "endpoint": "Simulator success, latest recorded eval policy_step per (arm, task, seed). Pool episodes within (arm, task, init_id, seed); average seeds within starts, then equally weight (task, init_id). No train or calibration starts in eval.",
+    "contrast": "ECOD-shaped minus success-only within the same sampling rule; paired uses only shared (task, init_id, seed). Start-only separately averages each arm's available seeds. Check training budgets and checkpoint coverage before interpreting differences.",
+    "uncertainty": "Descriptive 95% percentile bootstrap over observed starts, 4000 resamples; conditional on these policy seeds. Unavailable with <2 starts and unreliable with few starts; does not quantify variability across independent training runs.",
+    "offline": {
+      "group": "Group ECOD quality",
+      "fixed": "Calibration-reference ECOD quality",
+      "equal_episode": "Equal-episode pool ECOD quality",
+      "duration": "Shorter episode",
+      "normalized_area": "Lower group ECOD area / scored second",
+      "mean_jerk": "Lower mean jerk magnitude"
+    },
+    "concordance": "Higher scores predict higher simulator progress (a proxy, not a quality label). Same-group same-outcome pairs only. Missing score/progress and tied progress excluded; ties use rel_tol=1e-10 and abs_tol=1e-12. Group index = (concordant + 0.5 * score_only_tied) / comparable. Average groups within each (start, arm, seed), then cells within start, then starts. Pair totals describe coverage and are NOT independent observations.",
+    "inspection": "Within each task/outcome select observed extremes, not absolute rarity labels. Low/high integrated fixed-reference area per scored second indicates relatively ordinary/unusual telemetry. Low mean EEF translational speed flags low motion. An unusual success is a candidate for video inspection, not a verified recovery.",
+    "interpretation": "Quality changes do not imply task success. A success effect requires the independent held-out binary endpoint; this pilot is not definitive evidence."
+  },
+  "figures": [
+    "heldout_success.png",
+    "offline_concordance.png",
+    "quality_vs_duration.png",
+    "inspection_libero_spatial_0.png"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "runs": {
+    "grpo_pilot": {
+      "episodes": 264,
+      "groups": 66,
+      "policy_steps_saved": 22998,
+      "initial_state_ids": 18,
+      "metrics": 12,
+      "max_abs_logged_area_quality_or_reward_error": 0.0,
+      "episode_counts": {
+        "calibration:calibration": 8,
+        "binary:train": 32,
+        "binary:eval": 32,
+        "ecod:train": 32,
+        "ecod:eval": 32,
+        "binary_all:train": 32,
+        "binary_all:eval": 32,
+        "ecod_all:train": 32,
+        "ecod_all:eval": 32
+      }
+    },
+    "exploration_t2": {
+      "episodes": 8,
+      "groups": 2,
+      "policy_steps_saved": 720,
+      "initial_state_ids": 2,
+      "metrics": 12,
+      "max_abs_logged_area_quality_or_reward_error": 0.0,
+      "episode_counts": {
+        "calibration:calibration": 8
+      }
+    },
+    "exploration_t3": {
+      "episodes": 588,
+      "groups": 98,
+      "policy_steps_saved": 53633,
+      "initial_state_ids": 18,
+      "metrics": 12,
+      "max_abs_logged_area_quality_or_reward_error": 0.0,
+      "episode_counts": {
+        "calibration:calibration": 12,
+        "binary:train": 48,
+        "binary:eval": 48,
+        "ecod:train": 48,
+        "ecod:eval": 48,
+        "binary_all:train": 48,
+        "binary_all:eval": 48,
+        "ecod_all:train": 48,
+        "ecod_all:eval": 48,
+        "ecod_rate:train": 48,
+        "ecod_rate:eval": 48,
+        "ecod_rate_all:train": 48,
+        "ecod_rate_all:eval": 48
+      }
+    }
+  },
+  "total_saved_episodes": 860,
+  "shorter_success_ranked_higher": {
+    "scope": "exploration_t3 eval; four original arms, within group; exclude equal durations; give tied scores half credit; average by group then start",
+    "pairs": 399,
+    "n_starts": 8,
+    "raw_area": 0.8584550865800866,
+    "per_second": 0.5839725378787879
+  },
+  "checks": [
+    "Recomputed pooled ECOD from unpadded saved telemetry; raw area, quality, bounded reward",
+    "Checked matched initial-state hashes, slots, seeds, termination outcome and calibrated rate scale",
+    "Checked saved RGB array headers, token/log-probability arrays, actions and timestamp alignment"
+  ]
+}

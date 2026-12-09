@@ -1,0 +1,42 @@
+{
+  "command": [
+    "/media/helen/28TB_VOL4/openvla-grpo/venv/bin/python",
+    "-m",
+    "pathologist.grpo.experiment",
+    "binary",
+    "artifacts/grpo_pilot",
+    "--checkpoint",
+    "/media/helen/28TB_VOL4/openvla-grpo/model"
+  ],
+  "sim_python": "/home/helen/miniconda3/envs/libero/bin/python",
+  "checkpoint_origin": "openvla/openvla-7b-finetuned-libero-spatial",
+  "intended_checkpoint_revision": "962318cec55ac10993ff0f5f43eda9a270b4c873",
+  "openvla_source_revision": "c8f03f48af692657d3060c19588038c7220e9af9",
+  "packages": {
+    "torch": "2.9.1+cu130",
+    "transformers": "4.40.1",
+    "peft": "0.11.1",
+    "timm": "0.9.16",
+    "numpy": "1.26.4"
+  },
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "visible_devices": "0",
+  "source_sha256": {
+    "__init__.py": "0ee1d23511cfb75927677f54716faa62ae782e87d334e0f275e076a569bb56d6",
+    "analysis.py": "d1b9425f478b563a458097f07637ad1a34ca5a5cc5462034350c772eab7b03f3",
+    "backend.py": "d5da25b3850b49d9e5182f9db799d9924df36046173be9f05a593311a740449d",
+    "experiment.py": "2b1cb4ddcdcc189cf86658865aedff7d0d9a5d24152c718dd5ee34062d175ad7",
+    "libero.py": "8970d50927322e7330c918d797d21b3975ead1bece9a8d09a0b0acf8801e66d4",
+    "policy.py": "dd33051111005da9c358c7f08985bc750e6b09861131c3feac5b5334760b5301",
+    "reward.py": "307188be0b9c32cf9973c85e51cd799950d0a56619f9ae205c8717cc01389acb",
+    "sim_worker.py": "b52c97308dcabd2ad8db7984e45c3112f0b0ecd11b082f9bfb409d56d6da99e9",
+    "training.py": "4e255712ceff9c76ef3c8bc73207f7a5adaf337f158b6990aeae040be2701126"
+  },
+  "simulator": {
+    "python": "/home/helen/miniconda3/envs/libero/bin/python",
+    "libero": "/home/helen/Documents/ccil/LIBERO/libero/libero",
+    "libero_revision": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "n_init_states": 50,
+    "render": "egl"
+  }
+}
