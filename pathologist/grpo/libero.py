@@ -344,6 +344,12 @@ class SpatialEnv:
         self.settle_steps = settle_steps
         self.center_crop = center_crop
         self.episode = None
+        # LIBERO appends a property sampler for every open/close fixture on
+        # every hard reset without clearing the previous list. A seed alone
+        # cannot reproduce the settled drawer: each extra sampler consumes
+        # RNG before placement of the fixed cabinet (not part of qpos/qvel).
+        # Preserve *fresh-environment* behavior, even after other rollouts.
+        self._initial_properties = tuple(backend.env.object_property_initializers)
 
     def reset(self, init_state_id):
         idx = operator.index(init_state_id)
@@ -354,6 +360,7 @@ class SpatialEnv:
         # independent of resets while ensuring identical benchmark starts.
         rng = np.random.get_state()
         try:
+            self._env.env.object_property_initializers[:] = self._initial_properties
             self._env.seed(0)
             self._env.reset()
             obs = self._env.set_init_state(np.array(self._initial_states[idx], copy=True))

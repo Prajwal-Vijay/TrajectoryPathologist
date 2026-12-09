@@ -159,6 +159,7 @@ def test_every_installed_spatial_definition_and_state_selection(monkeypatch):
 
     suite = benchmark.get_benchmark_dict()["libero_spatial"]()
     build = Mock()
+    build.return_value.env.object_property_initializers = []
     monkeypatch.setattr(envs, "OffScreenRenderEnv", build)
     monkeypatch.setattr(type(suite), "get_task_init_states", lambda self, i: [i])
     for i in range(suite.get_num_tasks()):
@@ -172,6 +173,18 @@ def test_every_installed_spatial_definition_and_state_selection(monkeypatch):
     for i in (-1, suite.get_num_tasks()):
         with pytest.raises(IndexError, match="task_index"):
             make_env(task_index=i)
+
+
+def test_drawer_hard_resets_match_fresh_start_after_other_rollouts():
+    pytest.importorskip("libero.libero.benchmark")
+    with make_env(task_index=4) as env:
+        image = env.reset(20)
+        settled = env.episode.records[0]["sim_state"].copy()
+        env.step([0, 0, 0, 0, 0, 0, 1])
+        env.reset(26)
+        assert not np.array_equal(settled, env.episode.records[0]["sim_state"])
+        np.testing.assert_array_equal(env.reset(20), image)
+        np.testing.assert_array_equal(env.episode.records[0]["sim_state"], settled)
 
 
 @pytest.mark.parametrize("task_index,table_start", [(1, True), (4, False)])

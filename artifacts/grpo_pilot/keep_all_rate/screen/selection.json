@@ -1,0 +1,74 @@
+{
+  "task_indices": [
+    4,
+    9,
+    7
+  ],
+  "previous_drawer_rate": 0.625,
+  "screening_starts": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "selection_rule": "Anchor plus two unseen tasks closest to previous drawer rate; ties: lower success, then task ID",
+  "tasks": {
+    "4": {
+      "successes": 8,
+      "rollouts": 12,
+      "rate": 0.6666666666666666,
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate"
+    },
+    "1": {
+      "successes": 11,
+      "rollouts": 12,
+      "rate": 0.9166666666666666,
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate"
+    },
+    "3": {
+      "successes": 11,
+      "rollouts": 12,
+      "rate": 0.9166666666666666,
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate"
+    },
+    "5": {
+      "successes": 12,
+      "rollouts": 12,
+      "rate": 1.0,
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate"
+    },
+    "6": {
+      "successes": 12,
+      "rollouts": 12,
+      "rate": 1.0,
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate"
+    },
+    "7": {
+      "successes": 10,
+      "rollouts": 12,
+      "rate": 0.8333333333333334,
+      "instruction": "pick up the black bowl on the stove and place it on the plate"
+    },
+    "8": {
+      "successes": 11,
+      "rollouts": 12,
+      "rate": 0.9166666666666666,
+      "instruction": "pick up the black bowl next to the plate and place it on the plate"
+    },
+    "9": {
+      "successes": 7,
+      "rollouts": 12,
+      "rate": 0.5833333333333334,
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate"
+    }
+  },
+  "total_screening_rollouts": 96
+}

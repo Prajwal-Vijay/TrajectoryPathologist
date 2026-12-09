@@ -1,0 +1,10 @@
+{
+  "task_index": 4,
+  "training_seed": 37,
+  "phase": "shared_untrained_evaluation",
+  "excluded_generated_evaluation_episodes": 18,
+  "training_rollouts": 0,
+  "optimizer_steps": 0,
+  "reason": "The settled simulator state for repeated held-out start 20 did not match its earlier hash. LIBERO appended another open-drawer sampler at each hard reset. These attempts precede training and are excluded from learning curves, but are part of physical collection overhead.",
+  "resolution": "Restore the fresh simulator's fixture sampler list before resetting. Recreate the entire drawer baseline in a fresh run and keep the exact-state pairing check. No tasks, budgets, seeds or outcomes were changed on the basis of this run."
+}
