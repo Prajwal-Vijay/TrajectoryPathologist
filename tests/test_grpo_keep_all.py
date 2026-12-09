@@ -167,6 +167,26 @@ def test_full_protocol_and_cached_rerun(runner, tmp_path):
         runner.run(root, "binary_all", seed=14)
 
 
+def test_mixed_rank_rerun_changes_only_group_admission(runner, tmp_path):
+    root = tmp_path / "mixed"
+    runner.run(root, "ecod_rate_rank")
+    cfg = read_json(root / "config.json")
+    assert cfg == {**keep_all._config(cfg["checkpoint"], 4, 13), "arms": ["ecod_rate_rank"]}
+    assert not (root / "binary_all").exists()
+    assert not (root / "ecod_rate_rank_all").exists()
+    arm = root / "ecod_rate_rank"
+    for i in range(6):
+        group = arm / "train" / f"group{i:03}"
+        log = read_json(group / "group.json")
+        update = read_json(group / "update.json")
+        assert log["rarity_measure"] == "per_second" and log["bonus_mode"] == "rank"
+        assert update["skipped"] == ("homogeneous_outcome" if i < 3 else None)
+        assert len(update["epochs"]) == (0 if i < 3 else 2)
+    result = read_json(arm / "result.json")
+    assert (result["train_rollouts"], result["optimizer_steps"]) == (36, 6)
+    assert [read_json(arm / f"eval_{b}.json")["budget"] for b in (12, 24, 36)] == [12, 24, 36]
+
+
 @pytest.mark.parametrize("budget", [0, 12, 36])
 def test_resume_inside_evaluation_before_training_advances(runner, tmp_path, budget):
     root = tmp_path / "task"

@@ -29,6 +29,7 @@ from .backend import Backend
 
 
 ARMS = ("binary_all", "ecod_rate_rank_all")
+MIXED_ECOD_ARM = experiment.RANK_ARM
 
 
 def _config(checkpoint, task_index, seed):
@@ -153,11 +154,14 @@ def main(argv=None):
     parser.add_argument("--task-index", type=int, choices=range(10), required=True)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True, help="Local HF OpenVLA LIBERO-Spatial checkpoint")
-    parser.add_argument("--arm", choices=ARMS, help="Schedule just this arm (same frozen protocol)")
+    parser.add_argument("--arm", choices=(*ARMS, MIXED_ECOD_ARM),
+                        help="Run one arm. ecod_rate_rank keeps the fixed rollout budget but updates only mixed groups.")
     args = parser.parse_args(argv)
     if not 0 <= args.seed < 2**64:
         parser.error("--seed must be an unsigned 64-bit integer")
     cfg = _config(args.checkpoint, args.task_index, args.seed)
+    if args.arm == MIXED_ECOD_ARM:
+        cfg["arms"] = [MIXED_ECOD_ARM]
     command = [sys.executable, "-m", "pathologist.grpo.keep_all", *(sys.argv[1:] if argv is None else argv)]
     args.root.mkdir(parents=True, exist_ok=True)
     # Per-root lock: even two independently scheduled --arm processes cannot
