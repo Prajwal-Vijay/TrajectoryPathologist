@@ -1,0 +1,23 @@
+{
+  "task_selection": {
+    "source": "https://github.com/Jingj722/openvla-libero-spatial#1-同口径闭环评测结果10-tasks--5-trials--50-trials-seed7",
+    "source_policy": "Independent OpenVLA LoRA-28k, original task instructions, five trials per task, seed 7. These are selection evidence, not success rates for our checkpoint.",
+    "reported_successes_out_of_five": {
+      "spatial_0_between_plate_and_ramekin": 4,
+      "spatial_2_table_center": 0,
+      "spatial_4_top_drawer": 1
+    }
+  },
+  "comparison": {
+    "arms": ["binary", "ecod", "ecod_rate", "ecod_rate_rank"],
+    "unit": "Separate experiment per task, same OpenVLA-Spatial base, initial states, rollout seeds, temperature and optimizer settings across arms.",
+    "metrics": ["action_discontinuity", "motion_smoothness", "velocity_spike", "stalling"],
+    "raw_archives": "All original telemetry, RGB, action tokens and sampling log probabilities retained.",
+    "training": "Sample six attempts per group. Discard all-success and all-failure groups for updates, drawing replacements until two mixed groups have trained or eight attempts at groups are exhausted. Record actual rollout cost and stop reason.",
+    "reward": "Binary y; continuous y + 0.1*c/(c+I) or y + 0.1*c/(c+I/T); ordinal y + 0.1*r for a descending dense rank r of I/T within the same outcome. Equal rarities get equal ranks. I is trapezoidal area, T is scored time. Rank is not scale-matched to the continuous bonus.",
+    "evaluation": "Binary simulator success on eight distinct held-out starts x six stochastic slots at T=1.6. Paired by start, group seed and slot. Percentile intervals resample starts, not episodes; one training seed.",
+    "paper": "https://arxiv.org/html/2509.09674v1",
+    "paper_differences": "Exploration settings: mixed-group refill with attempt cap, T=1.6, asymmetric ratio clip [0.8,1.28]. The backbone, update batch/budget, group size, and stochastic evaluation differ from the paper; not a paper replication."
+  },
+  "report_command_per_task": "python -m pathologist.grpo.rate_comparison TASK_DIRECTORY --include-rank"
+}

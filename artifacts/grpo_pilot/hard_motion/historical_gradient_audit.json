@@ -1,0 +1,587 @@
+{
+  "historical_optimizer_logs": {
+    "grpo_pilot": {
+      "binary": {
+        "skipped": {
+          "homogeneous_outcome": 8
+        },
+        "epochs": [],
+        "shaping_advantage_change_in_mixed_groups": []
+      },
+      "ecod": {
+        "skipped": {
+          "homogeneous_outcome": 8
+        },
+        "epochs": [],
+        "shaping_advantage_change_in_mixed_groups": []
+      },
+      "binary_all": {
+        "skipped": {
+          "constant_reward": 8
+        },
+        "epochs": [],
+        "shaping_advantage_change_in_mixed_groups": []
+      },
+      "ecod_all": {
+        "skipped": {},
+        "epochs": [
+          {
+            "group": 0,
+            "epoch": 0,
+            "preclip_grad_norm": 0.9051523208618164
+          },
+          {
+            "group": 0,
+            "epoch": 1,
+            "preclip_grad_norm": 0.7777266502380371
+          },
+          {
+            "group": 1,
+            "epoch": 0,
+            "preclip_grad_norm": 0.8086107969284058
+          },
+          {
+            "group": 1,
+            "epoch": 1,
+            "preclip_grad_norm": 0.8681156039237976
+          },
+          {
+            "group": 2,
+            "epoch": 0,
+            "preclip_grad_norm": 1.2404340505599976
+          },
+          {
+            "group": 2,
+            "epoch": 1,
+            "preclip_grad_norm": 1.1924071311950684
+          },
+          {
+            "group": 3,
+            "epoch": 0,
+            "preclip_grad_norm": 1.1200412511825562
+          },
+          {
+            "group": 3,
+            "epoch": 1,
+            "preclip_grad_norm": 1.0791926383972168
+          },
+          {
+            "group": 4,
+            "epoch": 0,
+            "preclip_grad_norm": 0.9283888339996338
+          },
+          {
+            "group": 4,
+            "epoch": 1,
+            "preclip_grad_norm": 0.9374831318855286
+          },
+          {
+            "group": 5,
+            "epoch": 0,
+            "preclip_grad_norm": 1.0275862216949463
+          },
+          {
+            "group": 5,
+            "epoch": 1,
+            "preclip_grad_norm": 0.9072433710098267
+          },
+          {
+            "group": 6,
+            "epoch": 0,
+            "preclip_grad_norm": 1.0608479976654053
+          },
+          {
+            "group": 6,
+            "epoch": 1,
+            "preclip_grad_norm": 1.122327208518982
+          },
+          {
+            "group": 7,
+            "epoch": 0,
+            "preclip_grad_norm": 1.0902386903762817
+          },
+          {
+            "group": 7,
+            "epoch": 1,
+            "preclip_grad_norm": 0.9795620441436768
+          }
+        ],
+        "shaping_advantage_change_in_mixed_groups": [
+          {
+            "group": 2,
+            "relative_L2": 0.005505561976143938
+          }
+        ]
+      }
+    },
+    "exploration_t3": {
+      "binary": {
+        "skipped": {
+          "homogeneous_outcome": 4
+        },
+        "epochs": [
+          {
+            "group": 1,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5714800953865051
+          },
+          {
+            "group": 1,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5661277174949646
+          },
+          {
+            "group": 2,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5913189053535461
+          },
+          {
+            "group": 2,
+            "epoch": 1,
+            "preclip_grad_norm": 0.6059977412223816
+          },
+          {
+            "group": 5,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5964261293411255
+          },
+          {
+            "group": 5,
+            "epoch": 1,
+            "preclip_grad_norm": 0.6405186057090759
+          },
+          {
+            "group": 7,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5733407735824585
+          },
+          {
+            "group": 7,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5831696391105652
+          }
+        ],
+        "shaping_advantage_change_in_mixed_groups": [
+          {
+            "group": 1,
+            "relative_L2": 0.0
+          },
+          {
+            "group": 2,
+            "relative_L2": 0.0
+          },
+          {
+            "group": 5,
+            "relative_L2": 0.0
+          },
+          {
+            "group": 7,
+            "relative_L2": 0.0
+          }
+        ]
+      },
+      "ecod": {
+        "skipped": {
+          "homogeneous_outcome": 6
+        },
+        "epochs": [
+          {
+            "group": 1,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5714117288589478
+          },
+          {
+            "group": 1,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5612412095069885
+          },
+          {
+            "group": 2,
+            "epoch": 0,
+            "preclip_grad_norm": 0.6064148545265198
+          },
+          {
+            "group": 2,
+            "epoch": 1,
+            "preclip_grad_norm": 0.583696722984314
+          }
+        ],
+        "shaping_advantage_change_in_mixed_groups": [
+          {
+            "group": 1,
+            "relative_L2": 0.006402933623400753
+          },
+          {
+            "group": 2,
+            "relative_L2": 0.0043191409244555745
+          }
+        ]
+      },
+      "ecod_rate": {
+        "skipped": {
+          "homogeneous_outcome": 6
+        },
+        "epochs": [
+          {
+            "group": 1,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5714312791824341
+          },
+          {
+            "group": 1,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5633649230003357
+          },
+          {
+            "group": 7,
+            "epoch": 0,
+            "preclip_grad_norm": 0.6069836020469666
+          },
+          {
+            "group": 7,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5840096473693848
+          }
+        ],
+        "shaping_advantage_change_in_mixed_groups": [
+          {
+            "group": 1,
+            "relative_L2": 0.0015539527535847958
+          },
+          {
+            "group": 7,
+            "relative_L2": 0.0022434226166590985
+          }
+        ]
+      },
+      "binary_all": {
+        "skipped": {
+          "constant_reward": 3
+        },
+        "epochs": [
+          {
+            "group": 1,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5715713500976562
+          },
+          {
+            "group": 1,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5674649477005005
+          },
+          {
+            "group": 2,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5808597803115845
+          },
+          {
+            "group": 2,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5992395281791687
+          },
+          {
+            "group": 4,
+            "epoch": 0,
+            "preclip_grad_norm": 0.6016694903373718
+          },
+          {
+            "group": 4,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5645236372947693
+          },
+          {
+            "group": 5,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5704835057258606
+          },
+          {
+            "group": 5,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5819044709205627
+          },
+          {
+            "group": 7,
+            "epoch": 0,
+            "preclip_grad_norm": 0.6353057622909546
+          },
+          {
+            "group": 7,
+            "epoch": 1,
+            "preclip_grad_norm": 0.6048281192779541
+          }
+        ],
+        "shaping_advantage_change_in_mixed_groups": [
+          {
+            "group": 1,
+            "relative_L2": 0.0
+          },
+          {
+            "group": 2,
+            "relative_L2": 0.0
+          },
+          {
+            "group": 4,
+            "relative_L2": 0.0
+          },
+          {
+            "group": 5,
+            "relative_L2": 0.0
+          },
+          {
+            "group": 7,
+            "relative_L2": 0.0
+          }
+        ]
+      },
+      "ecod_all": {
+        "skipped": {},
+        "epochs": [
+          {
+            "group": 0,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5202336311340332
+          },
+          {
+            "group": 0,
+            "epoch": 1,
+            "preclip_grad_norm": 0.48382025957107544
+          },
+          {
+            "group": 1,
+            "epoch": 0,
+            "preclip_grad_norm": 0.6098303198814392
+          },
+          {
+            "group": 1,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5860623121261597
+          },
+          {
+            "group": 2,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5898354649543762
+          },
+          {
+            "group": 2,
+            "epoch": 1,
+            "preclip_grad_norm": 0.568234384059906
+          },
+          {
+            "group": 3,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5703832507133484
+          },
+          {
+            "group": 3,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5613112449645996
+          },
+          {
+            "group": 4,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5687636733055115
+          },
+          {
+            "group": 4,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5622824430465698
+          },
+          {
+            "group": 5,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5666522979736328
+          },
+          {
+            "group": 5,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5187113285064697
+          },
+          {
+            "group": 6,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5597600340843201
+          },
+          {
+            "group": 6,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5640419125556946
+          },
+          {
+            "group": 7,
+            "epoch": 0,
+            "preclip_grad_norm": 0.58544921875
+          },
+          {
+            "group": 7,
+            "epoch": 1,
+            "preclip_grad_norm": 0.577689528465271
+          }
+        ],
+        "shaping_advantage_change_in_mixed_groups": [
+          {
+            "group": 1,
+            "relative_L2": 0.004635435233668536
+          }
+        ]
+      },
+      "ecod_rate_all": {
+        "skipped": {},
+        "epochs": [
+          {
+            "group": 0,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5160755515098572
+          },
+          {
+            "group": 0,
+            "epoch": 1,
+            "preclip_grad_norm": 0.4913528263568878
+          },
+          {
+            "group": 1,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5847370028495789
+          },
+          {
+            "group": 1,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5967777967453003
+          },
+          {
+            "group": 2,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5839768648147583
+          },
+          {
+            "group": 2,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5835768580436707
+          },
+          {
+            "group": 3,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5586265921592712
+          },
+          {
+            "group": 3,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5643036365509033
+          },
+          {
+            "group": 4,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5851800441741943
+          },
+          {
+            "group": 4,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5729690790176392
+          },
+          {
+            "group": 5,
+            "epoch": 0,
+            "preclip_grad_norm": 0.5726020932197571
+          },
+          {
+            "group": 5,
+            "epoch": 1,
+            "preclip_grad_norm": 0.5913465023040771
+          },
+          {
+            "group": 6,
+            "epoch": 0,
+            "preclip_grad_norm": 0.6311428546905518
+          },
+          {
+            "group": 6,
+            "epoch": 1,
+            "preclip_grad_norm": 0.6337888240814209
+          },
+          {
+            "group": 7,
+            "epoch": 0,
+            "preclip_grad_norm": 0.6490370035171509
+          },
+          {
+            "group": 7,
+            "epoch": 1,
+            "preclip_grad_norm": 0.6385018825531006
+          }
+        ],
+        "shaping_advantage_change_in_mixed_groups": [
+          {
+            "group": 1,
+            "relative_L2": 0.0014924112820118999
+          },
+          {
+            "group": 2,
+            "relative_L2": 0.0020431730435487103
+          },
+          {
+            "group": 6,
+            "relative_L2": 0.0014346343728206651
+          },
+          {
+            "group": 7,
+            "relative_L2": 0.0017455495821300229
+          }
+        ]
+      }
+    }
+  },
+  "paired_replay": {
+    "source": "artifacts/grpo_pilot/exploration_t3/ecod_rate/train/group001",
+    "model_step": 0,
+    "epoch": 0,
+    "group_seed": 1592684251,
+    "outcomes": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "fixed_actions": 96,
+    "max_abs_behavior_logp_difference": 0.0,
+    "recorded_rate_gradient_norm": 0.5714312791824341,
+    "stats": {
+      "binary": {
+        "preclip_norm": 0.5716158099422153,
+        "cosine_to_binary": 0.9999999999999997,
+        "angle_degrees": 1.4787793334710982e-06,
+        "actual_relative_gradient_difference": 0.0,
+        "isolated_advantage_delta_relative_gradient_norm": 0.0
+      },
+      "continuous_rate_full": {
+        "preclip_norm": 0.5714192140742144,
+        "cosine_to_binary": 0.99986473398605,
+        "angle_degrees": 0.9424034600500256,
+        "actual_relative_gradient_difference": 0.016448625222035815,
+        "isolated_advantage_delta_relative_gradient_norm": 0.0014338803213485784
+      },
+      "continuous_area_full": {
+        "preclip_norm": 0.5716604394041294,
+        "cosine_to_binary": 0.999807722857878,
+        "angle_degrees": 1.1235914310719208,
+        "actual_relative_gradient_difference": 0.01961097663433098,
+        "isolated_advantage_delta_relative_gradient_norm": 0.006182730747123282
+      },
+      "continuous_rate_reduced": {
+        "preclip_norm": 0.571427879092257,
+        "cosine_to_binary": 0.9998140328145847,
+        "angle_degrees": 1.1050006154719643,
+        "actual_relative_gradient_difference": 0.019285232174910155,
+        "isolated_advantage_delta_relative_gradient_norm": 0.0015391425330499252
+      },
+      "rank_rate_reduced": {
+        "preclip_norm": 0.5732605007669934,
+        "cosine_to_binary": 0.9840645948077357,
+        "angle_degrees": 10.242302528845892,
+        "actual_relative_gradient_difference": 0.178803774706194,
+        "isolated_advantage_delta_relative_gradient_norm": 0.17767380917702122
+      }
+    },
+    "method": "Identical checkpoint, sampled times, seven tokens per action, recorded old logps, no optimizer updates. Actual differences compare two full backward passes. Isolated signal backpropagates A_shaped minus A_binary at ratio=1 separately before BF16 rounding of the full gradient; not an optimizer step."
+  }
+}
