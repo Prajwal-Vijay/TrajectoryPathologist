@@ -1,0 +1,17 @@
+{
+  "arms": ["binary_all", "ecod_rate_rank_all"],
+  "reference": "https://arxiv.org/html/2608.17423v1",
+  "selection": "Always report Spatial 4 (drawer); screen all seven previously untested Spatial tasks on twelve disjoint starts, and report the two closest to the previously observed drawer success rate 30/48. Break ties by lower screen success, then lower task index. Screen outcomes are not evaluation outcomes.",
+  "seeds": [37, 91],
+  "train_starts": [0, 1, 2, 3, 4, 5],
+  "evaluation_starts": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31],
+  "screening_starts": [32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43],
+  "reward": "R = y + 0.1*r for the ECOD/s arm, where r is descending dense rank of pooled ECOD area per valid scored second within the same outcome, in a six-rollout group. Four reward metrics: original action discontinuity, joint jerk (motion smoothness), joint velocity spike and stalling. No raw-area shaping or mixed-only filter. No separate calibration rollouts: rank does not depend on a scale. The control is the simulator's success bit only.",
+  "updates": "Both arms attempt exactly the same six scheduled groups. Retain all outcomes. Skip optimization only if combined rewards are constant; generation costs are always charged. Both arms use the existing group-standardized advantage, two epochs per informative group, identical stochastic T=1.6 and clip ratio [0.8,1.28]. Unlike Prism-GRPO this isolates the effect of ECOD/s without changing the estimator to RLOO.",
+  "checkpoints_generated_training_trajectories": [0, 12, 24, 36],
+  "numerics": "Six-slot policy forward tiles and six-slot replay microbatches in both training arms; the independent preselection screen uses four-slot tiles. Equal optimizer and stochastic sampling settings across arms.",
+  "evaluation": "24 evaluation episodes per measurement (12 starts x 2 stochastic attempts); fixed common evaluation randomness, shared untrained evaluation within a paired task and seed. Report screening and evaluation overhead separately from training. Include all tasks, seeds, and failures.",
+  "primary_success": "Difference in held-out binary task success at the same final budget, 36 generated training trajectories. Descriptive paired uncertainty; two training seeds, not population-level evidence.",
+  "primary_efficiency": "First actually measured budget reaching base held-out success plus 10 percentage points. No interpolation or extrapolation. Distinguish an unreached target from a numerically measured savings ratio.",
+  "secondary_efficiency": "Compare the first measured budgets reaching the best binary checkpoint's observed success, including budget zero. No rollout savings claim if both already meet the target at initialization. This secondary target is descriptive, not independently fixed."
+}

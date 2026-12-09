@@ -25,8 +25,9 @@ from .training import Replay, group_advantages, update_group
 
 
 RANK_ARM = "ecod_rate_rank"
+RANK_ARMS = (RANK_ARM, "ecod_rate_rank_all")
 RANK_STEP = 0.1
-RATE_ARMS = ("ecod_rate", "ecod_rate_all", RANK_ARM)
+RATE_ARMS = ("ecod_rate", "ecod_rate_all", *RANK_ARMS)
 ARMS = ("binary", "ecod", "binary_all", "ecod_all", *RATE_ARMS)
 
 
@@ -42,14 +43,14 @@ def read_json(path):
     return json.loads(Path(path).read_text())
 
 
-def provenance(checkpoint):
+def provenance(checkpoint, *, command=None):
     from .policy import MODEL_ID, MODEL_REVISION
     files = sorted(Path(__file__).parent.glob("*.py"))
     source = Path(os.environ.get("OPENVLA_SOURCE", Path(checkpoint).parent / "openvla"))
     rev = subprocess.run(["git", "-C", str(source), "rev-parse", "HEAD"],
                          capture_output=True, text=True, check=False)
     return {
-        "command": [sys.executable, "-m", "pathologist.grpo.experiment", *sys.argv[1:]],
+        "command": command or [sys.executable, "-m", "pathologist.grpo.experiment", *sys.argv[1:]],
         "sim_python": os.environ.get("GRPO_SIM_PYTHON", sys.executable),
         "checkpoint_origin": MODEL_ID, "intended_checkpoint_revision": MODEL_REVISION,
         "openvla_source_revision": rev.stdout.strip() if rev.returncode == 0 else None,
@@ -57,6 +58,10 @@ def provenance(checkpoint):
         "gpu": torch.cuda.get_device_name(), "visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
         "source_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
     }
+
+
+def group_seed(seed, phase_number, group_index):
+    return int(np.random.SeedSequence([seed, phase_number, group_index]).generate_state(1)[0])
 
 
 def schedule(cal_ids, train_ids, eval_ids, n_train, seed):
@@ -71,8 +76,7 @@ def schedule(cal_ids, train_ids, eval_ids, n_train, seed):
     for phase, ids, n, prefix in zip(("calibration", "train", "eval"), splits,
                                       [len(cal_ids), n_train, len(eval_ids)], [0, 1, 2]):
         # Seeds do not depend on reward arm, skipped updates, or episode duration.
-        result[phase] = [(int(ids[i % len(ids)]),
-                          int(np.random.SeedSequence([seed, prefix, i]).generate_state(1)[0]))
+        result[phase] = [(int(ids[i % len(ids)]), group_seed(seed, prefix, i))
                          for i in range(n)]
     return result
 
@@ -132,7 +136,7 @@ def rate_calibration(root, cfg, sched):
 
 def one_group(backend, folder, *, phase, arm, cfg, init_id, seed, index, step, scale):
     weight = cfg["bonus_weight"] if arm.startswith("ecod") else 0
-    ranked = arm == RANK_ARM
+    ranked = arm in RANK_ARMS
     if ranked:
         weight = RANK_STEP * cfg["group_size"]
         if weight >= 1:
@@ -144,7 +148,8 @@ def one_group(backend, folder, *, phase, arm, cfg, init_id, seed, index, step, s
         header["metric_profile"] = cfg["metric_profile"]
     if ranked:
         header.update(bonus_mode="rank", rank_step=RANK_STEP)
-    measure = "per_second" if arm in RATE_ARMS else "area"
+    measure = ("per_second" if arm in RATE_ARMS else
+               cfg.get("control_rarity_measure", "area") if arm.startswith("binary") else "area")
     if measure == "per_second":
         header["rarity_measure"] = measure
     marker = folder / "group.json"
@@ -180,13 +185,18 @@ def one_group(backend, folder, *, phase, arm, cfg, init_id, seed, index, step, s
     return group
 
 
-def train_arm(root, backend, arm, cfg, sched, scale):
+def train_groups(root, backend, arm, cfg, train_schedule, scale):
+    """Yield (groups drawn, optimizer steps) at restore and every atomic checkpoint.
+
+    The caller can finish evaluations at a boundary before allowing the next
+    update. On restart the first yield revisits exactly that policy and budget.
+    """
     dest = root / arm
     dest.mkdir(exist_ok=True)
     optimizer = torch.optim.AdamW(backend.parameters(), lr=cfg["lr"], weight_decay=0)
     ckpt = dest / "checkpoint.pt"
     target = cfg.get("mixed_group_target")
-    if target is not None and (arm.endswith("_all") or not 1 <= target <= len(sched["train"])):
+    if target is not None and (arm.endswith("_all") or not 1 <= target <= len(train_schedule)):
         raise ValueError("mixed_group_target requires a mixed-only arm and cannot exceed attempted groups")
     next_group = step = 0
     if ckpt.exists():
@@ -195,12 +205,13 @@ def train_arm(root, backend, arm, cfg, sched, scale):
         optimizer.load_state_dict(state["optimizer"])
         next_group, step = state["next_group"], state["policy_step"]
         del state
-    for i in range(next_group, len(sched["train"])):
+    yield next_group, step
+    for i in range(next_group, len(train_schedule)):
         # With one accepted group per update batch, homogeneous draws consume
         # rollout budget but do not consume an update. This also holds on resume.
         if target is not None and step // cfg["epochs"] >= target:
             break
-        init_id, seed = sched["train"][i]
+        init_id, seed = train_schedule[i]
         folder = dest / "train" / f"group{i:03}"
         group = one_group(backend, folder, phase="train", arm=arm, cfg=cfg, init_id=init_id,
                           seed=seed, index=i, step=step, scale=scale)
@@ -225,6 +236,13 @@ def train_arm(root, backend, arm, cfg, sched, scale):
                         optimizer=optimizer.state_dict()), tmp)
         os.replace(tmp, ckpt)
         print(f"{arm} group {i}: optimizer_steps={step}, skip={reason}", flush=True)
+        yield next_group, step
+
+
+def train_arm(root, backend, arm, cfg, sched, scale):
+    dest = root / arm
+    for next_group, step in train_groups(root, backend, arm, cfg, sched["train"], scale):
+        pass  # The pilot evaluates only its endpoint.
     outcomes = []
     for i, (init_id, seed) in enumerate(sched["eval"]):
         g = one_group(backend, dest / "eval" / f"group{i:03}", phase="eval", arm=arm, cfg=cfg,
@@ -232,6 +250,7 @@ def train_arm(root, backend, arm, cfg, sched, scale):
         outcomes.extend(int(e["success"]) for e in g["episodes"])
     result = dict(held_out_successes=sum(outcomes), held_out_episodes=len(outcomes),
                   optimizer_steps=step, train_rollouts=next_group*cfg["group_size"])
+    target = cfg.get("mixed_group_target")
     if target is not None:
         accepted = step // cfg["epochs"]
         result.update(mixed_group_target=target, accepted_mixed_groups=accepted, target_reached=accepted == target)
@@ -269,7 +288,7 @@ def main(argv=None):
     p.add_argument("--epochs", type=int, default=2)
     p.add_argument("--seed", type=int, default=37)
     args = p.parse_args(argv)
-    if args.phase == RANK_ARM and args.group_size * RANK_STEP >= 1:
+    if args.phase in RANK_ARMS and args.group_size * RANK_STEP >= 1:
         p.error("fixed 0.1 rank increments require --group-size < 10 to keep the success/failure gap")
     cfg = {k: v for k, v in vars(args).items() if k not in ("phase", "root")}
     cfg["checkpoint"] = str(Path(cfg["checkpoint"]).expanduser().resolve(strict=True))

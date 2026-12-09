@@ -16,3 +16,4 @@ DROID*/
 artifacts/grpo_pilot/**/rollouts/
 artifacts/grpo_pilot/**/checkpoint.pt
 artifacts/grpo_pilot/**/*.tmp
+artifacts/grpo_pilot/**/.keep_all.lock

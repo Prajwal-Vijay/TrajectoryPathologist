@@ -22,7 +22,7 @@ class FixtureBackend:
             dest = folder / "rollouts" / str(i)
             dest.mkdir(parents=True)
             steps = 4
-            y = bool(i) and init_id not in getattr(self, "homogeneous_ids", ())
+            y = getattr(self, "fixed_outcome", bool(i) and init_id not in getattr(self, "homogeneous_ids", ()))
             outcomes = np.array([False] * steps + [y])
             metrics = {"metric__" + k: np.arange(4) + i for k in (*REDUCED_LIBERO_METRICS, "visual_flow")}
             np.savez(dest / "trajectory.npz", timestamps=[0, 1, 2, 3], **metrics,
@@ -127,3 +127,27 @@ def test_rank_arm_records_effective_weight_and_rejects_unsafe_group_before_colle
     with pytest.raises(ValueError, match="fewer than 10"):
         one_group(runner, tmp_path / "bad", cfg={**cfg, "group_size": 10}, **kwargs)
     assert len(runner.calls) == 1
+
+
+@pytest.mark.parametrize("outcome", (False, True))
+def test_keep_all_rank_updates_from_homogeneous_real_outcome_and_charges_binary_draw(tmp_path, outcome):
+    sched = schedule([40], [0], [20], 1, 37)
+    cfg = dict(lr=.01, bonus_weight=.1, group_size=2, horizon=4, task_index=4, metric_profile="reduced",
+               steps_per_episode=4, epochs=2, microbatch=2, control_rarity_measure="per_second")
+    for arm in ("ecod_rate_rank_all", "binary_all"):
+        backend = FixtureBackend()
+        backend.fixed_outcome = outcome
+        train_arm(tmp_path, backend, arm, cfg, sched, 1)
+        dest = tmp_path / arm
+        g = json.loads((dest / "train/group000/group.json").read_text())
+        assert g["rarity_measure"] == "per_second"
+        assert {e["success"] for e in g["episodes"]} == {outcome}
+        result = json.loads((dest / "result.json").read_text())
+        update = json.loads((dest / "train/group000/update.json").read_text())
+        assert result["train_rollouts"] == 2
+        if arm == "binary_all":
+            assert update["skipped"] == "constant_reward" and result["optimizer_steps"] == 0
+        else:
+            assert sorted(e["rank_in_outcome"] for e in g["episodes"]) == [1, 2]
+            assert sorted(e["reward"] for e in g["episodes"]) == pytest.approx([int(outcome)+.1, int(outcome)+.2])
+            assert update["skipped"] is None and result["optimizer_steps"] == 2
