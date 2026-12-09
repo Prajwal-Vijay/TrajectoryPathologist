@@ -1,6 +1,6 @@
 {
   "task_selection": {
-    "source": "https://github.com/Jingj722/openvla-libero-spatial#1-同口径闭环评测结果10-tasks--5-trials--50-trials-seed7",
+    "source": "https://github.com/Jingj722/openvla-libero-spatial/blob/c4ec6733d487e5785285bc103d6c0fd11658dc10/README.md",
     "source_policy": "Independent OpenVLA LoRA-28k, original task instructions, five trials per task, seed 7. These are selection evidence, not success rates for our checkpoint.",
     "reported_successes_out_of_five": {
       "spatial_0_between_plate_and_ramekin": 4,
@@ -19,5 +19,9 @@
     "paper": "https://arxiv.org/html/2509.09674v1",
     "paper_differences": "Exploration settings: mixed-group refill with attempt cap, T=1.6, asymmetric ratio clip [0.8,1.28]. The backbone, update batch/budget, group size, and stochastic evaluation differ from the paper; not a paper replication."
   },
-  "report_command_per_task": "python -m pathologist.grpo.rate_comparison TASK_DIRECTORY --include-rank"
+  "completion": {
+    "finished": ["binary", "ecod_rate", "ecod_rate_rank"],
+    "canceled_at_user_request": ["ecod"],
+    "reason": "Stop raw-area and mixed-only experiments; switch to a separate keep-all ECOD-per-second study. Do not treat partial raw-area evaluations as final endpoints."
+  }
 }

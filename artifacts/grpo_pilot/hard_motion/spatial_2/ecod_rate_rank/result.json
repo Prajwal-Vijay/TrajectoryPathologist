@@ -1,0 +1,9 @@
+{
+  "held_out_successes": 43,
+  "held_out_episodes": 48,
+  "optimizer_steps": 4,
+  "train_rollouts": 36,
+  "mixed_group_target": 2,
+  "accepted_mixed_groups": 2,
+  "target_reached": true
+}
