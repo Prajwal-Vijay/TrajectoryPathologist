@@ -128,6 +128,7 @@ def _component_tails(
 def score_group(
     trajectories: Sequence[Trajectory], *, scale: float, bonus_weight: float = 0.1,
     reference: Sequence[Trajectory] | None = None, equal_episode_weight: bool = False,
+    rarity_measure: str = "area",
 ) -> list[TrajectoryScore]:
     """Score one group collected under the same policy, task and initial state.
 
@@ -139,14 +140,17 @@ def score_group(
     ``equal_episode_weight=True`` gives each reference episode equal total mass
     regardless of length. Neither option changes the integration measure.
 
-    Returns input-ordered raw trapezoid areas I, qualities Q = scale/(scale+I)
-    and rewards success + bonus_weight*Q; a sub-unit bonus preserves success
-    priority. ``scale`` must be positive and in the units of the raw area.
+    Returns the raw trapezoid area I even when scoring its time average.
+    With ``rarity_measure="per_second"``, use I/(t_last-t_first) before
+    computing quality. This excludes unscored derivative warm-up, padding and
+    post-terminal time. ``scale`` must be positive and in the chosen units.
     """
     scale = _scalar(scale, "scale")
     bonus_weight = _scalar(bonus_weight, "bonus_weight")
     if scale <= 0 or not 0 <= bonus_weight < 1:
         raise ValueError("scale must be positive and bonus_weight must be in [0, 1)")
+    if rarity_measure not in ("area", "per_second"):
+        raise ValueError("rarity_measure must be 'area' or 'per_second'")
     if not isinstance(equal_episode_weight, (bool, np.bool_)):
         raise ValueError("equal_episode_weight must be boolean")
     group = _validated(trajectories, "trajectories")
@@ -182,11 +186,19 @@ def score_group(
             area = float(np.sum((rows[1:] + rows[:-1]) * 0.5 * np.diff(episode.timestamps)))
         if not np.isfinite(area):
             raise ValueError("nonfinite integrated area; check timestamp range")
-        # Algebraically scale/(scale+area), without overflowing the sum.
-        if area <= scale:
-            quality = 1 / (1 + area / scale)
+        rarity = area
+        if rarity_measure == "per_second":
+            span = float(episode.timestamps[-1] - episode.timestamps[0])
+            if not np.isfinite(span) or span <= 0:
+                raise ValueError("rarity per second requires positive finite scored time")
+            rarity = area / span
+            if not np.isfinite(rarity):
+                raise ValueError("nonfinite rarity per second")
+        # Algebraically scale/(scale+rarity), without overflowing the sum.
+        if rarity <= scale:
+            quality = 1 / (1 + rarity / scale)
         else:
-            ratio = scale / area
+            ratio = scale / rarity
             quality = ratio / (1 + ratio)
         # 1 + nextafter(1, 0) rounds to 2 under IEEE round-to-nearest. Keep
         # the user's strict upper bound even at that last representable lambda.

@@ -307,22 +307,30 @@ def _figures(directory, summary):
     FigureCanvasAgg(fig)
     left, right = fig.subplots(1, 2)
     endpoints = summary["heldout_success"]
-    for j, arm in enumerate(ARMS):
+    visible = [a for a in ARMS if endpoints["rates"][a]["n_starts"]]
+    for j, arm in enumerate(visible):
         point(left, j, endpoints["rates"][arm])
-    left.set(xticks=range(4), xticklabels=[f"{a}\nn={endpoints['rates'][a]['n_starts']}" for a in ARMS],
-             title="Final checkpoint by arm", ylabel="Simulator success rate", ylim=(-.05, 1.05), xlim=(-.5, 3.5))
+    left.set(xticks=range(len(visible)), xticklabels=[f"{a}\nn={endpoints['rates'][a]['n_starts']}" for a in visible],
+             title="Final checkpoint by arm", ylabel="Simulator success rate", ylim=(-.05, 1.05))
     left.yaxis.set_major_formatter(PercentFormatter(1))
     right.axhline(0, color=".6", linewidth=1)
-    labels = []
-    for j, rule in enumerate(RULES):
+    labels, extent = [], 5.
+    for rule in RULES:
         contrast = endpoints["shaped_minus_binary"][rule]
         exact = contrast["paired"]["n_starts"] > 0
         estimate = contrast["paired" if exact else "start_only"]
+        if not estimate["n_starts"]:
+            continue
+        j = len(labels)
         deltas = contrast["paired_start_deltas"] if exact else []
+        extent = max([extent, abs(100 * estimate["mean"])]
+                     + [abs(100 * d["delta"]) for d in deltas]
+                     + [abs(100 * x) for x in (estimate["start_bootstrap_95"] or [])])
         right.scatter([j + .12] * len(deltas), [100 * d["delta"] for d in deltas], color=".6", s=15)
         point(right, j, estimate, 100)
         labels.append(f"{rule}\n{'start + seed' if exact else 'start only'}\nn={estimate['n_starts']}")
-    right.set(xticks=[0, 1], xticklabels=labels, xlim=(-.5, 1.5), ylim=(-105, 105),
+    right.set(xticks=range(len(labels)), xticklabels=labels, xlim=(-.5, max(.5, len(labels)-.5)),
+              ylim=(-extent*1.1, extent*1.1),
               title="Shaped minus binary success", ylabel="Difference (percentage points)")
     fig.suptitle("Held-out task success · n = distinct starts\n"
                  "Bars: 95% start bootstrap (n ≥ 2); gray dots: paired start differences; blank: no estimate")

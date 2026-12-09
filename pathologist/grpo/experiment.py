@@ -23,13 +23,14 @@ from .reward import Trajectory, score_group
 from .training import Replay, group_advantages, update_group
 
 
-ARMS = ("binary", "ecod", "binary_all", "ecod_all")
+RATE_ARMS = ("ecod_rate", "ecod_rate_all")
+ARMS = ("binary", "ecod", "binary_all", "ecod_all", *RATE_ARMS)
 
 
 def write_json(path, obj):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".json.tmp")
+    tmp = path.with_suffix(f".{os.getpid()}.json.tmp")
     tmp.write_text(json.dumps(obj, indent=2, allow_nan=False) + "\n")
     tmp.replace(path)
 
@@ -95,11 +96,42 @@ def freeze_config(path, cfg):
         write_json(path, cfg)
 
 
+def rate_calibration(root, cfg, sched):
+    """Freeze a median rate using only the original, disjoint calibration rollouts."""
+    rates = []
+    for i, (init, seed) in enumerate(sched["calibration"]):
+        folder = root / "calibration" / f"group{i:03}"
+        g = read_json(folder / "group.json")
+        if (g["phase"], g["init_id"], g["seed"], len(g["episodes"])) != (
+            "calibration", init, seed, cfg["group_size"]
+        ):
+            raise ValueError(f"{folder}: calibration group does not match the experiment")
+        for rec in g["episodes"]:
+            with np.load(folder / "rollouts" / str(rec["rollout"]) / "trajectory.npz") as data:
+                ts = data["timestamps"]
+                if len(ts) < 2 or not np.isfinite(ts).all() or np.any(np.diff(ts) <= 0):
+                    raise ValueError(f"{folder}: missing or invalid scored time")
+                rate = float(rec["area"] / (ts[-1] - ts[0]))
+            if not np.isfinite(rate) or rate < 0:
+                raise ValueError(f"{folder}: invalid calibration rarity per second")
+            if rate > 0:
+                rates.append(rate)
+    if not rates:
+        raise ValueError("calibration produced no positive rarity rates")
+    result = dict(rarity_measure="per_second", scale=median(rates), positive_rates=rates,
+                  init_ids=cfg["cal_ids"], denominator="last minus first scored simulator timestamp")
+    freeze_config(root / "calibration" / "scale_per_second.json", result)
+    return result["scale"]
+
+
 def one_group(backend, folder, *, phase, arm, cfg, init_id, seed, index, step, scale):
     weight = cfg["bonus_weight"] if arm.startswith("ecod") else 0
     header = dict(phase=phase, arm=arm, task=f"libero_spatial:{cfg['task_index']}",
                   init_id=init_id, seed=seed, policy_step=step, group_index=index,
                   lamb=weight, scale=scale)
+    measure = "per_second" if arm in RATE_ARMS else "area"
+    if measure == "per_second":
+        header["rarity_measure"] = measure
     marker = folder / "group.json"
     if marker.exists():
         group = read_json(marker)
@@ -113,10 +145,12 @@ def one_group(backend, folder, *, phase, arm, cfg, init_id, seed, index, step, s
     records = backend.collect(folder, init_id, seed, cfg["horizon"], training=phase == "train")
     if len(records) != cfg["group_size"]:
         raise RuntimeError("incomplete rollout group")
-    scores = score_group([load_episode(folder / "rollouts" / str(i)) for i in range(len(records))],
-                         scale=scale, bonus_weight=weight)
-    for i, (rec, score) in enumerate(zip(records, scores)):
-        rec.update(rollout=i, area=float(score.area), quality=float(score.quality), reward=float(score.reward))
+    trajectories = [load_episode(folder / "rollouts" / str(i)) for i in range(len(records))]
+    scores = score_group(trajectories, scale=scale, bonus_weight=weight, rarity_measure=measure)
+    for i, (rec, tr, score) in enumerate(zip(records, trajectories, scores)):
+        span = float(tr.timestamps[-1] - tr.timestamps[0])
+        rec.update(rollout=i, area=float(score.area), scored_duration_s=span, rarity_per_second=score.area/span,
+                   quality=float(score.quality), reward=float(score.reward))
     group = dict(**header, episodes=records)
     write_json(marker, group)
     print(f"{arm} {phase} group {index}: outcomes={[int(r['success']) for r in records]}", flush=True)
@@ -227,7 +261,8 @@ def main(argv=None):
                 raise ValueError("calibration produced no positive ECOD areas")
             write_json(calibration, dict(scale=median(areas), positive_areas=areas))
         else:
-            train_arm(root, backend, args.phase, cfg, sched, read_json(calibration)["scale"])
+            scale = rate_calibration(root, cfg, sched) if args.phase in RATE_ARMS else read_json(calibration)["scale"]
+            train_arm(root, backend, args.phase, cfg, sched, scale)
 
 
 if __name__ == "__main__":

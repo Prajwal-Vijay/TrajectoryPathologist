@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 torch = pytest.importorskip("torch")
-from pathologist.grpo.experiment import freeze_config, schedule, train_arm
+from pathologist.grpo.experiment import freeze_config, one_group, rate_calibration, schedule, train_arm
 
 
 class FixtureBackend:
@@ -68,3 +68,22 @@ def test_never_reuse_calibration_start_or_stale_run(tmp_path):
     freeze_config(path, {"seed": 1})
     with pytest.raises(ValueError, match="parameters changed"):
         freeze_config(path, {"seed": 2})
+
+
+def test_rate_arm_calibrates_from_scored_time_and_never_uses_full_duration(tmp_path):
+    sched = schedule([40], [0], [20], 1, 17)
+    cfg = dict(lr=.01, bonus_weight=.1, group_size=2, horizon=4, task_index=0,
+               steps_per_episode=4, epochs=1, microbatch=2, cal_ids=[40])
+    backend = FixtureBackend()
+    init, seed = sched["calibration"][0]
+    cal = one_group(backend, tmp_path / "calibration/group000", phase="calibration", arm="calibration",
+                    cfg=cfg, init_id=init, seed=seed, index=0, step=0, scale=1)
+    scale = rate_calibration(tmp_path, cfg, sched)
+    assert scale == pytest.approx(np.median([e["area"] / 3 for e in cal["episodes"]]))
+    train_arm(tmp_path, backend, "ecod_rate", cfg, sched, scale)
+    g = json.loads((tmp_path / "ecod_rate/train/group000/group.json").read_text())
+    assert g["rarity_measure"] == "per_second"
+    for row in g["episodes"]:
+        assert row["duration_s"] == 4 and row["scored_duration_s"] == 3
+        assert row["quality"] == pytest.approx(scale / (scale + row["area"] / 3))
+        assert row["reward"] == pytest.approx(int(row["success"]) + .1 * row["quality"])

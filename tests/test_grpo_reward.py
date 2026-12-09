@@ -95,6 +95,20 @@ def test_integrates_irregular_elapsed_seconds_with_no_duration_normalization():
     assert (a.quality, b.quality) == pytest.approx((0.5, 1 / 3))
 
 
+def test_rate_is_invariant_to_time_stretch_and_uses_only_scored_seconds():
+    a = episode(t=[10, 11, 13], stalling=[0, 0, 1], success=True)
+    b = episode(t=[30, 34, 42], stalling=[0, 0, 1], success=False)
+    raw = score_group([a, b], scale=1)
+    rates = score_group([a, b], scale=1, rarity_measure="per_second")
+    assert raw[0].quality > raw[1].quality
+    assert rates[1].area == pytest.approx(4 * rates[0].area)
+    assert rates[0].quality == pytest.approx(1 / (1 + raw[0].area / 3))
+    assert rates[0].quality == pytest.approx(rates[1].quality)
+    assert rates[0].reward - rates[1].reward == pytest.approx(1.)
+    with pytest.raises(ValueError, match="rarity_measure"):
+        score_group([a], scale=1, rarity_measure="per_frame")
+
+
 def test_success_dominates_quality_and_zero_weight_recovers_binary_reward():
     good_failure = episode(stalling=[1, 1])
     bad_success = episode(t=[0, 1e5], stalling=[0, 0], success=True)
