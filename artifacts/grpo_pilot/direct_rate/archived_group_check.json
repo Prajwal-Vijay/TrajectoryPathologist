@@ -1,0 +1,104 @@
+{
+  "method": "Counterfactual on archived binary-arm group draws, before any direct-rate policy sees them. Measures group admission, not held-out success or causal rollout savings.",
+  "overall": {
+    "groups": 36,
+    "direct_constant_groups": 0,
+    "success_ranked_above_failure": 155,
+    "binary_constant_groups": 13,
+    "homogeneous_groups_informative_for_direct": 13,
+    "failure_ranked_above_success": 3
+  },
+  "by_task": {
+    "4": {
+      "groups": 12,
+      "direct_constant_groups": 0,
+      "success_ranked_above_failure": 51,
+      "binary_constant_groups": 3,
+      "homogeneous_groups_informative_for_direct": 3,
+      "failure_ranked_above_success": 1
+    },
+    "7": {
+      "groups": 12,
+      "direct_constant_groups": 0,
+      "success_ranked_above_failure": 58,
+      "binary_constant_groups": 5,
+      "homogeneous_groups_informative_for_direct": 5
+    },
+    "9": {
+      "groups": 12,
+      "direct_constant_groups": 0,
+      "success_ranked_above_failure": 46,
+      "binary_constant_groups": 5,
+      "homogeneous_groups_informative_for_direct": 5,
+      "failure_ranked_above_success": 2
+    }
+  },
+  "runs": [
+    {
+      "task": 4,
+      "seed": 37,
+      "counts": {
+        "groups": 6,
+        "direct_constant_groups": 0,
+        "success_ranked_above_failure": 18,
+        "binary_constant_groups": 3,
+        "homogeneous_groups_informative_for_direct": 3
+      }
+    },
+    {
+      "task": 4,
+      "seed": 91,
+      "counts": {
+        "groups": 6,
+        "direct_constant_groups": 0,
+        "success_ranked_above_failure": 33,
+        "failure_ranked_above_success": 1
+      }
+    },
+    {
+      "task": 7,
+      "seed": 37,
+      "counts": {
+        "groups": 6,
+        "direct_constant_groups": 0,
+        "success_ranked_above_failure": 27,
+        "binary_constant_groups": 3,
+        "homogeneous_groups_informative_for_direct": 3
+      }
+    },
+    {
+      "task": 7,
+      "seed": 91,
+      "counts": {
+        "groups": 6,
+        "direct_constant_groups": 0,
+        "success_ranked_above_failure": 31,
+        "binary_constant_groups": 2,
+        "homogeneous_groups_informative_for_direct": 2
+      }
+    },
+    {
+      "task": 9,
+      "seed": 37,
+      "counts": {
+        "groups": 6,
+        "direct_constant_groups": 0,
+        "success_ranked_above_failure": 31,
+        "binary_constant_groups": 1,
+        "homogeneous_groups_informative_for_direct": 1
+      }
+    },
+    {
+      "task": 9,
+      "seed": 91,
+      "counts": {
+        "groups": 6,
+        "binary_constant_groups": 4,
+        "homogeneous_groups_informative_for_direct": 4,
+        "direct_constant_groups": 0,
+        "failure_ranked_above_success": 2,
+        "success_ranked_above_failure": 15
+      }
+    }
+  ]
+}

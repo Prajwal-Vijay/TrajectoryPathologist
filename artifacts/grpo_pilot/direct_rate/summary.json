@@ -1,0 +1,1805 @@
+{
+  "arms": [
+    "binary_all",
+    "ecod_rate_rank_all",
+    "ecod_rate_only_all"
+  ],
+  "usable_runs": 6,
+  "finished": true,
+  "pending": [],
+  "runs": [
+    {
+      "task": 4,
+      "seed": 37,
+      "curves": {
+        "binary_all": {
+          "0": {
+            "successes": 18,
+            "episodes": 24,
+            "optimizer_steps": 0
+          },
+          "12": {
+            "successes": 20,
+            "episodes": 24,
+            "optimizer_steps": 4
+          },
+          "24": {
+            "successes": 20,
+            "episodes": 24,
+            "optimizer_steps": 6
+          },
+          "36": {
+            "successes": 20,
+            "episodes": 24,
+            "optimizer_steps": 6
+          }
+        },
+        "ecod_rate_rank_all": {
+          "0": {
+            "successes": 18,
+            "episodes": 24,
+            "optimizer_steps": 0
+          },
+          "12": {
+            "successes": 14,
+            "episodes": 24,
+            "optimizer_steps": 4
+          },
+          "24": {
+            "successes": 19,
+            "episodes": 24,
+            "optimizer_steps": 8
+          },
+          "36": {
+            "successes": 15,
+            "episodes": 24,
+            "optimizer_steps": 12
+          }
+        },
+        "ecod_rate_only_all": {
+          "0": {
+            "successes": 18,
+            "episodes": 24,
+            "optimizer_steps": 0
+          },
+          "12": {
+            "successes": 20,
+            "episodes": 24,
+            "optimizer_steps": 4
+          },
+          "24": {
+            "successes": 18,
+            "episodes": 24,
+            "optimizer_steps": 8
+          },
+          "36": {
+            "successes": 17,
+            "episodes": 24,
+            "optimizer_steps": 12
+          }
+        }
+      },
+      "training": {
+        "binary_all": {
+          "train_rollouts": 36,
+          "train_rollouts_in_updates": 18,
+          "discarded_train_rollouts": 18,
+          "optimizer_steps": 6,
+          "groups_by_outcome": {
+            "all_success": {
+              "attempted": 2,
+              "updated": 0
+            },
+            "all_failure": {
+              "attempted": 1,
+              "updated": 0
+            },
+            "mixed": {
+              "attempted": 3,
+              "updated": 3
+            }
+          },
+          "homogeneous_groups_updated": 0
+        },
+        "ecod_rate_rank_all": {
+          "train_rollouts": 36,
+          "train_rollouts_in_updates": 36,
+          "discarded_train_rollouts": 0,
+          "optimizer_steps": 12,
+          "groups_by_outcome": {
+            "all_success": {
+              "attempted": 1,
+              "updated": 1
+            },
+            "all_failure": {
+              "attempted": 0,
+              "updated": 0
+            },
+            "mixed": {
+              "attempted": 5,
+              "updated": 5
+            }
+          },
+          "homogeneous_groups_updated": 1
+        },
+        "ecod_rate_only_all": {
+          "train_rollouts": 36,
+          "train_rollouts_in_updates": 36,
+          "discarded_train_rollouts": 0,
+          "optimizer_steps": 12,
+          "groups_by_outcome": {
+            "all_success": {
+              "attempted": 2,
+              "updated": 2
+            },
+            "all_failure": {
+              "attempted": 1,
+              "updated": 1
+            },
+            "mixed": {
+              "attempted": 3,
+              "updated": 3
+            }
+          },
+          "homogeneous_groups_updated": 3
+        }
+      },
+      "mixed_rollout_reward_order": {
+        "success_higher": 21
+      },
+      "mixed_advantage_signs": {
+        "failure_negative_advantage": 5,
+        "success_negative_advantage": 1,
+        "success_positive_advantage": 12
+      },
+      "comparison": {
+        "curves": {
+          "binary_all": {
+            "0": {
+              "successes": 18,
+              "episodes": 24
+            },
+            "12": {
+              "successes": 20,
+              "episodes": 24
+            },
+            "24": {
+              "successes": 20,
+              "episodes": 24
+            },
+            "36": {
+              "successes": 20,
+              "episodes": 24
+            }
+          },
+          "ecod_rate_rank_all": {
+            "0": {
+              "successes": 18,
+              "episodes": 24
+            },
+            "12": {
+              "successes": 14,
+              "episodes": 24
+            },
+            "24": {
+              "successes": 19,
+              "episodes": 24
+            },
+            "36": {
+              "successes": 15,
+              "episodes": 24
+            }
+          },
+          "ecod_rate_only_all": {
+            "0": {
+              "successes": 18,
+              "episodes": 24
+            },
+            "12": {
+              "successes": 20,
+              "episodes": 24
+            },
+            "24": {
+              "successes": 18,
+              "episodes": 24
+            },
+            "36": {
+              "successes": 17,
+              "episodes": 24
+            }
+          }
+        },
+        "final_direct_minus_binary": -0.125,
+        "cost_to_base_plus_10pp": {
+          "target_success": 0.85,
+          "first_measured_budget": {
+            "binary_all": null,
+            "ecod_rate_rank_all": null,
+            "ecod_rate_only_all": null
+          },
+          "rollouts_saved_vs_binary": null
+        },
+        "cost_to_binary_peak": {
+          "target_success": 0.8333333333333334,
+          "first_measured_budget": {
+            "binary_all": 12,
+            "ecod_rate_rank_all": null,
+            "ecod_rate_only_all": 12
+          },
+          "rollouts_saved_vs_binary": 0
+        },
+        "train_rollouts": {
+          "binary_all": 36,
+          "ecod_rate_rank_all": 36,
+          "ecod_rate_only_all": 36
+        },
+        "discarded_train_rollouts": {
+          "binary_all": 18,
+          "ecod_rate_rank_all": 0,
+          "ecod_rate_only_all": 0
+        },
+        "homogeneous_groups_updated": {
+          "binary_all": 0,
+          "ecod_rate_rank_all": 1,
+          "ecod_rate_only_all": 3
+        }
+      }
+    },
+    {
+      "task": 4,
+      "seed": 91,
+      "curves": {
+        "binary_all": {
+          "0": {
+            "successes": 18,
+            "episodes": 24,
+            "optimizer_steps": 0
+          },
+          "12": {
+            "successes": 17,
+            "episodes": 24,
+            "optimizer_steps": 4
+          },
+          "24": {
+            "successes": 19,
+            "episodes": 24,
+            "optimizer_steps": 8
+          },
+          "36": {
+            "successes": 17,
+            "episodes": 24,
+            "optimizer_steps": 12
+          }
+        },
+        "ecod_rate_rank_all": {
+          "0": {
+            "successes": 18,
+            "episodes": 24,
+            "optimizer_steps": 0
+          },
+          "12": {
+            "successes": 21,
+            "episodes": 24,
+            "optimizer_steps": 4
+          },
+          "24": {
+            "successes": 18,
+            "episodes": 24,
+            "optimizer_steps": 8
+          },
+          "36": {
+            "successes": 20,
+            "episodes": 24,
+            "optimizer_steps": 12
+          }
+        },
+        "ecod_rate_only_all": {
+          "0": {
+            "successes": 18,
+            "episodes": 24,
+            "optimizer_steps": 0
+          },
+          "12": {
+            "successes": 22,
+            "episodes": 24,
+            "optimizer_steps": 4
+          },
+          "24": {
+            "successes": 18,
+            "episodes": 24,
+            "optimizer_steps": 8
+          },
+          "36": {
+            "successes": 21,
+            "episodes": 24,
+            "optimizer_steps": 12
+          }
+        }
+      },
+      "training": {
+        "binary_all": {
+          "train_rollouts": 36,
+          "train_rollouts_in_updates": 36,
+          "discarded_train_rollouts": 0,
+          "optimizer_steps": 12,
+          "groups_by_outcome": {
+            "all_success": {
+              "attempted": 0,
+              "updated": 0
+            },
+            "all_failure": {
+              "attempted": 0,
+              "updated": 0
+            },
+            "mixed": {
+              "attempted": 6,
+              "updated": 6
+            }
+          },
+          "homogeneous_groups_updated": 0
+        },
+        "ecod_rate_rank_all": {
+          "train_rollouts": 36,
+          "train_rollouts_in_updates": 36,
+          "discarded_train_rollouts": 0,
+          "optimizer_steps": 12,
+          "groups_by_outcome": {
+            "all_success": {
+              "attempted": 2,
+              "updated": 2
+            },
+            "all_failure": {
+              "attempted": 1,
+              "updated": 1
+            },
+            "mixed": {
+              "attempted": 3,
+              "updated": 3
+            }
+          },
+          "homogeneous_groups_updated": 3
+        },
+        "ecod_rate_only_all": {
+          "train_rollouts": 36,
+          "train_rollouts_in_updates": 36,
+          "discarded_train_rollouts": 0,
+          "optimizer_steps": 12,
+          "groups_by_outcome": {
+            "all_success": {
+              "attempted": 1,
+              "updated": 1
+            },
+            "all_failure": {
+              "attempted": 1,
+              "updated": 1
+            },
+            "mixed": {
+              "attempted": 4,
+              "updated": 4
+            }
+          },
+          "homogeneous_groups_updated": 2
+        }
+      },
+      "mixed_rollout_reward_order": {
+        "success_higher": 23
+      },
+      "mixed_advantage_signs": {
+        "success_positive_advantage": 15,
+        "failure_negative_advantage": 7,
+        "failure_positive_advantage": 2
+      },
+      "comparison": {
+        "curves": {
+          "binary_all": {
+            "0": {
+              "successes": 18,
+              "episodes": 24
+            },
+            "12": {
+              "successes": 17,
+              "episodes": 24
+            },
+            "24": {
+              "successes": 19,
+              "episodes": 24
+            },
+            "36": {
+              "successes": 17,
+              "episodes": 24
+            }
+          },
+          "ecod_rate_rank_all": {
+            "0": {
+              "successes": 18,
+              "episodes": 24
+            },
+            "12": {
+              "successes": 21,
+              "episodes": 24
+            },
+            "24": {
+              "successes": 18,
+              "episodes": 24
+            },
+            "36": {
+              "successes": 20,
+              "episodes": 24
+            }
+          },
+          "ecod_rate_only_all": {
+            "0": {
+              "successes": 18,
+              "episodes": 24
+            },
+            "12": {
+              "successes": 22,
+              "episodes": 24
+            },
+            "24": {
+              "successes": 18,
+              "episodes": 24
+            },
+            "36": {
+              "successes": 21,
+              "episodes": 24
+            }
+          }
+        },
+        "final_direct_minus_binary": 0.16666666666666666,
+        "cost_to_base_plus_10pp": {
+          "target_success": 0.85,
+          "first_measured_budget": {
+            "binary_all": null,
+            "ecod_rate_rank_all": 12,
+            "ecod_rate_only_all": 12
+          },
+          "rollouts_saved_vs_binary": null
+        },
+        "cost_to_binary_peak": {
+          "target_success": 0.7916666666666666,
+          "first_measured_budget": {
+            "binary_all": 24,
+            "ecod_rate_rank_all": 12,
+            "ecod_rate_only_all": 12
+          },
+          "rollouts_saved_vs_binary": 12
+        },
+        "train_rollouts": {
+          "binary_all": 36,
+          "ecod_rate_rank_all": 36,
+          "ecod_rate_only_all": 36
+        },
+        "discarded_train_rollouts": {
+          "binary_all": 0,
+          "ecod_rate_rank_all": 0,
+          "ecod_rate_only_all": 0
+        },
+        "homogeneous_groups_updated": {
+          "binary_all": 0,
+          "ecod_rate_rank_all": 3,
+          "ecod_rate_only_all": 2
+        }
+      }
+    },
+    {
+      "task": 7,
+      "seed": 37,
+      "curves": {
+        "binary_all": {
+          "0": {
+            "successes": 23,
+            "episodes": 24,
+            "optimizer_steps": 0
+          },
+          "12": {
+            "successes": 22,
+            "episodes": 24,
+            "optimizer_steps": 2
+          },
+          "24": {
+            "successes": 22,
+            "episodes": 24,
+            "optimizer_steps": 6
+          },
+          "36": {
+            "successes": 22,
+            "episodes": 24,
+            "optimizer_steps": 6
+          }
+        },
+        "ecod_rate_rank_all": {
+          "0": {
+            "successes": 23,
+            "episodes": 24,
+            "optimizer_steps": 0
+          },
+          "12": {
+            "successes": 22,
+            "episodes": 24,
+            "optimizer_steps": 4
+          },
+          "24": {
+            "successes": 22,
+            "episodes": 24,
+            "optimizer_steps": 8
+          },
+          "36": {
+            "successes": 20,
+            "episodes": 24,
+            "optimizer_steps": 12
+          }
+        },
+        "ecod_rate_only_all": {
+          "0": {
+            "successes": 23,
+            "episodes": 24,
+            "optimizer_steps": 0
+          },
+          "12": {
+            "successes": 22,
+            "episodes": 24,
+            "optimizer_steps": 4
+          },
+          "24": {
+            "successes": 21,
+            "episodes": 24,
+            "optimizer_steps": 8
+          },
+          "36": {
+            "successes": 21,
+            "episodes": 24,
+            "optimizer_steps": 12
+          }
+        }
+      },
+      "training": {
+        "binary_all": {
+          "train_rollouts": 36,
+          "train_rollouts_in_updates": 18,
+          "discarded_train_rollouts": 18,
+          "optimizer_steps": 6,
+          "groups_by_outcome": {
+            "all_success": {
+              "attempted": 3,
+              "updated": 0
+            },
+            "all_failure": {
+              "attempted": 0,
+              "updated": 0
+            },
+            "mixed": {
+              "attempted": 3,
+              "updated": 3
+            }
+          },
+          "homogeneous_groups_updated": 0
+        },
+        "ecod_rate_rank_all": {
+          "train_rollouts": 36,
+          "train_rollouts_in_updates": 36,
+          "discarded_train_rollouts": 0,
+          "optimizer_steps": 12,
+          "groups_by_outcome": {
+            "all_success": {
+              "attempted": 3,
+              "updated": 3
+            },
+            "all_failure": {
+              "attempted": 0,
+              "updated": 0
+            },
+            "mixed": {
+              "attempted": 3,
+              "updated": 3
+            }
+          },
+          "homogeneous_groups_updated": 3
+        },
+        "ecod_rate_only_all": {
+          "train_rollouts": 36,
+          "train_rollouts_in_updates": 36,
+          "discarded_train_rollouts": 0,
+          "optimizer_steps": 12,
+          "groups_by_outcome": {
+            "all_success": {
+              "attempted": 3,
+              "updated": 3
+            },
+            "all_failure": {
+              "attempted": 0,
+              "updated": 0
+            },
+            "mixed": {
+              "attempted": 3,
+              "updated": 3
+            }
+          },
+          "homogeneous_groups_updated": 3
+        }
+      },
+      "mixed_rollout_reward_order": {
+        "success_higher": 26
+      },
+      "mixed_advantage_signs": {
+        "success_positive_advantage": 10,
+        "failure_negative_advantage": 7,
+        "failure_positive_advantage": 1
+      },
+      "comparison": {
+        "curves": {
+          "binary_all": {
+            "0": {
+              "successes": 23,
+              "episodes": 24
+            },
+            "12": {
+              "successes": 22,
+              "episodes": 24
+            },
+            "24": {
+              "successes": 22,
+              "episodes": 24
+            },
+            "36": {
+              "successes": 22,
+              "episodes": 24
+            }
+          },
+          "ecod_rate_rank_all": {
+            "0": {
+              "successes": 23,
+              "episodes": 24
+            },
+            "12": {
+              "successes": 22,
+              "episodes": 24
+            },
+            "24": {
+              "successes": 22,
+              "episodes": 24
+            },
+            "36": {
+              "successes": 20,
+              "episodes": 24
+            }
+          },
+          "ecod_rate_only_all": {
+            "0": {
+              "successes": 23,
+              "episodes": 24
+            },
+            "12": {
+              "successes": 22,
+              "episodes": 24
+            },
+            "24": {
+              "successes": 21,
+              "episodes": 24
+            },
+            "36": {
+              "successes": 21,
+              "episodes": 24
+            }
+          }
+        },
+        "final_direct_minus_binary": -0.041666666666666664,
+        "cost_to_base_plus_10pp": {
+          "target_success": 1.0583333333333333,
+          "first_measured_budget": {
+            "binary_all": null,
+            "ecod_rate_rank_all": null,
+            "ecod_rate_only_all": null
+          },
+          "rollouts_saved_vs_binary": null
+        },
+        "cost_to_binary_peak": {
+          "target_success": 0.9583333333333334,
+          "first_measured_budget": {
+            "binary_all": 0,
+            "ecod_rate_rank_all": 0,
+            "ecod_rate_only_all": 0
+          },
+          "rollouts_saved_vs_binary": 0
+        },
+        "train_rollouts": {
+          "binary_all": 36,
+          "ecod_rate_rank_all": 36,
+          "ecod_rate_only_all": 36
+        },
+        "discarded_train_rollouts": {
+          "binary_all": 18,
+          "ecod_rate_rank_all": 0,
+          "ecod_rate_only_all": 0
+        },
+        "homogeneous_groups_updated": {
+          "binary_all": 0,
+          "ecod_rate_rank_all": 3,
+          "ecod_rate_only_all": 3
+        }
+      }
+    },
+    {
+      "task": 7,
+      "seed": 91,
+      "curves": {
+        "binary_all": {
+          "0": {
+            "successes": 23,
+            "episodes": 24,
+            "optimizer_steps": 0
+          },
+          "12": {
+            "successes": 23,
+            "episodes": 24,
+            "optimizer_steps": 2
+          },
+          "24": {
+            "successes": 23,
+            "episodes": 24,
+            "optimizer_steps": 6
+          },
+          "36": {
+            "successes": 20,
+            "episodes": 24,
+            "optimizer_steps": 8
+          }
+        },
+        "ecod_rate_rank_all": {
+          "0": {
+            "successes": 23,
+            "episodes": 24,
+            "optimizer_steps": 0
+          },
+          "12": {
+            "successes": 22,
+            "episodes": 24,
+            "optimizer_steps": 4
+          },
+          "24": {
+            "successes": 23,
+            "episodes": 24,
+            "optimizer_steps": 8
+          },
+          "36": {
+            "successes": 19,
+            "episodes": 24,
+            "optimizer_steps": 12
+          }
+        },
+        "ecod_rate_only_all": {
+          "0": {
+            "successes": 23,
+            "episodes": 24,
+            "optimizer_steps": 0
+          },
+          "12": {
+            "successes": 22,
+            "episodes": 24,
+            "optimizer_steps": 4
+          },
+          "24": {
+            "successes": 23,
+            "episodes": 24,
+            "optimizer_steps": 8
+          },
+          "36": {
+            "successes": 22,
+            "episodes": 24,
+            "optimizer_steps": 12
+          }
+        }
+      },
+      "training": {
+        "binary_all": {
+          "train_rollouts": 36,
+          "train_rollouts_in_updates": 24,
+          "discarded_train_rollouts": 12,
+          "optimizer_steps": 8,
+          "groups_by_outcome": {
+            "all_success": {
+              "attempted": 2,
+              "updated": 0
+            },
+            "all_failure": {
+              "attempted": 0,
+              "updated": 0
+            },
+            "mixed": {
+              "attempted": 4,
+              "updated": 4
+            }
+          },
+          "homogeneous_groups_updated": 0
+        },
+        "ecod_rate_rank_all": {
+          "train_rollouts": 36,
+          "train_rollouts_in_updates": 36,
+          "discarded_train_rollouts": 0,
+          "optimizer_steps": 12,
+          "groups_by_outcome": {
+            "all_success": {
+              "attempted": 1,
+              "updated": 1
+            },
+            "all_failure": {
+              "attempted": 0,
+              "updated": 0
+            },
+            "mixed": {
+              "attempted": 5,
+              "updated": 5
+            }
+          },
+          "homogeneous_groups_updated": 1
+        },
+        "ecod_rate_only_all": {
+          "train_rollouts": 36,
+          "train_rollouts_in_updates": 36,
+          "discarded_train_rollouts": 0,
+          "optimizer_steps": 12,
+          "groups_by_outcome": {
+            "all_success": {
+              "attempted": 2,
+              "updated": 2
+            },
+            "all_failure": {
+              "attempted": 0,
+              "updated": 0
+            },
+            "mixed": {
+              "attempted": 4,
+              "updated": 4
+            }
+          },
+          "homogeneous_groups_updated": 2
+        }
+      },
+      "mixed_rollout_reward_order": {
+        "success_higher": 31
+      },
+      "mixed_advantage_signs": {
+        "failure_negative_advantage": 9,
+        "success_positive_advantage": 14,
+        "success_negative_advantage": 1
+      },
+      "comparison": {
+        "curves": {
+          "binary_all": {
+            "0": {
+              "successes": 23,
+              "episodes": 24
+            },
+            "12": {
+              "successes": 23,
+              "episodes": 24
+            },
+            "24": {
+              "successes": 23,
+              "episodes": 24
+            },
+            "36": {
+              "successes": 20,
+              "episodes": 24
+            }
+          },
+          "ecod_rate_rank_all": {
+            "0": {
+              "successes": 23,
+              "episodes": 24
+            },
+            "12": {
+              "successes": 22,
+              "episodes": 24
+            },
+            "24": {
+              "successes": 23,
+              "episodes": 24
+            },
+            "36": {
+              "successes": 19,
+              "episodes": 24
+            }
+          },
+          "ecod_rate_only_all": {
+            "0": {
+              "successes": 23,
+              "episodes": 24
+            },
+            "12": {
+              "successes": 22,
+              "episodes": 24
+            },
+            "24": {
+              "successes": 23,
+              "episodes": 24
+            },
+            "36": {
+              "successes": 22,
+              "episodes": 24
+            }
+          }
+        },
+        "final_direct_minus_binary": 0.08333333333333333,
+        "cost_to_base_plus_10pp": {
+          "target_success": 1.0583333333333333,
+          "first_measured_budget": {
+            "binary_all": null,
+            "ecod_rate_rank_all": null,
+            "ecod_rate_only_all": null
+          },
+          "rollouts_saved_vs_binary": null
+        },
+        "cost_to_binary_peak": {
+          "target_success": 0.9583333333333334,
+          "first_measured_budget": {
+            "binary_all": 0,
+            "ecod_rate_rank_all": 0,
+            "ecod_rate_only_all": 0
+          },
+          "rollouts_saved_vs_binary": 0
+        },
+        "train_rollouts": {
+          "binary_all": 36,
+          "ecod_rate_rank_all": 36,
+          "ecod_rate_only_all": 36
+        },
+        "discarded_train_rollouts": {
+          "binary_all": 12,
+          "ecod_rate_rank_all": 0,
+          "ecod_rate_only_all": 0
+        },
+        "homogeneous_groups_updated": {
+          "binary_all": 0,
+          "ecod_rate_rank_all": 1,
+          "ecod_rate_only_all": 2
+        }
+      }
+    },
+    {
+      "task": 9,
+      "seed": 37,
+      "curves": {
+        "binary_all": {
+          "0": {
+            "successes": 19,
+            "episodes": 24,
+            "optimizer_steps": 0
+          },
+          "12": {
+            "successes": 19,
+            "episodes": 24,
+            "optimizer_steps": 4
+          },
+          "24": {
+            "successes": 18,
+            "episodes": 24,
+            "optimizer_steps": 6
+          },
+          "36": {
+            "successes": 20,
+            "episodes": 24,
+            "optimizer_steps": 10
+          }
+        },
+        "ecod_rate_rank_all": {
+          "0": {
+            "successes": 19,
+            "episodes": 24,
+            "optimizer_steps": 0
+          },
+          "12": {
+            "successes": 18,
+            "episodes": 24,
+            "optimizer_steps": 4
+          },
+          "24": {
+            "successes": 19,
+            "episodes": 24,
+            "optimizer_steps": 8
+          },
+          "36": {
+            "successes": 22,
+            "episodes": 24,
+            "optimizer_steps": 12
+          }
+        },
+        "ecod_rate_only_all": {
+          "0": {
+            "successes": 19,
+            "episodes": 24,
+            "optimizer_steps": 0
+          },
+          "12": {
+            "successes": 19,
+            "episodes": 24,
+            "optimizer_steps": 4
+          },
+          "24": {
+            "successes": 18,
+            "episodes": 24,
+            "optimizer_steps": 8
+          },
+          "36": {
+            "successes": 18,
+            "episodes": 24,
+            "optimizer_steps": 12
+          }
+        }
+      },
+      "training": {
+        "binary_all": {
+          "train_rollouts": 36,
+          "train_rollouts_in_updates": 30,
+          "discarded_train_rollouts": 6,
+          "optimizer_steps": 10,
+          "groups_by_outcome": {
+            "all_success": {
+              "attempted": 1,
+              "updated": 0
+            },
+            "all_failure": {
+              "attempted": 0,
+              "updated": 0
+            },
+            "mixed": {
+              "attempted": 5,
+              "updated": 5
+            }
+          },
+          "homogeneous_groups_updated": 0
+        },
+        "ecod_rate_rank_all": {
+          "train_rollouts": 36,
+          "train_rollouts_in_updates": 36,
+          "discarded_train_rollouts": 0,
+          "optimizer_steps": 12,
+          "groups_by_outcome": {
+            "all_success": {
+              "attempted": 3,
+              "updated": 3
+            },
+            "all_failure": {
+              "attempted": 0,
+              "updated": 0
+            },
+            "mixed": {
+              "attempted": 3,
+              "updated": 3
+            }
+          },
+          "homogeneous_groups_updated": 3
+        },
+        "ecod_rate_only_all": {
+          "train_rollouts": 36,
+          "train_rollouts_in_updates": 36,
+          "discarded_train_rollouts": 0,
+          "optimizer_steps": 12,
+          "groups_by_outcome": {
+            "all_success": {
+              "attempted": 2,
+              "updated": 2
+            },
+            "all_failure": {
+              "attempted": 0,
+              "updated": 0
+            },
+            "mixed": {
+              "attempted": 4,
+              "updated": 4
+            }
+          },
+          "homogeneous_groups_updated": 2
+        }
+      },
+      "mixed_rollout_reward_order": {
+        "success_higher": 23
+      },
+      "mixed_advantage_signs": {
+        "success_positive_advantage": 17,
+        "failure_negative_advantage": 5,
+        "success_negative_advantage": 2
+      },
+      "comparison": {
+        "curves": {
+          "binary_all": {
+            "0": {
+              "successes": 19,
+              "episodes": 24
+            },
+            "12": {
+              "successes": 19,
+              "episodes": 24
+            },
+            "24": {
+              "successes": 18,
+              "episodes": 24
+            },
+            "36": {
+              "successes": 20,
+              "episodes": 24
+            }
+          },
+          "ecod_rate_rank_all": {
+            "0": {
+              "successes": 19,
+              "episodes": 24
+            },
+            "12": {
+              "successes": 18,
+              "episodes": 24
+            },
+            "24": {
+              "successes": 19,
+              "episodes": 24
+            },
+            "36": {
+              "successes": 22,
+              "episodes": 24
+            }
+          },
+          "ecod_rate_only_all": {
+            "0": {
+              "successes": 19,
+              "episodes": 24
+            },
+            "12": {
+              "successes": 19,
+              "episodes": 24
+            },
+            "24": {
+              "successes": 18,
+              "episodes": 24
+            },
+            "36": {
+              "successes": 18,
+              "episodes": 24
+            }
+          }
+        },
+        "final_direct_minus_binary": -0.08333333333333333,
+        "cost_to_base_plus_10pp": {
+          "target_success": 0.8916666666666667,
+          "first_measured_budget": {
+            "binary_all": null,
+            "ecod_rate_rank_all": 36,
+            "ecod_rate_only_all": null
+          },
+          "rollouts_saved_vs_binary": null
+        },
+        "cost_to_binary_peak": {
+          "target_success": 0.8333333333333334,
+          "first_measured_budget": {
+            "binary_all": 36,
+            "ecod_rate_rank_all": 36,
+            "ecod_rate_only_all": null
+          },
+          "rollouts_saved_vs_binary": null
+        },
+        "train_rollouts": {
+          "binary_all": 36,
+          "ecod_rate_rank_all": 36,
+          "ecod_rate_only_all": 36
+        },
+        "discarded_train_rollouts": {
+          "binary_all": 6,
+          "ecod_rate_rank_all": 0,
+          "ecod_rate_only_all": 0
+        },
+        "homogeneous_groups_updated": {
+          "binary_all": 0,
+          "ecod_rate_rank_all": 3,
+          "ecod_rate_only_all": 2
+        }
+      }
+    },
+    {
+      "task": 9,
+      "seed": 91,
+      "curves": {
+        "binary_all": {
+          "0": {
+            "successes": 19,
+            "episodes": 24,
+            "optimizer_steps": 0
+          },
+          "12": {
+            "successes": 17,
+            "episodes": 24,
+            "optimizer_steps": 2
+          },
+          "24": {
+            "successes": 17,
+            "episodes": 24,
+            "optimizer_steps": 2
+          },
+          "36": {
+            "successes": 17,
+            "episodes": 24,
+            "optimizer_steps": 4
+          }
+        },
+        "ecod_rate_rank_all": {
+          "0": {
+            "successes": 19,
+            "episodes": 24,
+            "optimizer_steps": 0
+          },
+          "12": {
+            "successes": 22,
+            "episodes": 24,
+            "optimizer_steps": 4
+          },
+          "24": {
+            "successes": 19,
+            "episodes": 24,
+            "optimizer_steps": 8
+          },
+          "36": {
+            "successes": 19,
+            "episodes": 24,
+            "optimizer_steps": 12
+          }
+        },
+        "ecod_rate_only_all": {
+          "0": {
+            "successes": 19,
+            "episodes": 24,
+            "optimizer_steps": 0
+          },
+          "12": {
+            "successes": 21,
+            "episodes": 24,
+            "optimizer_steps": 4
+          },
+          "24": {
+            "successes": 15,
+            "episodes": 24,
+            "optimizer_steps": 8
+          },
+          "36": {
+            "successes": 19,
+            "episodes": 24,
+            "optimizer_steps": 12
+          }
+        }
+      },
+      "training": {
+        "binary_all": {
+          "train_rollouts": 36,
+          "train_rollouts_in_updates": 12,
+          "discarded_train_rollouts": 24,
+          "optimizer_steps": 4,
+          "groups_by_outcome": {
+            "all_success": {
+              "attempted": 4,
+              "updated": 0
+            },
+            "all_failure": {
+              "attempted": 0,
+              "updated": 0
+            },
+            "mixed": {
+              "attempted": 2,
+              "updated": 2
+            }
+          },
+          "homogeneous_groups_updated": 0
+        },
+        "ecod_rate_rank_all": {
+          "train_rollouts": 36,
+          "train_rollouts_in_updates": 36,
+          "discarded_train_rollouts": 0,
+          "optimizer_steps": 12,
+          "groups_by_outcome": {
+            "all_success": {
+              "attempted": 3,
+              "updated": 3
+            },
+            "all_failure": {
+              "attempted": 0,
+              "updated": 0
+            },
+            "mixed": {
+              "attempted": 3,
+              "updated": 3
+            }
+          },
+          "homogeneous_groups_updated": 3
+        },
+        "ecod_rate_only_all": {
+          "train_rollouts": 36,
+          "train_rollouts_in_updates": 36,
+          "discarded_train_rollouts": 0,
+          "optimizer_steps": 12,
+          "groups_by_outcome": {
+            "all_success": {
+              "attempted": 2,
+              "updated": 2
+            },
+            "all_failure": {
+              "attempted": 0,
+              "updated": 0
+            },
+            "mixed": {
+              "attempted": 4,
+              "updated": 4
+            }
+          },
+          "homogeneous_groups_updated": 2
+        }
+      },
+      "mixed_rollout_reward_order": {
+        "success_higher": 20
+      },
+      "mixed_advantage_signs": {
+        "failure_positive_advantage": 2,
+        "failure_negative_advantage": 6,
+        "success_positive_advantage": 16
+      },
+      "comparison": {
+        "curves": {
+          "binary_all": {
+            "0": {
+              "successes": 19,
+              "episodes": 24
+            },
+            "12": {
+              "successes": 17,
+              "episodes": 24
+            },
+            "24": {
+              "successes": 17,
+              "episodes": 24
+            },
+            "36": {
+              "successes": 17,
+              "episodes": 24
+            }
+          },
+          "ecod_rate_rank_all": {
+            "0": {
+              "successes": 19,
+              "episodes": 24
+            },
+            "12": {
+              "successes": 22,
+              "episodes": 24
+            },
+            "24": {
+              "successes": 19,
+              "episodes": 24
+            },
+            "36": {
+              "successes": 19,
+              "episodes": 24
+            }
+          },
+          "ecod_rate_only_all": {
+            "0": {
+              "successes": 19,
+              "episodes": 24
+            },
+            "12": {
+              "successes": 21,
+              "episodes": 24
+            },
+            "24": {
+              "successes": 15,
+              "episodes": 24
+            },
+            "36": {
+              "successes": 19,
+              "episodes": 24
+            }
+          }
+        },
+        "final_direct_minus_binary": 0.08333333333333333,
+        "cost_to_base_plus_10pp": {
+          "target_success": 0.8916666666666667,
+          "first_measured_budget": {
+            "binary_all": null,
+            "ecod_rate_rank_all": 12,
+            "ecod_rate_only_all": null
+          },
+          "rollouts_saved_vs_binary": null
+        },
+        "cost_to_binary_peak": {
+          "target_success": 0.7916666666666666,
+          "first_measured_budget": {
+            "binary_all": 0,
+            "ecod_rate_rank_all": 0,
+            "ecod_rate_only_all": 0
+          },
+          "rollouts_saved_vs_binary": 0
+        },
+        "train_rollouts": {
+          "binary_all": 36,
+          "ecod_rate_rank_all": 36,
+          "ecod_rate_only_all": 36
+        },
+        "discarded_train_rollouts": {
+          "binary_all": 24,
+          "ecod_rate_rank_all": 0,
+          "ecod_rate_only_all": 0
+        },
+        "homogeneous_groups_updated": {
+          "binary_all": 0,
+          "ecod_rate_rank_all": 3,
+          "ecod_rate_only_all": 2
+        }
+      }
+    }
+  ],
+  "by_task": {
+    "4": {
+      "curves": {
+        "binary_all": {
+          "0": {
+            "successes": 36,
+            "episodes": 48
+          },
+          "12": {
+            "successes": 37,
+            "episodes": 48
+          },
+          "24": {
+            "successes": 39,
+            "episodes": 48
+          },
+          "36": {
+            "successes": 37,
+            "episodes": 48
+          }
+        },
+        "ecod_rate_rank_all": {
+          "0": {
+            "successes": 36,
+            "episodes": 48
+          },
+          "12": {
+            "successes": 35,
+            "episodes": 48
+          },
+          "24": {
+            "successes": 37,
+            "episodes": 48
+          },
+          "36": {
+            "successes": 35,
+            "episodes": 48
+          }
+        },
+        "ecod_rate_only_all": {
+          "0": {
+            "successes": 36,
+            "episodes": 48
+          },
+          "12": {
+            "successes": 42,
+            "episodes": 48
+          },
+          "24": {
+            "successes": 36,
+            "episodes": 48
+          },
+          "36": {
+            "successes": 38,
+            "episodes": 48
+          }
+        }
+      },
+      "final_direct_minus_binary": 0.020833333333333332,
+      "cost_to_base_plus_10pp": {
+        "target_success": 0.85,
+        "first_measured_budget": {
+          "binary_all": null,
+          "ecod_rate_rank_all": null,
+          "ecod_rate_only_all": 12
+        },
+        "rollouts_saved_vs_binary": null
+      },
+      "cost_to_binary_peak": {
+        "target_success": 0.8125,
+        "first_measured_budget": {
+          "binary_all": 24,
+          "ecod_rate_rank_all": null,
+          "ecod_rate_only_all": 12
+        },
+        "rollouts_saved_vs_binary": 12
+      },
+      "train_rollouts": {
+        "binary_all": 72,
+        "ecod_rate_rank_all": 72,
+        "ecod_rate_only_all": 72
+      },
+      "discarded_train_rollouts": {
+        "binary_all": 18,
+        "ecod_rate_rank_all": 0,
+        "ecod_rate_only_all": 0
+      },
+      "homogeneous_groups_updated": {
+        "binary_all": 0,
+        "ecod_rate_rank_all": 4,
+        "ecod_rate_only_all": 5
+      }
+    },
+    "7": {
+      "curves": {
+        "binary_all": {
+          "0": {
+            "successes": 46,
+            "episodes": 48
+          },
+          "12": {
+            "successes": 45,
+            "episodes": 48
+          },
+          "24": {
+            "successes": 45,
+            "episodes": 48
+          },
+          "36": {
+            "successes": 42,
+            "episodes": 48
+          }
+        },
+        "ecod_rate_rank_all": {
+          "0": {
+            "successes": 46,
+            "episodes": 48
+          },
+          "12": {
+            "successes": 44,
+            "episodes": 48
+          },
+          "24": {
+            "successes": 45,
+            "episodes": 48
+          },
+          "36": {
+            "successes": 39,
+            "episodes": 48
+          }
+        },
+        "ecod_rate_only_all": {
+          "0": {
+            "successes": 46,
+            "episodes": 48
+          },
+          "12": {
+            "successes": 44,
+            "episodes": 48
+          },
+          "24": {
+            "successes": 44,
+            "episodes": 48
+          },
+          "36": {
+            "successes": 43,
+            "episodes": 48
+          }
+        }
+      },
+      "final_direct_minus_binary": 0.020833333333333332,
+      "cost_to_base_plus_10pp": {
+        "target_success": 1.0583333333333333,
+        "first_measured_budget": {
+          "binary_all": null,
+          "ecod_rate_rank_all": null,
+          "ecod_rate_only_all": null
+        },
+        "rollouts_saved_vs_binary": null
+      },
+      "cost_to_binary_peak": {
+        "target_success": 0.9583333333333334,
+        "first_measured_budget": {
+          "binary_all": 0,
+          "ecod_rate_rank_all": 0,
+          "ecod_rate_only_all": 0
+        },
+        "rollouts_saved_vs_binary": 0
+      },
+      "train_rollouts": {
+        "binary_all": 72,
+        "ecod_rate_rank_all": 72,
+        "ecod_rate_only_all": 72
+      },
+      "discarded_train_rollouts": {
+        "binary_all": 30,
+        "ecod_rate_rank_all": 0,
+        "ecod_rate_only_all": 0
+      },
+      "homogeneous_groups_updated": {
+        "binary_all": 0,
+        "ecod_rate_rank_all": 4,
+        "ecod_rate_only_all": 5
+      }
+    },
+    "9": {
+      "curves": {
+        "binary_all": {
+          "0": {
+            "successes": 38,
+            "episodes": 48
+          },
+          "12": {
+            "successes": 36,
+            "episodes": 48
+          },
+          "24": {
+            "successes": 35,
+            "episodes": 48
+          },
+          "36": {
+            "successes": 37,
+            "episodes": 48
+          }
+        },
+        "ecod_rate_rank_all": {
+          "0": {
+            "successes": 38,
+            "episodes": 48
+          },
+          "12": {
+            "successes": 40,
+            "episodes": 48
+          },
+          "24": {
+            "successes": 38,
+            "episodes": 48
+          },
+          "36": {
+            "successes": 41,
+            "episodes": 48
+          }
+        },
+        "ecod_rate_only_all": {
+          "0": {
+            "successes": 38,
+            "episodes": 48
+          },
+          "12": {
+            "successes": 40,
+            "episodes": 48
+          },
+          "24": {
+            "successes": 33,
+            "episodes": 48
+          },
+          "36": {
+            "successes": 37,
+            "episodes": 48
+          }
+        }
+      },
+      "final_direct_minus_binary": 0.0,
+      "cost_to_base_plus_10pp": {
+        "target_success": 0.8916666666666667,
+        "first_measured_budget": {
+          "binary_all": null,
+          "ecod_rate_rank_all": null,
+          "ecod_rate_only_all": null
+        },
+        "rollouts_saved_vs_binary": null
+      },
+      "cost_to_binary_peak": {
+        "target_success": 0.7916666666666666,
+        "first_measured_budget": {
+          "binary_all": 0,
+          "ecod_rate_rank_all": 0,
+          "ecod_rate_only_all": 0
+        },
+        "rollouts_saved_vs_binary": 0
+      },
+      "train_rollouts": {
+        "binary_all": 72,
+        "ecod_rate_rank_all": 72,
+        "ecod_rate_only_all": 72
+      },
+      "discarded_train_rollouts": {
+        "binary_all": 30,
+        "ecod_rate_rank_all": 0,
+        "ecod_rate_only_all": 0
+      },
+      "homogeneous_groups_updated": {
+        "binary_all": 0,
+        "ecod_rate_rank_all": 6,
+        "ecod_rate_only_all": 4
+      }
+    }
+  },
+  "overall_completed_runs": {
+    "curves": {
+      "binary_all": {
+        "0": {
+          "successes": 120,
+          "episodes": 144
+        },
+        "12": {
+          "successes": 118,
+          "episodes": 144
+        },
+        "24": {
+          "successes": 119,
+          "episodes": 144
+        },
+        "36": {
+          "successes": 116,
+          "episodes": 144
+        }
+      },
+      "ecod_rate_rank_all": {
+        "0": {
+          "successes": 120,
+          "episodes": 144
+        },
+        "12": {
+          "successes": 119,
+          "episodes": 144
+        },
+        "24": {
+          "successes": 120,
+          "episodes": 144
+        },
+        "36": {
+          "successes": 115,
+          "episodes": 144
+        }
+      },
+      "ecod_rate_only_all": {
+        "0": {
+          "successes": 120,
+          "episodes": 144
+        },
+        "12": {
+          "successes": 126,
+          "episodes": 144
+        },
+        "24": {
+          "successes": 113,
+          "episodes": 144
+        },
+        "36": {
+          "successes": 118,
+          "episodes": 144
+        }
+      }
+    },
+    "final_direct_minus_binary": 0.013888888888888888,
+    "cost_to_base_plus_10pp": {
+      "target_success": 0.9333333333333333,
+      "first_measured_budget": {
+        "binary_all": null,
+        "ecod_rate_rank_all": null,
+        "ecod_rate_only_all": null
+      },
+      "rollouts_saved_vs_binary": null
+    },
+    "cost_to_binary_peak": {
+      "target_success": 0.8333333333333334,
+      "first_measured_budget": {
+        "binary_all": 0,
+        "ecod_rate_rank_all": 0,
+        "ecod_rate_only_all": 0
+      },
+      "rollouts_saved_vs_binary": 0
+    },
+    "train_rollouts": {
+      "binary_all": 216,
+      "ecod_rate_rank_all": 216,
+      "ecod_rate_only_all": 216
+    },
+    "discarded_train_rollouts": {
+      "binary_all": 78,
+      "ecod_rate_rank_all": 0,
+      "ecod_rate_only_all": 0
+    },
+    "homogeneous_groups_updated": {
+      "binary_all": 0,
+      "ecod_rate_rank_all": 14,
+      "ecod_rate_only_all": 14
+    }
+  },
+  "definitions": "Rollout costs use all generated training episodes, including skipped updates. A missing target budget means unreached; zero means already reached before training. Summaries exclude unfinished task/seed pairs. Historical controls were not rerun."
+}

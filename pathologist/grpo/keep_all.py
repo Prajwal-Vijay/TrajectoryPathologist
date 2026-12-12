@@ -30,6 +30,7 @@ from .backend import Backend
 
 ARMS = ("binary_all", "ecod_rate_rank_all")
 MIXED_ECOD_ARM = experiment.RANK_ARM
+DIRECT_RATE_ARM = experiment.DIRECT_RATE_ARM
 
 
 def _config(checkpoint, task_index, seed):
@@ -118,7 +119,8 @@ def _evaluate(root, path, backend, cfg, budget, step, hashes):
 
 def _run_arm(root, cfg, arm, command):
     dest = root / arm
-    base_path = root / "base_eval.json"
+    base_root = Path(cfg.get("base_reference", root))
+    base_path = base_root / "base_eval.json"
     budgets = cfg["eval_budgets"][1:]
     if (dest / "result.json").exists():
         if not all(p.is_file() for p in (base_path, *(dest / f"eval_{b}.json" for b in budgets))):
@@ -128,10 +130,15 @@ def _run_arm(root, cfg, arm, command):
     # fresh seeded base + LoRA. Never restore an arm checkpoint for budget 0.
     with Backend(cfg) as backend:
         info = {**experiment.provenance(cfg["checkpoint"], command=command), "simulator": backend.workers.provenance}
-        for path in (root / "base_eval" / "provenance.json", dest / "provenance.json"):
+        paths = [dest / "provenance.json"]
+        if base_root == root:
+            paths.append(root / "base_eval" / "provenance.json")
+        for path in paths:
             if not path.exists():
                 experiment.write_json(path, info)
-        base = _evaluate(root, base_path, backend, cfg, 0, 0, {})
+        if base_root != root and not base_path.is_file():
+            raise ValueError(f"{base_path}: missing frozen reference evaluation")
+        base = _evaluate(base_root, base_path, backend, cfg, 0, 0, {})
         hashes = {e["init_state_id"]: e["init_state_sha256"] for e in base["episodes"]}
         train = [(init, experiment.group_seed(cfg["seed"], 1, i)) for i, init in enumerate(cfg["train_ids"])]
         for count, step in experiment.train_groups(root, backend, arm, cfg, train, scale=1.0):
@@ -154,14 +161,22 @@ def main(argv=None):
     parser.add_argument("--task-index", type=int, choices=range(10), required=True)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True, help="Local HF OpenVLA LIBERO-Spatial checkpoint")
-    parser.add_argument("--arm", choices=(*ARMS, MIXED_ECOD_ARM),
-                        help="Run one arm. ecod_rate_rank keeps the fixed rollout budget but updates only mixed groups.")
+    parser.add_argument("--arm", choices=(*ARMS, MIXED_ECOD_ARM, DIRECT_RATE_ARM),
+                        help="Run one arm. ecod_rate_only_all uses exactly negative pooled ECOD per second.")
+    parser.add_argument("--base-reference", type=Path,
+                        help="For the direct-rate arm, reuse the untrained evaluation from a matched keep-all run.")
     args = parser.parse_args(argv)
     if not 0 <= args.seed < 2**64:
         parser.error("--seed must be an unsigned 64-bit integer")
     cfg = _config(args.checkpoint, args.task_index, args.seed)
-    if args.arm == MIXED_ECOD_ARM:
-        cfg["arms"] = [MIXED_ECOD_ARM]
+    if args.base_reference is not None:
+        ref = args.base_reference.resolve(strict=True)
+        if (args.arm != DIRECT_RATE_ARM or experiment.read_json(ref / "config.json") != cfg
+                or not (ref / "base_eval.json").is_file() or ref == args.root.resolve()):
+            parser.error("--base-reference requires a completed, separate keep-all base with identical settings")
+        cfg["base_reference"] = str(ref)
+    if args.arm in (MIXED_ECOD_ARM, DIRECT_RATE_ARM):
+        cfg["arms"] = [args.arm]
     command = [sys.executable, "-m", "pathologist.grpo.keep_all", *(sys.argv[1:] if argv is None else argv)]
     args.root.mkdir(parents=True, exist_ok=True)
     # Per-root lock: even two independently scheduled --arm processes cannot

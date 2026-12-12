@@ -1,0 +1,11 @@
+{
+  "new_arm": "ecod_rate_only_all",
+  "reference": "../keep_all_rate",
+  "reference_arms": ["binary_all", "ecod_rate_rank_all"],
+  "task_indices": [4, 7, 9],
+  "training_seeds": [37, 91],
+  "training_budgets": [0, 12, 24, 36],
+  "reward": "R = -q, where q is the trapezoidal area of the group-pooled ECOD curve divided by valid scored seconds. Same four motion metrics. No binary term, ranks, or calibration.",
+  "group_admission": "Attempt every scheduled group, with no outcome filter or resampling. Skip only exactly constant rewards.",
+  "comparison": "Reuse matched historical controls and each shared untrained evaluation. Compare held-out simulator success at equal generated training budgets, first measured budget reaching base + 10pp or the binary peak, and actual draws entering updates. Count every generated training rollout, including skipped groups. Do not count reused evaluation episodes or claim savings from group admission alone."
+}

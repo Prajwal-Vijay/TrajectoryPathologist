@@ -17,6 +17,7 @@ import numpy as np
 
 
 BINARY, RANK = ARMS = ("binary_all", "ecod_rate_rank_all")
+DIRECT = "ecod_rate_only_all"
 BUDGETS = (0, 12, 24, 36)
 GROUP_SIZE = 6
 SLOTS = (0, 1)
@@ -117,6 +118,13 @@ def _validate_rewards(arm, eps, path):
     rewards = [_number(e, "reward", path) for e in eps]
     if arm == BINARY:
         _check(rewards == ys, path, "binary arm rewards must equal simulator outcomes")
+    elif arm == DIRECT:
+        for e, reward in zip(eps, rewards):
+            rate = _number(e, "rarity_per_second", path)
+            area = _number(e, "area", path)
+            span = _number(e, "scored_duration_s", path)
+            _check(rate >= 0 and span > 0 and rate == area / span and reward == -rate
+                   and "rank_in_outcome" not in e, path, "direct reward must equal negative ECOD/s")
     else:
         rates = [_number(e, "rarity_per_second", path) for e in eps]
         _check(min(rates) >= 0, path, "negative rarity per second")
@@ -142,6 +150,9 @@ def _train(directory, cfg, arm, hashes, paired_schedule):
                path, "training phase, arm or task mismatch")
         _check((_int(g, "group_index", path), _int(g, "policy_step", path)) == (i, step), path,
                "training group index or optimizer step mismatch")
+        if arm == DIRECT:
+            _check(g.get("reward_mode") == "negative_ecod_per_second" and g.get("rarity_measure") == "per_second"
+                   and g.get("lamb") == 0, path, "wrong direct reward mode")
         init, seed = _int(g, "init_id", path), _int(g, "seed", path)
         _check(seed == _group_seed(cfg["seed"], 1, i), path, "training seed does not match config")
         _check(init not in cfg["eval_ids"], path, "training start leaks into held-out starts")

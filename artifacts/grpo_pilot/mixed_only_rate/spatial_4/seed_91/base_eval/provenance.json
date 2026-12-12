@@ -1,0 +1,60 @@
+{
+  "command": [
+    "/media/helen/28TB_VOL4/openvla-grpo/venv/bin/python",
+    "-m",
+    "pathologist.grpo.keep_all",
+    "artifacts/grpo_pilot/mixed_only_rate/spatial_4/seed_91",
+    "--task-index",
+    "4",
+    "--seed",
+    "91",
+    "--checkpoint",
+    "/media/helen/28TB_VOL4/openvla-grpo/model",
+    "--arm",
+    "ecod_rate_rank"
+  ],
+  "sim_python": "/home/helen/miniconda3/envs/libero/bin/python",
+  "checkpoint_origin": "openvla/openvla-7b-finetuned-libero-spatial",
+  "intended_checkpoint_revision": "962318cec55ac10993ff0f5f43eda9a270b4c873",
+  "openvla_source_revision": "c8f03f48af692657d3060c19588038c7220e9af9",
+  "packages": {
+    "torch": "2.9.1+cu130",
+    "transformers": "4.40.1",
+    "peft": "0.11.1",
+    "timm": "0.9.16",
+    "numpy": "1.26.4"
+  },
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "visible_devices": "1",
+  "source_sha256": {
+    "__init__.py": "0ee1d23511cfb75927677f54716faa62ae782e87d334e0f275e076a569bb56d6",
+    "analysis.py": "77a49ba0c00b8b46464556715fca1cdd1c6a177c84aaa05730753f065bbcced6",
+    "backend.py": "0a144e53ae55b65460f23991272b329d50df8763cb22d08d6f8c39304230d380",
+    "efficiency.py": "f0e23a3e9e03e5aa62d466ce161ea93d7b75bd201eb9f415b9b1d2a60634e1f7",
+    "experiment.py": "73247f516540117b3b2f4d4d0b5aa400c744bb059fa9aaa2e9834f334a622ac4",
+    "inspect_curves.py": "b5f7ed605596ada074a4a2c08eb78ced04bf189b191528ff04fb743bc6b9d396",
+    "keep_all.py": "e2cb2e9981a2845c906f5ccc4a86fdf9cdaca2c20878d90f3bb45188e558161c",
+    "libero.py": "4bd38716d50affab61d2b1c448daccf786d50ee7e2d371d8f043ef45897d911f",
+    "metric_profile.py": "461d4d58dba7f691341d28997be8a81decb2499219ed97a6383e621bdd400829",
+    "policy.py": "0ef0054e1b1272d66da5eb13eb46aa6a9d2fcd2e67fe853e0ad3f534e1ec36d0",
+    "rate_comparison.py": "02fb15e374131df748d299486515c7701664ccd2ff55daaac945712d868837bf",
+    "reward.py": "054b0e7f2bacff78784f40cde107b6edf005b766214545eedeb63287c4a5a34d",
+    "screen_tasks.py": "ffe4ead36643b4dfacf18a174e9567ec2c65ff8a24157ec021552e0f7e96c43e",
+    "sim_worker.py": "3781f3ea5a75c3f12fa7ebf611fa6093d121939aaf8c3ad6870cd02e6585b087",
+    "training.py": "4e255712ceff9c76ef3c8bc73207f7a5adaf337f158b6990aeae040be2701126"
+  },
+  "simulator": {
+    "suite": "libero_spatial",
+    "task_id": 4,
+    "task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+    "target_bowl": "akita_black_bowl_1",
+    "target_plate": "plate_1",
+    "progress_proxy": null,
+    "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "python": "/home/helen/miniconda3/envs/libero/bin/python",
+    "libero": "/home/helen/Documents/ccil/LIBERO/libero/libero",
+    "libero_revision": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "n_init_states": 50,
+    "render": "egl"
+  }
+}

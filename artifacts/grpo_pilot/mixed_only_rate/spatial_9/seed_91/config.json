@@ -1,0 +1,51 @@
+{
+  "checkpoint": "/media/helen/28TB_VOL4/openvla-grpo/model",
+  "task_index": 9,
+  "seed": 91,
+  "arms": [
+    "ecod_rate_rank"
+  ],
+  "train_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "train_groups": 6,
+  "eval_ids": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "eval_attempts_per_start": 2,
+  "eval_budgets": [
+    0,
+    12,
+    24,
+    36
+  ],
+  "eval_seed": 37,
+  "group_size": 6,
+  "temperature": 1.6,
+  "horizon": 220,
+  "lr": 5e-05,
+  "epochs": 2,
+  "steps_per_episode": 16,
+  "batch_tile": 6,
+  "microbatch": 6,
+  "metric_profile": "reduced",
+  "bonus_weight": 0.1,
+  "rank_step": 0.1,
+  "control_rarity_measure": "per_second"
+}

@@ -26,6 +26,7 @@ from .training import Replay, group_advantages, update_group
 
 RANK_ARM = "ecod_rate_rank"
 RANK_ARMS = (RANK_ARM, "ecod_rate_rank_all")
+DIRECT_RATE_ARM = "ecod_rate_only_all"
 RANK_STEP = 0.1
 RATE_ARMS = ("ecod_rate", "ecod_rate_all", *RANK_ARMS)
 ARMS = ("binary", "ecod", "binary_all", "ecod_all", *RATE_ARMS)
@@ -135,7 +136,8 @@ def rate_calibration(root, cfg, sched):
 
 
 def one_group(backend, folder, *, phase, arm, cfg, init_id, seed, index, step, scale):
-    weight = cfg["bonus_weight"] if arm.startswith("ecod") else 0
+    direct = arm == DIRECT_RATE_ARM
+    weight = cfg["bonus_weight"] if arm.startswith("ecod") and not direct else 0
     ranked = arm in RANK_ARMS
     if ranked:
         weight = RANK_STEP * cfg["group_size"]
@@ -148,7 +150,9 @@ def one_group(backend, folder, *, phase, arm, cfg, init_id, seed, index, step, s
         header["metric_profile"] = cfg["metric_profile"]
     if ranked:
         header.update(bonus_mode="rank", rank_step=RANK_STEP)
-    measure = ("per_second" if arm in RATE_ARMS else
+    if direct:
+        header["reward_mode"] = "negative_ecod_per_second"
+    measure = ("per_second" if arm in RATE_ARMS or direct else
                cfg.get("control_rarity_measure", "area") if arm.startswith("binary") else "area")
     if measure == "per_second":
         header["rarity_measure"] = measure
@@ -175,8 +179,11 @@ def one_group(backend, folder, *, phase, arm, cfg, init_id, seed, index, step, s
                          bonus_mode="rank" if ranked else "continuous")
     for i, (rec, tr, score) in enumerate(zip(records, trajectories, scores)):
         span = float(tr.timestamps[-1] - tr.timestamps[0])
-        rec.update(rollout=i, area=float(score.area), scored_duration_s=span, rarity_per_second=score.area/span,
-                   quality=float(score.quality), reward=float(score.reward))
+        rate = score.area / span
+        rec.update(rollout=i, area=float(score.area), scored_duration_s=span, rarity_per_second=rate,
+                   reward=-rate if direct else float(score.reward))
+        if not direct:
+            rec["quality"] = float(score.quality)
         if ranked:
             rec["rank_in_outcome"] = score.rank_in_outcome
     group = dict(**header, episodes=records)

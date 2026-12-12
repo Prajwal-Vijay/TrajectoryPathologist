@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 torch = pytest.importorskip("torch")
-from pathologist.grpo import keep_all
+from pathologist.grpo import direct_rate_report, keep_all
 from pathologist.grpo.experiment import read_json
 from pathologist.grpo.metric_profile import REDUCED_LIBERO_METRICS
 
@@ -101,9 +101,10 @@ def runner(monkeypatch, tmp_path):
     monkeypatch.setattr(keep_all, "Backend", Backend)
     monkeypatch.setattr(keep_all.experiment, "provenance", lambda _, *, command: {"command": command})
 
-    def invoke(root, arm=None, seed=13):
+    def invoke(root, arm=None, seed=13, base_reference=None):
         argv = [str(root), "--task-index", "4", "--seed", str(seed), "--checkpoint", str(model)]
-        keep_all.main(argv + (["--arm", arm] if arm else []))
+        keep_all.main(argv + (["--arm", arm] if arm else [])
+                      + (["--base-reference", str(base_reference)] if base_reference is not None else []))
 
     return SimpleNamespace(run=invoke, events=events, instances=instances, backend=Backend)
 
@@ -185,6 +186,35 @@ def test_mixed_rank_rerun_changes_only_group_admission(runner, tmp_path):
     result = read_json(arm / "result.json")
     assert (result["train_rollouts"], result["optimizer_steps"]) == (36, 6)
     assert [read_json(arm / f"eval_{b}.json")["budget"] for b in (12, 24, 36)] == [12, 24, 36]
+
+
+def test_direct_rate_uses_only_negative_rarity_and_reuses_matched_base(runner, tmp_path):
+    old, new = tmp_path / "old", tmp_path / "direct"
+    runner.run(old)
+    arm = keep_all.DIRECT_RATE_ARM
+    before = len(runner.events)
+    runner.run(new, arm, base_reference=old)
+    assert not (new / "base_eval").exists() and not (new / "base_eval.json").exists()
+    assert len([p for op, p, _ in runner.events[before:] if op == "eval"]) == 12
+    for i in range(6):
+        root = new / arm / "train" / f"group{i:03}"
+        group = read_json(root / "group.json")
+        rows = group["episodes"]
+        assert group["reward_mode"] == "negative_ecod_per_second" and group["lamb"] == 0
+        assert all(r["reward"] == -r["area"] / r["scored_duration_s"] and "rank_in_outcome" not in r for r in rows)
+        update = read_json(root / "update.json")
+        assert update["skipped"] == ("constant_reward" if i == 2 else None)
+    # Identical telemetry, flipped success: rewards do not change.
+    def rewards(i):
+        return [r["reward"] for r in read_json(new / arm / "train" / f"group{i:03}" / "group.json")["episodes"]]
+    assert rewards(0) == rewards(1)
+    run = direct_rate_report.compare(new)
+    assert run["training"][arm]["homogeneous_groups_updated"] == 2
+    assert run["training"][arm]["train_rollouts_in_updates"] == 30
+    assert run["training"]["binary_all"]["train_rollouts_in_updates"] == 18
+    assert direct_rate_report._overview([run])["cost_to_binary_peak"]["rollouts_saved_vs_binary"] == 0
+    points = direct_rate_report._interim(new, new / arm)
+    assert points[12]["successes_by_arm"] == {a: run["curves"][a][12]["successes"] for a in direct_rate_report.ARMS}
 
 
 @pytest.mark.parametrize("budget", [0, 12, 36])

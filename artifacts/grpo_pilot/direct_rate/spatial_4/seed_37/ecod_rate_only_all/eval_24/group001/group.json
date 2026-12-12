@@ -1,0 +1,66 @@
+{
+  "budget": 24,
+  "policy_step": 8,
+  "episodes": [
+    {
+      "task_id": 4,
+      "init_state_id": 26,
+      "group_seed": 2706095745,
+      "rng_slot": 0,
+      "eval_slot": 0,
+      "init_state_sha256": "d1031fd40677dad151c6f2a7024841fff2d4e9af641accae011cfd9e69dbe879",
+      "success": true,
+      "artifacts": "ecod_rate_only_all/eval_24/group001/rollouts/0"
+    },
+    {
+      "task_id": 4,
+      "init_state_id": 27,
+      "group_seed": 2706095745,
+      "rng_slot": 1,
+      "eval_slot": 0,
+      "init_state_sha256": "ce873c7dbdd8f1e900eff744af422054ecde933ab29136419b608530722d1b91",
+      "success": true,
+      "artifacts": "ecod_rate_only_all/eval_24/group001/rollouts/1"
+    },
+    {
+      "task_id": 4,
+      "init_state_id": 28,
+      "group_seed": 2706095745,
+      "rng_slot": 2,
+      "eval_slot": 0,
+      "init_state_sha256": "0c9bfa210a892fca3796006b2ba4c9600a566b6fbde99ca13878178da51234d8",
+      "success": false,
+      "artifacts": "ecod_rate_only_all/eval_24/group001/rollouts/2"
+    },
+    {
+      "task_id": 4,
+      "init_state_id": 29,
+      "group_seed": 2706095745,
+      "rng_slot": 3,
+      "eval_slot": 0,
+      "init_state_sha256": "fe6b8cb8965ba769c8a7443c983a2ecd496455a0ac2b69f373e6bd8be997d705",
+      "success": false,
+      "artifacts": "ecod_rate_only_all/eval_24/group001/rollouts/3"
+    },
+    {
+      "task_id": 4,
+      "init_state_id": 30,
+      "group_seed": 2706095745,
+      "rng_slot": 4,
+      "eval_slot": 0,
+      "init_state_sha256": "a9ff5e5c91cb59e7e048a0bcf29625607eb9f7c8d11ed1bfd889164c10bf1b58",
+      "success": true,
+      "artifacts": "ecod_rate_only_all/eval_24/group001/rollouts/4"
+    },
+    {
+      "task_id": 4,
+      "init_state_id": 31,
+      "group_seed": 2706095745,
+      "rng_slot": 5,
+      "eval_slot": 0,
+      "init_state_sha256": "97c691f958627149b047a28e21d842a0c59d7866e4153b501dac2f11dab265f5",
+      "success": true,
+      "artifacts": "ecod_rate_only_all/eval_24/group001/rollouts/5"
+    }
+  ]
+}

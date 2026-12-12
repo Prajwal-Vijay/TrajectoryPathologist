@@ -1,0 +1,9 @@
+{
+  "scope": "Tasks 4 and 9, training seed 37, before the first homogeneous-group skip",
+  "observation": "The untrained evaluations and first group episode records matched the keep-all runs exactly. Each group's six rewards and normalized advantages matched. The first-epoch behavior log-probability error was zero in both runs, but their optimizer gradient norms differed before the first rejection, and the next group's policy probabilities diverged.",
+  "first_gradient_norm": {
+    "spatial_4": {"mixed_only": 0.8714568614959717, "keep_all": 0.8712854385375977},
+    "spatial_9": {"mixed_only": 0.6789891719818115, "keep_all": 0.6789674758911133}
+  },
+  "interpretation": "This is a same-settings rerun, not a bitwise counterfactual. Numerical variation in training is present before the intervention; do not attribute every downstream difference to the skip rule."
+}
